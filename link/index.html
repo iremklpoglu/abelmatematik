@@ -4,111 +4,120 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abel Matematik · Bağlantılar</title>
-<meta name="description" content="Abel Matematik: sınav koçluğu, ABEL içerik ekosistemi, çalışma programları ve kurum kodları.">
+<meta name="description" content="Abel Matematik: sınav koçluğu, içerik serileri, çalışma programları ve kurum kodları.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#F4EEE3; --paper-2:#EDE5D7; --ink:#1F1D1A; --soft:#6B655C;
-    --rule:#D8CEBD; --sage:#7F8F6F; --sage-ink:#4F5C43;
+    --paper:#F7F1E7; --ink:#2A2622; --soft:#6E665C;
+    --rose:#EFCFC8;  --rose-d:#C9928A;
+    --sun:#F3DFA8;   --sun-d:#D2AE58;
+    --sage:#D3E0C6;  --sage-d:#93A981;
+    --lav:#DED5EE;   --lav-d:#A699C7;
+    --clay:#F2D5C2;  --clay-d:#D3997A;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{background:var(--paper)}
-  body{font-family:"Lora",Georgia,serif;color:var(--ink);background:var(--paper);
-       min-height:100vh;display:flex;justify-content:center;padding:56px 22px 40px;
-       -webkit-font-smoothing:antialiased}
-  main{width:100%;max-width:430px}
-  header{text-align:center;margin-bottom:40px}
-  .mark{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--sage-ink)}
-  h1{font-weight:500;font-size:34px;letter-spacing:.01em;margin:10px 0 8px}
-  .sub{font-style:italic;color:var(--soft);font-size:15.5px;line-height:1.5}
-  .rule{width:44px;height:1px;background:var(--sage);margin:22px auto 0}
+  body{font-family:"Lora",Georgia,serif;color:var(--ink);min-height:100vh;
+       display:flex;justify-content:center;padding:44px 20px 40px;-webkit-font-smoothing:antialiased;
+       background:
+         radial-gradient(circle at 12% 8%, rgba(239,207,200,.55) 0 120px, transparent 260px),
+         radial-gradient(circle at 92% 30%, rgba(222,213,238,.55) 0 110px, transparent 250px),
+         radial-gradient(circle at 8% 78%, rgba(211,224,198,.6) 0 120px, transparent 260px),
+         var(--paper)}
+  main{width:100%;max-width:440px}
 
-  section{margin-bottom:34px}
-  h2{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
-     color:var(--soft);margin-bottom:10px;padding-left:2px}
-  ul{list-style:none;border-top:1px solid var(--rule)}
-  li{border-bottom:1px solid var(--rule)}
-  .row{display:flex;align-items:center;gap:14px;padding:17px 4px;text-decoration:none;color:inherit;
-       transition:background .2s ease}
-  a.row:hover{background:var(--paper-2)}
+  header{text-align:center;margin-bottom:34px}
+  .pill{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;
+        background:var(--ink);color:var(--paper);padding:7px 14px 6px;border-radius:999px}
+  h1{font-weight:600;font-size:36px;margin:16px 0 8px;letter-spacing:.005em}
+  .sub{font-style:italic;color:var(--soft);font-size:15px;line-height:1.55;text-wrap:balance}
+  .sub span{display:block}
+
+  h2{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);
+     margin:30px 0 12px 4px}
+
+  .card{position:relative;display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;
+        border:1.5px solid var(--ink);border-radius:18px;padding:18px 18px 18px 20px;margin-bottom:14px;
+        box-shadow:5px 5px 0 var(--sh);transition:transform .15s ease, box-shadow .15s ease}
+  a.card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--sh)}
+  a.card:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--sh)}
+  .rose{background:var(--rose);--sh:var(--rose-d)}
+  .sun {background:var(--sun); --sh:var(--sun-d)}
+  .sage{background:var(--sage);--sh:var(--sage-d)}
+  .lav {background:var(--lav); --sh:var(--lav-d)}
+  .clay{background:var(--clay);--sh:var(--clay-d)}
+
   .txt{flex:1;min-width:0}
-  .t{font-size:18px;font-weight:500;line-height:1.3}
-  .d{font-size:14px;color:var(--soft);margin-top:3px;line-height:1.45}
-  .go{font-size:18px;color:var(--sage-ink);flex:none}
-  .tag{flex:none;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage-ink);
-       border:1px solid var(--sage);padding:4px 8px 3px}
-  .row.off{opacity:.62}
+  .t{font-size:19px;font-weight:600;line-height:1.25}
+  .d{font-size:14px;color:#4E4740;margin-top:4px;line-height:1.45}
+  .go{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;border:1.5px solid var(--ink);
+      display:grid;place-items:center;font-size:19px;line-height:1}
+  .tag{flex:none;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+       background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:6px 11px 5px}
 
-  .code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;letter-spacing:.02em;
-        background:var(--paper-2);padding:2px 7px}
-  button.copy{flex:none;font:inherit;font-size:13px;color:var(--sage-ink);background:none;cursor:pointer;
-              border:1px solid var(--sage);padding:6px 11px}
-  button.copy:hover{background:var(--sage);color:var(--paper)}
-  .note{font-size:13px;color:var(--soft);font-style:italic;margin-top:10px;line-height:1.5;padding-left:2px}
+  .codes{padding:8px 18px 8px 20px;display:block}
+  .code-row{display:flex;align-items:center;gap:12px;padding:12px 0}
+  .code-row + .code-row{border-top:1.5px dashed rgba(42,38,34,.35)}
+  .code{display:inline-block;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:14.5px;
+        background:#fff;border-radius:8px;padding:3px 8px;margin-top:5px}
+  button.copy{flex:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;
+              background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;
+              box-shadow:3px 3px 0 var(--clay-d);transition:transform .12s, box-shadow .12s}
+  button.copy:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--clay-d)}
+  .note{font-size:13px;color:var(--soft);font-style:italic;margin:2px 4px 0;line-height:1.5}
 
-  footer{text-align:center;font-size:12.5px;color:var(--soft);margin-top:46px;letter-spacing:.04em}
+  footer{text-align:center;font-size:13px;color:var(--soft);margin-top:40px}
   footer a{color:inherit}
 </style>
 </head>
 <body>
 <main>
   <header>
-    <div class="mark">Abel Matematik</div>
+    <span class="pill">Abel Matematik</span>
     <h1>İrem Kalpoğlu</h1>
-    <p class="sub">Matematik öğretmeni<br>AGS · ÖABT hazırlık ve sınav koçluğu</p>
-    <div class="rule"></div>
+    <p class="sub"><span>Öğrenmeyi seven, ürettiğini paylaşan bir öğretmen</span><span>AGS · ÖABT içerik serileri ve sınav koçluğu</span></p>
   </header>
 
-  <section>
-    <h2>Koçluk</h2>
-    <ul>
-      <li><a class="row" href="https://wa.me/905330432992?text=Merhaba%2C%20ko%C3%A7luk%20s%C3%BCreci%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
-        <div class="txt"><div class="t">İletişime geç</div>
-        <div class="d">Birebir sınav koçluğu hakkında bilgi ve ön görüşme</div></div>
-        <span class="go">→</span></a></li>
-    </ul>
-  </section>
+  <h2>Koçluk</h2>
+  <a class="card rose" href="https://wa.me/905330432992?text=Merhaba%2C%20ko%C3%A7luk%20s%C3%BCreci%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
+    <div class="txt"><div class="t">İletişime geç</div>
+    <div class="d">Birebir sınav koçluğu hakkında bilgi ve ön görüşme</div></div>
+    <span class="go">→</span>
+  </a>
 
-  <section>
-    <h2>Programlar</h2>
-    <ul>
-      <li><div class="row off">
-        <div class="txt"><div class="t">120 Günlük Program</div>
-        <div class="d">2 Ocak – 1 Mayıs 2027</div></div>
-        <span class="tag">Yakında</span></div></li>
-    </ul>
-  </section>
+  <h2>Programlar</h2>
+  <div class="card sun">
+    <div class="txt"><div class="t">120 Günlük Program</div>
+    <div class="d">2 Ocak – 1 Mayıs 2027</div></div>
+    <span class="tag">Yakında</span>
+  </div>
 
-  <section>
-    <h2>ABEL İçerik Ekosistemi</h2>
-    <ul>
-      <li><a class="row" href="https://abelmatematik.com/#seriler">
-        <div class="txt"><div class="t">Seriler</div>
-        <div class="d">Not, test, deneme ve kart serilerinin tamamı</div></div>
-        <span class="go">→</span></a></li>
-      <li><a class="row" href="https://www.instagram.com/abelicerikekosistemi/" target="_blank" rel="noopener">
-        <div class="txt"><div class="t">@abelicerikekosistemi</div>
-        <div class="d">Serilerin tanıtımı ve yeni paylaşımlar</div></div>
-        <span class="go">→</span></a></li>
-    </ul>
-  </section>
+  <h2>İçerik serileri</h2>
+  <a class="card sage" href="https://abelmatematik.com/#seriler">
+    <div class="txt"><div class="t">Seriler</div>
+    <div class="d">Not, test, deneme ve kart serilerinin tamamı</div></div>
+    <span class="go">→</span>
+  </a>
+  <a class="card lav" href="https://www.instagram.com/abelicerikekosistemi/" target="_blank" rel="noopener">
+    <div class="txt"><div class="t">@abelicerikekosistemi</div>
+    <div class="d">Serilerin tanıtımı ve yeni paylaşımlar</div></div>
+    <span class="go">→</span>
+  </a>
 
-  <section>
-    <h2>Kurum kodları</h2>
-    <ul>
-      <li><div class="row">
-        <div class="txt"><div class="t">Eğit Akademi</div>
-        <div class="d"><span class="code" id="c0">abelmatematik</span></div></div>
-        <button class="copy" data-target="c0">Kopyala</button></div></li>
-      <li><div class="row">
-        <div class="txt"><div class="t">TG Akademi</div>
-        <div class="d"><span class="code" id="c1">abelmatematiktg</span></div></div>
-        <button class="copy" data-target="c1">Kopyala</button></div></li>
-    </ul>
-    <p class="note">Kendi hazırlığımda kullandığım kurumlarda geçerli kodlar.</p>
-  </section>
+  <h2>Kurum kodları</h2>
+  <div class="card clay codes">
+    <div class="code-row">
+      <div class="txt"><div class="t">Eğit Akademi</div><span class="code" id="c0">abelmatematik</span></div>
+      <button class="copy" data-target="c0">Kopyala</button>
+    </div>
+    <div class="code-row">
+      <div class="txt"><div class="t">TG Akademi</div><span class="code" id="c1">abelmatematiktg</span></div>
+      <button class="copy" data-target="c1">Kopyala</button>
+    </div>
+  </div>
+  <p class="note">Kendi hazırlığımda kullandığım kurumlarda geçerli kodlar.</p>
 
   <footer>
     <a href="https://www.instagram.com/abelmatematik/" target="_blank" rel="noopener">@abelmatematik</a>
@@ -119,7 +128,7 @@
   document.querySelectorAll('button.copy').forEach(function(b){
     b.addEventListener('click',function(){
       var t=document.getElementById(b.dataset.target).textContent;
-      var done=function(){b.textContent='Kopyalandı';setTimeout(function(){b.textContent='Kopyala'},1600)};
+      var done=function(){b.textContent='Kopyalandı ✓';setTimeout(function(){b.textContent='Kopyala'},1600)};
       if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}
     });
   });
