@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>120 Günlük Çalışma Programı · Abel Matematik</title>
+<meta name="description" content="2 Ocak – 1 Mayıs 2027 arası 120 günlük MEB-AGS ve ÖABT Matematik çalışma programı: lise matematik, ilköğretim matematik ve yalnız AGS.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,100;1,9..144,400..700,100&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2E2822;--gr:#6B6157;--line:#EAE3D8;--paper:#FBF7F0;--kart:#FFFFFF;
+--pembe:#F3DEDA;--pembe-k:#B9706A;--ada:#E1E8D3;--ada-k:#6F8A5E;--lav:#E8E0F1;--lav-k:#8768A8;--kum:#F3EAD8;--kir:#B8654E;
+--vurgu:var(--pembe);--vurgu-k:var(--pembe-k)}
+body[data-p="ilk"]{--vurgu:var(--ada);--vurgu-k:var(--ada-k)}
+body[data-p="ags"]{--vurgu:var(--lav);--vurgu-k:var(--lav-k)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--ink);font-family:Karla,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-size:17px;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px}
+.ust{display:flex;justify-content:space-between;align-items:center;padding:22px 0 0;font-size:14px;color:var(--gr)}
+.ust a{text-decoration:none;font-weight:600}
+header{padding:38px 0 6px}
+.kick{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--kir)}
+h1{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:750;font-size:clamp(32px,5.4vw,52px);line-height:1.08;margin-top:10px}
+h1 em{font-style:italic;font-weight:550;color:var(--kir)}
+.lead{margin-top:16px;font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.6;color:var(--gr);max-width:720px}
+/* sayaçlar */
+.sayac{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.sy{flex:1 1 180px;background:var(--kart);border:1px solid var(--line);border-radius:20px;padding:14px 18px;box-shadow:0 6px 20px rgba(80,60,40,.06)}
+.sy small{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--gr);text-transform:uppercase}
+.sy b{font-family:Fraunces,Georgia,serif;font-weight:750;font-size:38px;line-height:1.1}
+.sy span{font-size:15px;color:var(--gr);margin-left:4px}
+.sy.s1{background:var(--pembe);border-color:transparent}.sy.s2{background:var(--ada);border-color:transparent}.sy.s3{background:var(--lav);border-color:transparent}
+h2{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:750;font-size:30px;margin:58px 0 6px}
+.alt{color:var(--gr);line-height:1.6;max-width:760px}
+/* program seçimi */
+.secim{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.pk{font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;border:2px solid transparent;border-radius:22px;padding:18px 18px 16px;transition:transform .15s,box-shadow .15s}
+.pk:hover{transform:translateY(-2px)}
+.pk b{display:block;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:21px;line-height:1.2}
+.pk span{display:block;margin-top:8px;font-size:15px;line-height:1.5;color:#4E463E}
+.pk i{display:inline-block;margin-top:12px;font-style:normal;font-size:13px;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.65)}
+.pk.p-lise{background:var(--pembe)}.pk.p-ilk{background:var(--ada)}.pk.p-ags{background:var(--lav)}
+.pk[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 8px 24px rgba(60,40,30,.12)}
+.pk[aria-pressed="true"] i{background:var(--ink);color:#fff}
+/* bugün kartı */
+.bugun{margin-top:22px;border-radius:24px;background:var(--kart);border:1px solid var(--line);box-shadow:0 10px 30px rgba(80,60,40,.08);padding:22px 24px;border-top:8px solid var(--vurgu-k)}
+.bg-ust{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bg-gun{font-family:Fraunces,Georgia,serif;font-weight:750;font-size:28px}
+.bg-gun span{color:var(--vurgu-k)}
+.bg-tarih{color:var(--gr);font-size:15px}
+.bg-sure{font-size:14px;color:var(--gr);margin-top:2px}
+.bg-not{font-family:Fraunces,Georgia,serif;font-size:18px;line-height:1.55;margin-top:10px}
+.btn{display:inline-block;font-weight:700;border-radius:999px;padding:11px 20px;text-decoration:none;font-size:16px;background:var(--ink);color:#FFF8EE;margin-top:16px;cursor:pointer;border:0;font-family:inherit}
+.btn.acik{background:var(--vurgu);color:var(--ink)}
+/* görev listesi */
+.gl{list-style:none;margin-top:14px}
+.gl li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;margin-top:7px;background:var(--c)}
+.gl input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--ink);cursor:pointer}
+.gl label{cursor:pointer;line-height:1.4}
+.gl small{display:block;font-size:12px;color:#5A5148;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.gl em{font-style:normal;color:#5A5148}
+.gl input:checked+label{color:#9A9086;text-decoration:line-through;text-decoration-color:#B8AEA3}
+/* uzun görsel */
+.uzun{margin-top:18px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 10px 30px rgba(80,60,40,.08)}
+.uzun .kap{max-height:78vh;overflow:auto}
+.uzun img{display:block;width:100%;height:auto}
+.uzun .alt-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--vurgu);font-size:15px;flex-wrap:wrap}
+.uzun .alt-bar a{font-weight:700}
+/* haftalar */
+.hf-nav{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:12px}
+.hf-nav button{font:inherit;font-weight:700;border:0;background:var(--vurgu);border-radius:999px;width:46px;height:46px;cursor:pointer;font-size:22px;color:var(--ink)}
+.hf-nav button:disabled{opacity:.35;cursor:default}
+.hf-ad{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:21px;text-align:center}
+.hf-ad small{display:block;font-family:Karla,sans-serif;font-weight:500;font-size:14px;color:var(--gr)}
+.gunler{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:14px}
+.gk{border:1px solid var(--line);border-radius:16px;padding:10px 9px;background:var(--kart);cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:94px;position:relative}
+.gk b{display:block;font-family:Fraunces,Georgia,serif;font-size:19px}
+.gk span{display:block;font-size:12.5px;color:var(--gr);margin-top:1px}
+.gk i{display:block;font-style:normal;font-size:12.5px;font-weight:700;margin-top:8px;color:var(--gr)}
+.gk.den{background:var(--paper)}
+.gk.bugun-k{background:var(--vurgu);border-color:var(--vurgu-k)}
+.gk.sec{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.gk.tam i{color:var(--ada-k)}
+.ops{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--lav-k);vertical-align:-1px;font-style:normal;font-size:8px;line-height:12px;text-align:center;color:#fff;font-weight:700;margin-left:3px}
+.gk .ops{position:absolute;top:9px;right:9px;margin:0}
+.gk .ops+.ops{right:25px}
+.detay{margin-top:14px;border:1px solid var(--line);border-radius:20px;padding:18px 20px;background:var(--kart)}
+.detay h3{font-family:Fraunces,Georgia,serif;font-size:22px}
+.detay p{color:var(--gr);font-size:14.5px;margin-top:2px}
+/* son hafta, indir */
+.sh{margin-top:16px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--kart)}
+.sh div{display:grid;grid-template-columns:160px 1fr;gap:14px;padding:12px 18px;border-top:1px solid var(--line);line-height:1.45}
+.sh div:first-child{border-top:0}
+.sh b{font-family:Fraunces,Georgia,serif}
+.indir{display:grid;grid-template-columns:minmax(0,520px);gap:14px;margin-top:16px}
+.ik{border-radius:20px;padding:18px;text-decoration:none;background:var(--kart);border:1px solid var(--line);box-shadow:0 6px 20px rgba(80,60,40,.06);transition:transform .15s}
+.ik:hover{transform:translateY(-2px)}
+.ik b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px}
+.ik span{display:block;color:var(--gr);margin-top:6px;line-height:1.5;font-size:15px}
+.ik u{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;text-decoration:none;background:var(--vurgu);border-radius:999px;padding:4px 12px}
+.notlar{margin-top:14px;line-height:1.65;max-width:780px}
+.notlar p+p{margin-top:12px}
+.kocluk{margin-top:58px;border-radius:26px;background:var(--pembe);padding:26px 26px 24px}
+.kocluk h2{margin:0 0 8px;font-size:26px}
+.kocluk p{line-height:1.6;max-width:680px}
+.kocluk a{display:inline-block;margin-top:14px;font-weight:700;text-decoration:none;background:var(--ink);color:#FFF8EE;border-radius:999px;padding:10px 18px}
+footer{text-align:center;color:var(--gr);font-size:14px;margin:60px 0 40px;line-height:1.8}
+footer a{text-decoration:underline}
+[hidden]{display:none!important}
+@media(max-width:760px){
+ .secim{grid-template-columns:1fr}
+ .indir{grid-template-columns:1fr}
+ .gunler{grid-template-columns:repeat(4,1fr)}
+ .sh div{grid-template-columns:1fr;gap:2px}
+}
+@media(max-width:520px){.sayac{gap:8px}.sy{flex:1 1 0;padding:10px 10px;border-radius:16px}.sy b{font-size:26px}.sy small{font-size:10.5px;letter-spacing:.02em}.sy span{display:block;margin:0;font-size:12px}.uzun img{width:860px;max-width:none}}
+@media(max-width:420px){.gunler{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body data-p="lise">
+<div class="wrap">
+<div class="ust"><a href="/">← Abel Matematik</a><span>2 Ocak – 1 Mayıs 2027</span></div>
+<header>
+  <div class="kick">Ücretsiz çalışma programı</div>
+  <h1>Sınava kalan <em>120 gün</em> için bir yol haritası</h1>
+  <p class="lead">Son 120 günü belli bir düzen içinde geçirmek isteyenler için hazırlamaya çalıştığım bir program bu. 2 Ocak'ta başlıyor, 1 Mayıs'ta bitiyor. Kendi çalışmanıza göre esnetebileceğiniz bir iskelet gibi düşünebilirsiniz.</p>
+  <div class="sayac" id="sayac">
+    <div class="sy s1"><small id="sy1a">Programa</small><b id="sy1">–</b><span id="sy1b">gün</span></div>
+    <div class="sy s2"><small>AGS'ye</small><b id="sy2">–</b><span>gün · 8 Mayıs</span></div>
+    <div class="sy s3"><small>ÖABT'ye</small><b id="sy3">–</b><span>gün · 9 Mayıs</span></div>
+  </div>
+</header>
+
+<h2>Hangi program size uygun?</h2>
+<p class="alt">Üç program var. Seçtiğiniz program bu tarayıcıda hatırlanıyor; aşağıdaki her şey ona göre değişiyor.</p>
+<div class="secim" role="group" aria-label="Program seçimi">
+  <button class="pk p-lise" data-p="lise" aria-pressed="true"><b>Lise Matematik ve AGS</b><span>AGS'nin tamamı ve lise ÖABT Matematik; diferansiyel denklemler dahil. Günde ortalama 7,5 saat.</span><i>Lise</i></button>
+  <button class="pk p-ilk" data-p="ilk" aria-pressed="false"><b>İlköğretim Matematik ve AGS</b><span>AGS'nin tamamı ve ilköğretim ÖABT Matematik; düzlem geometriye daha çok yer var. Günde ortalama 7,5 saat.</span><i>İlköğretim</i></button>
+  <button class="pk p-ags" data-p="ags" aria-pressed="false"><b>Yalnız AGS</b><span>ÖABT'si başka bir branşta olanlar ya da yalnız AGS'ye çalışanlar için. Günde ortalama 5 saat, bol tekrar.</span><i>Yalnız AGS</i></button>
+</div>
+
+<section id="bugun"><div class="bugun" id="bg"></div></section>
+
+<div id="tamami-blok">
+<h2 id="tamami">Programın tamamı</h2>
+<p class="alt">120 günün tamamı ve hangi dersin ne zaman başlayıp bittiğini gösteren akış tek bir uzun görselde. Çerçevenin içinde kaydırarak bakabilirsiniz.</p>
+<div class="uzun"><div class="kap"><img id="afisimg" alt="Seçilen 120 günlük programın tamamı" loading="lazy"></div>
+<div class="alt-bar"><span id="afisad"></span><a id="afislink" target="_blank" rel="noopener">Afişi PDF olarak aç →</a></div></div>
+</div>
+
+<h2>Haftalar</h2>
+<p class="alt">Bir güne dokunduğunuzda o günün işleri açılıyor. Kutucukları işaretleyerek ilerlemenizi takip edebilirsiniz.</p>
+<div class="hf-nav"><button id="geri" aria-label="Önceki hafta">‹</button><div class="hf-ad" id="hfad"></div><button id="ileri" aria-label="Sonraki hafta">›</button></div>
+<div class="gunler" id="gunler"></div>
+<div class="detay" id="detay" hidden></div>
+
+<h2>Son hafta</h2>
+<p class="alt" id="shnot"></p>
+<div class="sh" id="sh"></div>
+
+<h2>İndir</h2>
+<div class="indir">
+  <a class="ik" id="d-afis" target="_blank" rel="noopener"><b>Afiş</b><span>Programın tamamı tek uzun sayfada. Ekranda yakınlaştırarak bakabilir, bilgisayarınıza kaydedebilirsiniz. Gün gün takip için bu sayfaya dönmeniz yeterli.</span><u>PDF</u></a>
+</div>
+
+<h2>Nasıl kullanılır?</h2>
+<div class="notlar">
+  <p>Programdaki soru sayıları en az çözülmesi gerekenler; vaktiniz oldukça artırabilirsiniz. Konu videolarındaki örnek soruları, videoyu durdurup önce kendiniz çözmeniz daha verimli olur. Çıkmışları hızlıca geçmeden, çözümleriyle birlikte çalışmanızı öneririm.</p>
+  <p>Denemenin analizini aynı gün bitirip yanlışları bir yanlış defterine geçirmek en sağlıklısı. Sınava yaklaştıkça en çok işinize yarayacak kaynaklardan biri o defter olacak.</p>
+  <p>İşaretledikleriniz yalnızca bu cihazda ve bu tarayıcıda saklanıyor. Gün, Türkiye saatine göre kendiliğinden değişiyor.</p>
+</div>
+
+<div class="kocluk">
+  <h2>Programı birlikte kurmak isterseniz</h2>
+  <p>Bu program herkese aynı iskeleti sunuyor. Geride kaldıysanız, ÖABT'niz başka bir branştaysa ya da kendi hızınıza göre bir düzen istiyorsanız birebir çalışabiliriz.</p>
+  <a href="/#kocluk">Koçluk hakkında →</a>
+</div>
+
+<footer><a href="https://www.instagram.com/abelmatematik/" target="_blank" rel="noopener">@abelmatematik</a> · <a href="/">abelmatematik.com</a> · <a href="/link/">Tüm bağlantılar</a><br>“Abel Matematik” tescilli markadır.</footer>
+</div>
+<script>
+var PR={lise:{ad:'Lise Matematik ve AGS',brn:'Lise'},ilk:{ad:'İlköğretim Matematik ve AGS',brn:'İlköğretim'},ags:{ad:'Yalnız AGS',brn:''}};
+var RENK={'Sözel':'#F6ECCB','Sayısal':'#E3E9EF','Tarih ve Coğrafya':'#F2DED3','Tarih':'#F2DED3','Coğrafya':'#E3EAD6','Eğitim ve Mevzuat':'#EAE3F1','Eğitim Bilimleri':'#EAE3F1','Mevzuat':'#ECE8DA','ÖABT konu':'#F1E8D6','ÖABT soru':'#F6F0E4','Geometri ve Uygulamalı':'#EEE6DA','AGS':'#F6E3DD','ÖABT':'#F1E8D6','Çıkmış':'#F6E3DD'};
+var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+var GUN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+var YIL=['2013 ve 2014','2015 ve 2016','2017 ve 2018','2019 ve 2020','2021 ve 2022','2023 ve 2024'];
+var MG=['2 Mayıs Pazar','3 Mayıs Pazartesi','4 Mayıs Salı','5 Mayıs Çarşamba','6 Mayıs Perşembe','7 Mayıs Cuma','8 Mayıs Cumartesi','9 Mayıs Pazar'];
+function sonHafta(p){
+  if(p==='ags'){var s=MG.slice(0,6).map(function(g){return [g,'AGS genel denemesi']});s.push([MG[6],'AGS sınavı']);return s}
+  var b=PR[p].brn;var s=MG.slice(0,6).map(function(g,i){return [g,YIL[i]+' '+b+' ÖABT Matematik çıkmışları ve AGS genel denemesi']});
+  s.push([MG[6],'AGS sınavı']);s.push([MG[7],'ÖABT sınavı']);return s}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function tr(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]))}
+function yaz(d){return d.getUTCDate()+' '+AY[d.getUTCMonth()]+' '+GUN[d.getUTCDay()]}
+function sure(dk){var s=Math.floor(dk/60),m=dk%60;return 'yaklaşık '+s+(m?',5':'')+' saat'}
+function bugunStr(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){var n=new Date();return n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2)}}
+var BUGUN=tr(bugunStr()), q=location.search.match(/gun=(\d+)/);
+function fark(s){return Math.round((tr(s)-BUGUN)/864e5)}
+var FARK=-fark('2027-01-02'); if(q)FARK=+q[1]-1;
+// sayaçlar
+(function(){var a=fark('2027-01-02');
+  if(FARK<0){document.getElementById('sy1').textContent=a;document.getElementById('sy1a').textContent='Programın başlamasına';}
+  else if(FARK<120){document.getElementById('sy1a').textContent='Bugün programın';document.getElementById('sy1').textContent=(FARK+1)+'.';document.getElementById('sy1b').textContent='günü';}
+  else document.getElementById('sayac').firstElementChild.hidden=true;
+  var x=fark('2027-05-08'),y=fark('2027-05-09');
+  document.getElementById('sy2').textContent=Math.max(x,0);document.getElementById('sy3').textContent=Math.max(y,0);})();
+var P='lise';try{var k=localStorage.getItem('abel120-p');if(k&&PR[k])P=k}catch(e){}
+var qp=location.search.match(/p=(lise|ilk|ags)/);if(qp)P=qp[1];
+var G=[],KAYIT={},H=0,SEC=null,ONB={};
+function kaydet(){try{localStorage.setItem('abel120-'+P,JSON.stringify(KAYIT))}catch(e){}}
+function isaret(d){return (d.ops?'<i class="ops" title="Az soru gelen konu var"></i>':'')+(d.ilk?'<i class="ops" title="İlköğretim için isteğe bağlı">İ</i>':'')}
+function tamam(d){var n=0;d.i.forEach(function(x,j){if(KAYIT[d.g+'-'+j])n++});return n}
+function liste(d){var h='<ul class="gl">';
+  d.i.forEach(function(x,j){var id='c'+d.g+'-'+j,p=x[1].split(' — ');
+    h+='<li style="--c:'+(RENK[x[0]]||'#F3EEE6')+'"><input type="checkbox" id="'+id+'" data-k="'+d.g+'-'+j+'"'+(KAYIT[d.g+'-'+j]?' checked':'')+'><label for="'+id+'"><small>'+esc(x[0])+'</small><b>'+esc(p[0])+'</b>'+(p.length>1?' <em>· '+esc(p.slice(1).join(' · '))+'</em>':'')+'</label></li>'});
+  return h+'</ul>'}
+document.addEventListener('change',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-k');if(!k)return;if(e.target.checked)KAYIT[k]=1;else delete KAYIT[k];kaydet();
+  document.querySelectorAll('input[data-k="'+k+'"]').forEach(function(x){x.checked=e.target.checked});hafta(H);var t=document.getElementById('bgt');if(t&&FARK>=0&&FARK<120)t.textContent=tamam(G[FARK]);});
+function bugunKarti(){var bg=document.getElementById('bg'),h='';
+  if(FARK<0){
+    h='<div class="bg-ust"><div class="bg-gun">'+PR[P].ad+' · <span>2 Ocak</span>\'ta başlıyor</div><div class="bg-tarih">'+(-FARK)+' gün kaldı</div></div>'+
+      '<p class="bg-not">Başlamadan önce kaynakları hazırlamakta fayda var: ÖSYM\'nin sitesindeki MEB-AGS, KPSS ve ÖABT çıkmışları, ünite sonları için küçük bir soru bankası ve bir deneme seti. Bir de yanlış defteri. Programın tamamına aşağıdan göz atabilirsiniz.</p>'+
+      '<a class="btn" href="#tamami">Programın tamamını gör</a> <a class="btn acik" href="#hafta">İlk haftaya bak</a>';
+  } else if(FARK<120){var d=G[FARK];
+    h='<div class="bg-ust"><div class="bg-gun">Bugün <span>'+d.g+'. gün</span> '+isaret(d)+'</div><div class="bg-tarih">'+yaz(tr(d.t))+'</div></div>'+
+      '<div class="bg-sure">'+PR[P].ad+' · '+sure(d.dk)+' · <span id="bgt">'+tamam(d)+'</span>/'+d.i.length+' tamamlandı</div>'+liste(d);
+  } else {var s=sonHafta(P),i=FARK-120;
+    if(i<s.length)h='<div class="bg-ust"><div class="bg-gun">'+(/sınavı/.test(s[i][1])?'Sınav günü':'Son hafta')+'</div><div class="bg-tarih">'+s[i][0]+'</div></div><p class="bg-not"><b>'+s[i][1]+'</b></p>'+(/sınavı/.test(s[i][1])?'<p class="bg-not">Sınavda başarılar dilerim.</p>':'');
+    else h='<div class="bg-gun">Program tamamlandı.</div><p class="bg-not">Emeğinizin karşılığını almanız dileğiyle.</p>';}
+  bg.innerHTML=h}
+function hafta(n){H=n;var bas=n*7,son=Math.min(bas+7,120);
+  document.getElementById('hfad').innerHTML=(n+1)+'. hafta<small>'+yaz(tr(G[bas].t)).replace(/ \S+$/,'')+' – '+yaz(tr(G[son-1].t)).replace(/ \S+$/,'')+'</small>';
+  var h='';for(var k=bas;k<son;k++){var d=G[k],t=tamam(d);
+    h+='<button class="gk'+(d.i.length<=1?' den':'')+(k===FARK?' bugun-k':'')+(SEC===k?' sec':'')+(t&&t===d.i.length?' tam':'')+'" data-g="'+k+'">'+isaret(d)+'<b>'+d.g+'. gün</b><span>'+yaz(tr(d.t)).replace(/ (\S+)$/,'<br>$1')+'</span><i>'+t+'/'+d.i.length+'</i></button>'}
+  document.getElementById('gunler').innerHTML=h;
+  document.getElementById('geri').disabled=n===0;document.getElementById('ileri').disabled=n===17}
+document.getElementById('gunler').addEventListener('click',function(e){var b=e.target.closest('.gk');if(!b)return;SEC=+b.getAttribute('data-g');var d=G[SEC];
+  var det=document.getElementById('detay');det.hidden=false;det.innerHTML='<h3>'+d.g+'. gün '+isaret(d)+'</h3><p>'+yaz(tr(d.t))+' · '+sure(d.dk)+'</p>'+liste(d);hafta(H);det.scrollIntoView({behavior:'smooth',block:'nearest'})});
+document.getElementById('geri').onclick=function(){if(H>0){SEC=null;document.getElementById('detay').hidden=true;hafta(H-1)}};
+document.getElementById('ileri').onclick=function(){if(H<17){SEC=null;document.getElementById('detay').hidden=true;hafta(H+1)}};
+function ciz(){document.body.setAttribute('data-p',P);
+  document.querySelectorAll('.pk').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-p')===P?'true':'false')});
+  try{KAYIT=JSON.parse(localStorage.getItem('abel120-'+P)||'{}')}catch(e){KAYIT={}}
+  document.getElementById('afisimg').src=P+'-afis.jpg';document.getElementById('afisad').textContent=PR[P].ad;
+  document.getElementById('afislink').href=P+'-afis.pdf';
+  document.getElementById('d-afis').href=P+'-afis.pdf';
+  var s=sonHafta(P);document.getElementById('sh').innerHTML=s.map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+  document.getElementById('shnot').textContent=P==='ags'?'Program 1 Mayıs\'ta bitiyor. Sınava kadar kalan günlerde her gün bir AGS genel denemesi var.':'Program 1 Mayıs\'ta bitiyor. Sınava kadar kalan günlerde '+PR[P].brn+' ÖABT Matematik çıkmışları geçmişten bugüne her gün iki yıl olarak çözülüyor.';
+  SEC=null;document.getElementById('detay').hidden=true;
+  H=Math.max(0,Math.min(17,Math.floor(Math.max(FARK,0)/7)));
+  bugunKarti();hafta(H)}
+function yukle(p){P=p;try{localStorage.setItem('abel120-p',P)}catch(e){}
+  if(ONB[p]){G=ONB[p];ciz();return}
+  fetch(p+'.json').then(function(r){return r.json()}).then(function(v){ONB[p]=v;G=v;ciz()})}
+document.querySelectorAll('.pk').forEach(function(b){b.onclick=function(){yukle(b.getAttribute('data-p'))}});
+document.getElementById('gunler').parentNode.insertBefore(Object.assign(document.createElement('span'),{id:'hafta'}),document.querySelector('.hf-nav'));
+yukle(P);
+</script>
+</body>
+</html>
