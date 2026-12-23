@@ -169,6 +169,13 @@ footer a{text-decoration:underline}
 .nh figure img{display:block;max-width:100%;max-height:540px;width:auto;height:auto;border-radius:6px;box-shadow:0 14px 34px -14px rgba(40,30,20,.35)}
 @media(max-width:820px){.nh .in{grid-template-columns:minmax(0,1fr);gap:24px}.nh .st:nth-of-type(even) .tx{order:0}.nh .st{padding:36px 0}}
 .nh figure{cursor:zoom-in;position:relative}
+.nh .sl3{display:block;padding-bottom:52px}
+.nh .sw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;width:100%}
+.nh .sw::-webkit-scrollbar{display:none}
+.nh .sw img{flex:0 0 100%;scroll-snap-align:center;object-fit:contain;max-height:540px;box-shadow:none}
+.nh .dots{position:absolute;left:14px;bottom:10px;display:flex;gap:6px}
+.nh .dots button{font:inherit;font-size:12.5px;border:1px solid var(--c);background:#fff;color:var(--c);border-radius:99px;padding:4px 11px;cursor:pointer}
+.nh .dots button.on{background:var(--c);color:#fff}
 .nh figure::after{content:"Büyütmek için dokunun";position:absolute;right:14px;bottom:10px;font-size:12.5px;background:rgba(255,255,255,.9);color:var(--ink);padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(25,22,20,.88);display:flex;align-items:center;justify-content:center;padding:18px;cursor:zoom-out;overflow:auto}
 .lb[hidden]{display:none}
@@ -198,8 +205,8 @@ footer a{text-decoration:underline}
       <figure><img src="img/vitrin_note.jpg" alt="ABEL.NOTE örnek sayfa" loading="lazy"></figure>
     </div></section>
     <section class="st" id="board" style="--c:#5E7286"><div class="in">
-      <div class="tx"><div class="no"><b>3</b>Bütünü gör</div><h3><small>ABEL.BOARD</small>Ünite tahtaları</h3><p class="sl">Her parça bir bütüne aittir.</p><p>Ünite tahtaları bir ünitenin bütün konularını tek sayfada toplar. Kavramlar renkli sütunlarda yan yana durur, dönemler ve sıralamalar ise altta bir zaman çizgisinde akar. Konular arasında kaybolduğunuzu hissettiğinizde büyük resmi bir bakışta görürsünüz.</p><p class="wh"><b>Ne zaman?</b> Bir üniteyi bitirdiğinizde ve sınavdan önceki son tekrarda.</p></div>
-      <figure><img src="img/vitrin_board.jpg" alt="ABEL.BOARD Piaget bilişsel gelişim ünite tahtası" loading="lazy"></figure>
+      <div class="tx"><div class="no"><b>3</b>Bütünü gör</div><h3><small>ABEL.BOARD</small>Ünite tahtaları</h3><p class="sl">Her parça bir bütüne aittir.</p><p>Ünite tahtaları bir ünitenin bütün konularını tek sayfada, birbirine bağlı olarak toplar. Konular arasında kaybolduğunuzu hissettiğinizde büyük resmi bir bakışta görürsünüz.</p><p class="wh"><b>Ne zaman?</b> Bir üniteyi bitirdiğinizde ve sınavdan önceki son tekrarda.</p></div>
+      <figure class="sl3"><div class="sw"><img src="img/vitrin_board.jpg" alt="ABEL.BOARD Gelişim Psikolojisi ünite tahtası" loading="lazy"><img src="img/vitrin_board2.jpg" alt="ABEL.BOARD Tarih ünite tahtası" loading="lazy"><img src="img/vitrin_board3.jpg" alt="ABEL.BOARD Coğrafya ünite tahtası" loading="lazy"></div><div class="dots"><button type="button" class="on">Eğitim</button><button type="button">Tarih</button><button type="button">Coğrafya</button></div></figure>
     </div></section>
     <section class="st" id="focus" style="--c:#C27C86"><div class="in">
       <div class="tx"><div class="no"><b>4</b>Karıştırma</div><h3><small>ABEL.FOCUS</small>Odak sayfaları</h3><p class="sl">Her ayrıntı aynı öneme sahip değildir.</p><p>Odak sayfaları her konu için dört ayrı soruya cevap verir:</p><ul class="sub"><li><b>MISTAKE:</b> En sık nerede yanılıyoruz?</li><li><b>EDGE:</b> Hangi ince ayrıntı gözden kaçıyor?</li><li><b>CROSS:</b> Bu konu başka derslerde nerede karşımıza çıkıyor?</li><li><b>PRIORITY:</b> Soruların döndüğü üç tema hangisi?</li></ul><p class="wh"><b>Ne zaman?</b> Konuyu bildiğinizi düşündüğünüz ama yine de yanlış yaptığınızda.</p></div>
@@ -226,7 +233,9 @@ footer a{text-decoration:underline}
 <div class="lb" id="lb" hidden><button type="button" aria-label="Kapat">×</button><img alt=""></div>
 <script>
 {const L=document.getElementById('lb'),I=L.querySelector('img');
-document.querySelectorAll('.nh figure img').forEach(im=>im.parentElement.addEventListener('click',()=>{I.src=im.getAttribute('src').replace('.jpg','_b.jpg');I.alt=im.alt;L.hidden=false;document.body.style.overflow='hidden'}));
+document.querySelectorAll('.nh figure').forEach(f=>{const sw=f.querySelector('.sw'),bs=f.querySelectorAll('.dots button');
+if(sw){bs.forEach((b,i)=>b.addEventListener('click',e=>{e.stopPropagation();sw.scrollTo({left:i*sw.clientWidth,behavior:'smooth'})}));sw.addEventListener('scroll',()=>{const k=Math.round(sw.scrollLeft/sw.clientWidth);bs.forEach((b,i)=>b.classList.toggle('on',i===k))})}
+f.addEventListener('click',e=>{const im=e.target.closest('img')||(sw?sw.children[Math.round(sw.scrollLeft/sw.clientWidth)]:f.querySelector('img'));I.src=im.getAttribute('src').replace('.jpg','_b.jpg');I.alt=im.alt;L.hidden=false;document.body.style.overflow='hidden'})});
 const close=()=>{L.hidden=true;I.removeAttribute('src');document.body.style.overflow=''};
 L.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape'&&!L.hidden)close()});}
 </script>
