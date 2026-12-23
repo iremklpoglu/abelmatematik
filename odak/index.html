@@ -327,17 +327,19 @@ function archDesk(){ // mimar masası
   // lamba
   g.strokeStyle='#2E2822';g.lineWidth=7;g.beginPath();g.moveTo(1180,640);g.lineTo(1180,470);g.lineTo(1100,430);g.stroke();g.fillStyle='#2F4A6B';g.beginPath();g.moveTo(1060,410);g.lineTo(1130,416);g.lineTo(1120,452);g.lineTo(1066,448);g.closePath();g.fill();g.fillStyle='#3B3F46';g.beginPath();g.ellipse(1180,642,32,8,0,0,7);g.fill();
 }
+let PAPERS=[];
 const TRAY=[{x:1000,y:672,c:'#C9A043',ad:'NOTLAR'},{x:1070,y:672,c:'#5E7286',ad:'SORULAR'},{x:1140,y:672,c:'#7F9B82',ad:'ÇÖZÜMLER'}];
 function paperMini(kind){g.fillStyle='#FFFFFF';g.fillRect(-15,-11,30,22);g.strokeStyle='#D8D2C8';g.lineWidth=.8;g.strokeRect(-15,-11,30,22);
   if(kind===0){g.strokeStyle='#C9D6E6';for(let i=0;i<4;i++){g.beginPath();g.moveTo(-11,-6+i*4);g.lineTo(11,-6+i*4);g.stroke()}g.strokeStyle='#C9A043';g.beginPath();g.moveTo(-11,-8);g.lineTo(2,-8);g.stroke()}
   else if(kind===1){g.fillStyle='#5E7286';g.font='700 7px Karla';g.fillText('1)',-12,-3);g.strokeStyle='#BDB4A6';for(let i=0;i<3;i++){g.beginPath();g.moveTo(-4,-6+i*5);g.lineTo(12,-6+i*5);g.stroke()}}
   else{g.strokeStyle='#7F9B82';g.beginPath();g.moveTo(-11,6);g.quadraticCurveTo(-2,-14,10,6);g.stroke();g.strokeStyle='#BDB4A6';g.beginPath();g.moveTo(-12,7);g.lineTo(12,7);g.stroke()}}
-function deskPapers(t){const r=S.run,s=SURE[r?r.si:S.cfg.si];const N=s.m*KAG;const R=rng(S.seed);const p=(r&&r.phase==='calis')?P.pct:(r?1:0);
+function deskPapers(t){const r=S.run,s=SURE[r?r.si:S.cfg.si];const masa=(r?r.act:S.cfg.act)==='masa';const N=masa?s.m*KAG:0;PAPERS=[];const R=rng(S.seed);const p=(r&&r.phase==='calis')?P.pct:(r?1:0);
   const placed=Math.floor(p*N);const cnt=[0,0,0];
-  for(let i=0;i<N;i++){const kind=Math.floor(R()*3),mx=690+R()*290,my=652+R()*108,mr=(R()-.5)*2.6;
+  for(let i=0;i<N;i++){const kind=Math.floor(R()*3),mx=690+R()*290,my=652+R()*108,mr=(R()-.5)*2.6;PAPERS.push({kind,mx,my});
     if(i<placed){cnt[kind]++;continue}
     g.save();g.translate(mx,my);g.rotate(mr);g.scale(1.35,1.35);g.fillStyle='rgba(60,35,15,.12)';g.fillRect(-14,-9,30,22);paperMini(kind);g.restore()}
   // tepsilerdeki yığınlar
+  if(!masa){cnt[0]=8;cnt[1]=6;cnt[2]=7}
   TRAY.forEach((tr,k)=>{const h=Math.min(cnt[k]*1.2,60);for(let j=0;j<Math.min(cnt[k],50);j++){g.fillStyle=j%2?'#FFFFFF':'#F4F0E8';g.fillRect(tr.x+10,tr.y+2-j*1.2,44,3)}});
   // araçlar: cetvel, gönye, pergel → yerlerine
   const tools=[{k:'cetvel',mx:820,my:740,mr:.5,tx:930,ty:752,tr:0,th:.3},{k:'gonye',mx:760,my:700,mr:1.2,tx:960,ty:630,tr:0,th:.55},{k:'pergel',mx:980,my:720,mr:-.8,tx:1188,ty:596,tr:0,th:.8}];
@@ -347,27 +349,31 @@ function deskPapers(t){const r=S.run,s=SURE[r?r.si:S.cfg.si];const N=s.m*KAG;con
     else{g.strokeStyle='#5E6570';g.lineWidth=3;g.beginPath();g.moveTo(0,-26);g.lineTo(-10,20);g.moveTo(0,-26);g.lineTo(10,20);g.stroke();g.fillStyle='#2E2822';g.beginPath();g.arc(0,-28,4,0,7);g.fill()}
     g.restore()});
   return{placed,N}}
-function bookcaseW(x,y,placed,tidyAll){const cw=205,ch=840,sh=(ch-24)/6;
+const CASEX={};
+function bookcaseW(x,y,ci,tidyUntil,messyUntil){const cw=205,ch=840,sh=(ch-24)/6;CASEX[ci]=x;
   g.fillStyle='rgba(120,90,60,.14)';g.fillRect(x+8,y+10,cw,ch);g.fillStyle='#E6D3B8';g.fillRect(x,y,cw,ch);g.fillStyle='#F6EEE2';g.fillRect(x+10,y+10,cw-20,ch-20);
-  for(let r=0;r<6;r++){const sb=y+12+(r+1)*sh;const base=r*RAF;const doneHere=tidyAll?RAF:Math.max(0,Math.min(RAF,placed-base));
-    const ids=[];for(let j=0;j<RAF;j++)ids.push(base+j+x*7);
-    const tidy=ids.slice(0,doneHere).map(i=>book(i)).sort((a,b)=>a.ci-b.ci);let bx=x+14;
+  for(let r=0;r<6;r++){const sb=y+12+(r+1)*sh;const base=ci*KITAPLIK+r*RAF;
+    const ids=[];for(let j=0;j<RAF;j++)ids.push(base+j);
+    const tidy=ids.filter(i=>i<tidyUntil).map(i=>book(i)).sort((a,b)=>a.ci-b.ci);let bx=x+14;
     tidy.forEach(b=>{const bh=(sh-14)*b.h;g.fillStyle=b.c;g.fillRect(bx,sb-bh-6,b.w*.62,bh);if(b.band){g.fillStyle='rgba(255,255,255,.4)';g.fillRect(bx,sb-bh*.75-6,b.w*.62,3)}bx+=b.w*.62+.6});
-    // dağınık olanlar
     g.save();g.beginPath();g.rect(x+10,sb-sh+6,cw-20,sh);g.clip();
-    const mess=ids.slice(doneHere).map(i=>book(i));const R=rng(r*31+x);let mx=bx+4,stack=0;
+    const mess=ids.filter(i=>i>=tidyUntil&&i<messyUntil).map(i=>book(i));const R=rng(base*7+3);let mx=Math.max(bx+6,x+14+ (tidyUntil>base?0:0)),stack=0;
     mess.forEach((b,k)=>{const bh=(sh-14)*b.h;if(mx>x+cw-26){return}
       if(k%4===3){g.fillStyle=b.c;g.fillRect(mx,sb-8-stack*9,bh*.8,8);stack++;if(stack>4){stack=0;mx+=bh*.8+4}}
       else{g.save();g.translate(mx,sb-6);g.rotate(-(.25+R()*.45));g.fillStyle=b.c;g.fillRect(0,-bh,b.w*.62,bh);g.restore();mx+=b.w*.62+5}});
     g.restore();
     g.fillStyle='#D9C2A2';g.fillRect(x+10,sb-6,cw-20,7)}
   return cw}
+function bookSlot(id){const ci=Math.floor(id/KITAPLIK),x=CASEX[ci];if(x==null)return null;const k=id%KITAPLIK,r=Math.floor(k/RAF),j=k%RAF;const sh=(840-24)/6;const sb=150+12+(r+1)*sh;
+  return{tx:x+16+j*5.6,mx:Math.min(x+175,x+30+j*5.6+40),y:sb-40}}
 function buildWorld(){const save=g;g=world.getContext('2d');const sW=W,sH=H;W=WW;H=WH;
   wall('ahsap',1000);windowAt(140,110,360,400,false);plant(440,520,1.1);woodFloor(1000);rug(1050,1180,560,80);
   // kitaplık duvarı
-  const full=Math.floor(S.books/KITAPLIK);const cur=S.books%KITAPLIK;const live=(S.run&&S.run.phase==='calis'&&S.run.act==='kitap')?P.books:S.books;
-  const lf=Math.floor(live/KITAPLIK),lc=live%KITAPLIK;let first=Math.max(0,lf-2);let bx=1330;
-  for(let i=first;i<=lf;i++){bookcaseW(bx,150,i<lf?KITAPLIK:lc,i<lf);if(i===lf)FOC.kitap=[bx-40,120,bx+250,1010];bx+=215}
+  const r_=S.run,kit=(r_?r_.act:S.cfg.act)==='kitap',sm=SURE[r_?r_.si:S.cfg.si].m;
+  const live=(r_&&r_.phase==='calis'&&r_.act==='kitap')?P.books:S.books;
+  const target=kit&&(!r_||r_.phase==='calis')?(r_?S.books:S.books)+sm*DK:live;
+  const cur=Math.floor(live/KITAPLIK),last=Math.max(cur,Math.floor(Math.max(target-1,0)/KITAPLIK));let first=Math.max(0,Math.min(cur-1,last-2));let bx=1330;
+  for(let i=first;i<=Math.min(last,first+2);i++){bookcaseW(bx,150,i,live,target);if(i===cur)FOC.kitap=[bx-40,120,bx+250,1010];bx+=215}
   while(bx<WW-150){g.fillStyle='rgba(120,90,60,.12)';g.fillRect(bx+8,160,205,840);g.fillStyle='#E6D3B8';g.fillRect(bx,150,205,840);g.fillStyle='#F6EEE2';g.fillRect(bx+10,160,185,820);for(let r=1;r<=6;r++){g.fillStyle='#D9C2A2';g.fillRect(bx+10,162+r*136-6,185,7)}bx+=215}
   if(first>0){g.fillStyle='#6B6157';g.font='700 22px Karla,system-ui';g.fillText('+'+first+' kitaplık daha',1330,135)}
   archDesk();
@@ -410,16 +416,29 @@ let VIEW='oda';
 function targetCam(){const r=S.run;let a=r?r.act:S.cfg.act;if((r&&r.phase==='mola')||(!r&&VIEW==='oda'))return{x:0,y:0,w:WW,h:WH};
   let [x0,y0,x1,y1]=FOC[a];let w=x1-x0,h=y1-y0;const asp=1000/680;if(w/h<asp){const nw=h*asp;x0-=(nw-w)/2;w=nw}else{const nh=w/asp;y0-=(nh-h)/2;h=nh}
   x0=Math.max(0,Math.min(WW-w,x0));y0=Math.max(0,Math.min(WH-h,y0));return{x:x0,y:y0,w,h}}
+function carryPath(u,from,src,dst){ // u: 0..1 tek bir nesnenin süresi
+  if(u<.4){const k=ease(u/.4);return{x:lerp(from.x,src.x,k),y:lerp(from.y,src.y,k),c:false}}
+  if(u<.5)return{x:src.x,y:src.y+Math.sin((u-.4)/.1*Math.PI)*6,c:u>.45};
+  if(u<.9){const k=ease((u-.5)/.4);return{x:lerp(src.x,dst.x,k),y:lerp(src.y,dst.y,k)-Math.sin(k*Math.PI)*30,c:true}}
+  return{x:dst.x,y:dst.y,c:u<.95}}
 function robotWorld(t){const r=S.run,mola=r&&r.phase==='mola',idle=!r||r.paused;
   if(mola){robot(SEAT[0],SEAT[1]-60,t,'mola',1.7);return}
-  const a=r?r.act:S.cfg.act;let x,y,sc=1.7;
+  const a=r?r.act:S.cfg.act;let x,y,sc=1.7,carry=null;
+  const live=r&&r.phase==='calis';const e=live?elapsed(r):0;
   if(!r){x=1150;y=930}
-  else if(a==='kitap'){const f=FOC.kitap;x=lerp(f[0]+60,f[2]-40,(Math.sin(t/1600)+1)/2);y=930}
-  else if(a==='masa'){x=lerp(720,1120,(Math.sin(t/1700)+1)/2);y=700;sc=1.15}
+  else if(a==='kitap'&&live){const n=e*DK/60,idx=S.books+Math.floor(n),u=n%1;const sl=bookSlot(idx),pv=bookSlot(Math.max(0,idx-1));
+    if(sl){const p=carryPath(u,{x:(pv?pv.tx:sl.tx)+20,y:(pv?pv.y:sl.y)},{x:sl.mx+20,y:sl.y},{x:sl.tx+20,y:sl.y});x=p.x;y=p.y;sc=1.2;if(p.c)carry={k:'kitap',c:book(idx).c}}
+    else{const f=FOC.kitap;x=f[0]+120;y=930}}
+  else if(a==='masa'&&live&&PAPERS.length){const n=e*KAG/60,idx=Math.min(PAPERS.length-1,Math.floor(n)),u=n%1;const pp=PAPERS[idx],tr=TRAY[pp.kind],pv=idx>0?TRAY[PAPERS[idx-1].kind]:{x:900,y:672};
+    const p=carryPath(u,{x:pv.x+32,y:pv.y-20},{x:pp.mx,y:pp.my-34},{x:tr.x+32,y:tr.y-34});x=p.x;y=p.y;sc=1.0;if(p.c)carry={k:'kagit',kind:pp.kind}}
+  else if(a==='kitap'){const f=FOC.kitap;x=f[0]+120;y=930}
+  else if(a==='masa'){x=900;y=650;sc=1.0}
   else if(a==='mum'){x=700;y=930;sc=1.2}
   else if(a==='kum'){x=640;y=930;sc=1.2}
   else{x=700;y=930;sc=1.2}
-  robot(x,y,t,idle?'idle':'work',sc)}
+  if(y<880&&a==='kitap'&&live){g.fillStyle='rgba(191,227,208,.35)';g.beginPath();g.ellipse(x,y+50*sc,14*sc,5*sc,0,0,7);g.fill()}
+  robot(x,y,t,idle?'idle':'work',sc);
+  if(carry){g.save();g.translate(x+26*sc,y+12*sc);g.scale(sc,sc);if(carry.k==='kitap'){g.rotate(-.2);g.fillStyle=carry.c;g.fillRect(-5,-22,10,30);g.fillStyle='rgba(255,255,255,.4)';g.fillRect(-5,-14,10,3)}else{g.rotate(.15);g.scale(1.2,1.2);paperMini(carry.kind)}g.restore()}}
 function draw(t){
   const key=[S.cfg.koltuk,S.run?S.run.act:S.cfg.act,S.run?S.run.si:S.cfg.si,S.run?S.run.phase:'',Math.floor(P.books||0),Math.floor((P.pct||0)*400),S.seed].join('|');
   if(key!==buildKey||t-lastBuild>4000){buildKey=key;lastBuild=t;buildWorld()}
