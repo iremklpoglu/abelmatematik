@@ -142,12 +142,80 @@ footer a{text-decoration:underline}
   <a class="pc" href="/program/?p=ilk" style="background:var(--ada)"><b>İlköğretim Matematik ve AGS</b><span>AGS'nin tamamı ve ilköğretim ÖABT Matematik.</span><i>Programa git →</i></a>
   <a class="pc" href="/program/?p=ags" style="background:var(--lav)"><b>Yalnız AGS</b><span>Günde ortalama 5 saat, bol tekrar.</span><i>Programa git →</i></a>
 </div></div>
-<div class="band" id="ornekler">
+<style>
+.nh{background:#fff;padding:56px 0 30px}
+.nh h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+.nh .lead{max-width:66ch;color:var(--gr);margin:16px 0 0}
+.nh .path{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.nh .path a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--c);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.nh .path a span{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.nh .path a:hover,.nh .path a:focus-visible{background:color-mix(in srgb,var(--c) 14%,transparent);outline:none}
+.nh .st{border-top:1px solid var(--line);padding:48px 0;scroll-margin-top:20px}
+.nh .st:first-of-type{margin-top:36px}
+.nh .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+.nh .st:nth-of-type(even) .tx{order:2}
+.nh .no{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--c)}
+.nh .no b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff}
+.nh h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.08;margin:14px 0 4px}
+.nh h3 small{display:block;font-family:inherit;font-size:15px;font-weight:700;letter-spacing:.02em;color:var(--c);margin-bottom:6px}
+.nh .sl{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--gr);margin:4px 0 12px;min-height:1.4em}
+.nh .tx p{max-width:56ch}
+.nh ul.sub{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.nh ul.sub li{padding-left:16px;position:relative}
+.nh ul.sub li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.nh .wh{margin:16px 0 0;padding:11px 15px;border-radius:12px;background:color-mix(in srgb,var(--c) 11%,#fff);font-size:15.5px}
+.nh .wh b{color:var(--c)}
+.nh figure{margin:0;background:color-mix(in srgb,var(--c) 16%,#fff);border-radius:22px;padding:clamp(14px,3vw,30px);display:grid;place-items:center}
+.nh figure img{display:block;max-width:100%;max-height:540px;width:auto;height:auto;border-radius:6px;box-shadow:0 14px 34px -14px rgba(40,30,20,.35)}
+@media(max-width:820px){.nh .in{grid-template-columns:minmax(0,1fr);gap:24px}.nh .st:nth-of-type(even) .tx{order:0}.nh .st{padding:36px 0}}
+</style>
+<div class="band nh" id="ornekler">
   <div class="wrap">
     <h2 class="big">Neler hazırlıyorum?</h2>
-    <p class="subjects" style="margin-top:12px">Her konu bir bilgi kartıyla (INFO) açılıyor. Sık karıştırılan noktaları odak sayfalarında (FOCUS), bir ünitenin bütününü ünite tahtalarında (BOARD) topluyorum. Uygulama sayfaları (PRACTICE) ise öğrendiğinizi kalemle sınamanız için.</p>
+    <p class="lead">Sınava hazırlanırken en çok zorlandığımız şey bilgi eksikliği değil, dağınıklıktı. Bir konuyu bir yerden okuyor, başka bir yerden soru çözüyor, tekrarı ise çoğu zaman yapamıyorduk. ABEL İçerik Ekosistemi bu dağınıklığı toplamak için doğdu. Her ders aynı yoldan ilerliyor ve her adımın tek bir görevi var. Böylece nerede olduğunuzu ve sırada ne olduğunu hep bilirsiniz.</p>
+    <ul class="path">
+<li><a href="#info" style="--c:#7A8B4F"><span></span>1. Tanış</a></li>
+<li><a href="#note" style="--c:#C0683F"><span></span>2. Derinleş</a></li>
+<li><a href="#board" style="--c:#5E7286"><span></span>3. Bütünü gör</a></li>
+<li><a href="#focus" style="--c:#C27C86"><span></span>4. Karıştırma</a></li>
+<li><a href="#practice" style="--c:#7F9B82"><span></span>5. Kalemle dene</a></li>
+<li><a href="#test" style="--c:#8E83B8"><span></span>6. Ölç</a></li>
+<li><a href="#core" style="--c:#B8955A"><span></span>7. Özüne dön</a></li>
+<li><a href="#exam" style="--c:#2F4A6B"><span></span>8. Dönüt al</a></li>
+</ul>
+    <section class="st" id="info" style="--c:#7A8B4F"><div class="in">
+      <div class="tx"><div class="no"><b>1</b>Tanış</div><h3><small>ABEL.INFO</small>Bilgi kartları</h3><p class="sl"></p><p>Her konu bir bilgi kartıyla açılır. Kartlar konuyu şekillerle, tablolarla ve kısa açıklamalarla tanıtır. Amaç ezberlemek değil, konunun haritasını kafanızda çizmektir.</p><p class="wh"><b>Ne zaman?</b> Gün içinde birkaç dakika ayırdığınızda.</p></div>
+      <figure><img src="img/vitrin_info.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy"></figure>
+    </div></section>
+    <section class="st" id="note" style="--c:#C0683F"><div class="in">
+      <div class="tx"><div class="no"><b>2</b>Derinleş</div><h3><small>ABEL.NOTE</small>Ders notları</h3><p class="sl">Her bilginin yazılı bir kaydı vardır.</p><p>Ders notları konunun tamamını, sınavda sorulan ayrıntılarıyla birlikte, düzenli bir sırayla anlatır. Tablolar ve haritalar da el yazısı sıcaklığında, tam cümlelerle yazıldı.</p><p class="wh"><b>Ne zaman?</b> Bir konuyu ilk kez çalışırken ya da bir şeyi merak ettiğinizde.</p></div>
+      <figure><img src="img/vitrin_note.jpg" alt="ABEL.NOTE örnek sayfa" loading="lazy"></figure>
+    </div></section>
+    <section class="st" id="board" style="--c:#5E7286"><div class="in">
+      <div class="tx"><div class="no"><b>3</b>Bütünü gör</div><h3><small>ABEL.BOARD</small>Ünite tahtaları</h3><p class="sl">Her parça bir bütüne aittir.</p><p>Ünite tahtaları bir dersin bütün ünitelerini tek sayfada, birbirine bağlı olarak gösterir. Konular arasında kaybolduğunuzu hissettiğinizde büyük resmi bir bakışta görürsünüz.</p><p class="wh"><b>Ne zaman?</b> Bir üniteyi bitirdiğinizde ve sınavdan önceki son tekrarda.</p></div>
+      <figure><img src="img/vitrin_board.jpg" alt="ABEL.BOARD örnek sayfa" loading="lazy"></figure>
+    </div></section>
+    <section class="st" id="focus" style="--c:#C27C86"><div class="in">
+      <div class="tx"><div class="no"><b>4</b>Karıştırma</div><h3><small>ABEL.FOCUS</small>Odak sayfaları</h3><p class="sl">Her ayrıntı aynı öneme sahip değildir.</p><p>Odak sayfaları her konu için dört ayrı soruya cevap verir:</p><ul class="sub"><li><b>MISTAKE:</b> En sık nerede yanılıyoruz?</li><li><b>EDGE:</b> Hangi ince ayrıntı gözden kaçıyor?</li><li><b>CROSS:</b> Bu konu başka derslerde nerede karşımıza çıkıyor?</li><li><b>PRIORITY:</b> Soruların döndüğü üç tema hangisi?</li></ul><p class="wh"><b>Ne zaman?</b> Konuyu bildiğinizi düşündüğünüz ama yine de yanlış yaptığınızda.</p></div>
+      <figure><img src="img/vitrin_focus.jpg" alt="ABEL.FOCUS örnek sayfa" loading="lazy"></figure>
+    </div></section>
+    <section class="st" id="practice" style="--c:#7F9B82"><div class="in">
+      <div class="tx"><div class="no"><b>5</b>Kalemle dene</div><h3><small>ABEL.PRACTICE</small>Uygulama sayfaları</h3><p class="sl"></p><p>Uygulama sayfaları öğrendiğinizi kâğıt üzerinde sınamanız için hazırlandı. Haritalar, eşleştirmeler ve boşluk doldurmalarla bilgiyi okumaktan çıkarıp kullanmaya geçersiniz.</p><p class="wh"><b>Ne zaman?</b> Okuduktan hemen sonra, kalem elinizdeyken.</p></div>
+      <figure><img src="img/vitrin_practice.jpg" alt="ABEL.PRACTICE örnek sayfa" loading="lazy"></figure>
+    </div></section>
+    <section class="st" id="test" style="--c:#8E83B8"><div class="in">
+      <div class="tx"><div class="no"><b>6</b>Ölç</div><h3><small>ABEL.TEST</small>Konu ve ünite testleri</h3><p class="sl">Öğrenme, uygulanabildiğinde görünür olur.</p><p>Konu testleri tek bir konuyu, ünite testleri bir ünitenin tamamını yoklar. Her sorunun çözümü, yanlışınızı hangi nottan çalışacağınızı da gösterir.</p><p class="wh"><b>Ne zaman?</b> Bir konuyu ya da üniteyi bitirdiğinizde.</p></div>
+      <figure><img src="img/vitrin_test.jpg" alt="ABEL.TEST örnek sayfa" loading="lazy"></figure>
+    </div></section>
+    <section class="st" id="core" style="--c:#B8955A"><div class="in">
+      <div class="tx"><div class="no"><b>7</b>Özüne dön</div><h3><small>ABEL.CORE</small>Genel tekrar kitapları</h3><p class="sl">Her dersin bir özü vardır.</p><p>Genel tekrar kitapları dersin en çok sorulan noktalarını iki soruda bir çözümle verir. Her çözüm doğru cevabın gerekçesini, konunun özünü ve çeldiricilerin hangi yanılgıya dayandığını anlatır.</p><p class="wh"><b>Ne zaman?</b> Dersin tamamı bittiğinde, eksiklerinizi görmek için.</p></div>
+      <figure><img src="img/vitrin_core.jpg" alt="ABEL.CORE örnek sayfa" loading="lazy"></figure>
+    </div></section>
+    <section class="st" id="exam" style="--c:#2F4A6B"><div class="in">
+      <div class="tx"><div class="no"><b>8</b>Dönüt al</div><h3><small>ABEL.EXAM</small>Branş denemeleri</h3><p class="sl">Dönüt, öğrenmenin pusulasıdır.</p><p>Branş denemeleri sınav düzeninde, süre tutarak çözmeniz için hazırlandı. Çözümler el yazısıyla, önemli yerler vurgulanarak yazıldı. Amaç puan görmek değil, hangi konuya geri dönmeniz gerektiğini görmektir.</p><p class="wh"><b>Ne zaman?</b> Son aylarda, sınav provası olarak.</p></div>
+      <figure><img src="img/vitrin_exam.jpg" alt="ABEL.EXAM örnek sayfa" loading="lazy"></figure>
+    </div></section>
   </div>
-  <div class="flow" style="--d:110s;margin:22px 0 0"><div class="track"><img src="img/info_any_1.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" width="720" height="900"><img src="img/focus_tarih_1.jpg" alt="ABEL.FOCUS örnek sayfa" loading="lazy" width="720" height="900"><img src="img/info_snf_1.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" width="720" height="900"><img src="img/practice_tarih_1.jpg" alt="ABEL.PRACTICE örnek sayfa" loading="lazy" width="720" height="900"><img src="img/info_olc_1.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" width="720" height="900"><img src="img/board_tarih_1.jpg" alt="ABEL.BOARD örnek sayfa" loading="lazy" width="720" height="900"><img src="img/info_kohlberg_1.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" width="720" height="900"><img src="img/focus_ogrenme_1.jpg" alt="ABEL.FOCUS örnek sayfa" loading="lazy" width="720" height="900"><img src="img/info_tarih_1.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" width="720" height="900"><img src="img/focus_tarih_2.jpg" alt="ABEL.FOCUS örnek sayfa" loading="lazy" width="720" height="900"><img src="img/info_any_2.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" width="720" height="900"><img src="img/board_tarih_2.jpg" alt="ABEL.BOARD örnek sayfa" loading="lazy" width="720" height="900"><img src="img/info_snf_2.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" width="720" height="900"><img src="img/practice_tarih_2.jpg" alt="ABEL.PRACTICE örnek sayfa" loading="lazy" width="720" height="900"><img src="img/focus_ogrenme_2.jpg" alt="ABEL.FOCUS örnek sayfa" loading="lazy" width="720" height="900"><img src="img/info_olc_2.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" width="720" height="900"><img src="img/info_kohlberg_2.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" width="720" height="900"><img src="img/info_tarih_2.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" width="720" height="900"><img src="img/info_any_1.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" aria-hidden="true" width="720" height="900"><img src="img/focus_tarih_1.jpg" alt="ABEL.FOCUS örnek sayfa" loading="lazy" aria-hidden="true" width="720" height="900"><img src="img/info_snf_1.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" aria-hidden="true" width="720" height="900"><img src="img/practice_tarih_1.jpg" alt="ABEL.PRACTICE örnek sayfa" loading="lazy" aria-hidden="true" width="720" height="900"><img src="img/info_olc_1.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" aria-hidden="true" width="720" height="900"><img src="img/board_tarih_1.jpg" alt="ABEL.BOARD örnek sayfa" loading="lazy" aria-hidden="true" width="720" height="900"><img src="img/info_kohlberg_1.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" aria-hidden="true" width="720" height="900"><img src="img/focus_ogrenme_1.jpg" alt="ABEL.FOCUS örnek sayfa" loading="lazy" aria-hidden="true" width="720" height="900"><img src="img/info_tarih_1.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" aria-hidden="true" width="720" height="900"><img src="img/focus_tarih_2.jpg" alt="ABEL.FOCUS örnek sayfa" loading="lazy" aria-hidden="true" width="720" height="900"><img src="img/info_any_2.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" aria-hidden="true" width="720" height="900"><img src="img/board_tarih_2.jpg" alt="ABEL.BOARD örnek sayfa" loading="lazy" aria-hidden="true" width="720" height="900"><img src="img/info_snf_2.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" aria-hidden="true" width="720" height="900"><img src="img/practice_tarih_2.jpg" alt="ABEL.PRACTICE örnek sayfa" loading="lazy" aria-hidden="true" width="720" height="900"><img src="img/focus_ogrenme_2.jpg" alt="ABEL.FOCUS örnek sayfa" loading="lazy" aria-hidden="true" width="720" height="900"><img src="img/info_olc_2.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" aria-hidden="true" width="720" height="900"><img src="img/info_kohlberg_2.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" aria-hidden="true" width="720" height="900"><img src="img/info_tarih_2.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" aria-hidden="true" width="720" height="900"></div></div>
 </div>
 <div class="wrap">
 
