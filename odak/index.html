@@ -151,7 +151,7 @@ h2{font-family:Fraunces,Georgia,serif;font-size:23px;margin:0 0 12px}
 <script>
 (()=>{
 /* ================= veri ================= */
-const SURE=[{m:25,mola:[5]},{m:50,mola:[10]},{m:60,mola:[12,15]},{m:90,mola:[20,30]},{m:110,mola:[30,40]}];
+const SURE=[{m:25,mola:[5]},{m:50,mola:[10]},{m:60,mola:[12,15]},{m:90,mola:[20,30],not:'ÖABT denemesi'},{m:110,mola:[30,40],not:'AGS denemesi'},{m:120,mola:[30,40],not:'2 saatlik blok'}];
 const ACT={oda:'Bütün odayı topla',kitap:'Kitaplığı düzelt',masa:'Masayı topla',kum:'Kum saati',saat:'Çalar saat'};
 const DRINK={cay:'Türk çayı',espresso:'Espresso',kahve:'Türk kahvesi',bitki:'Bitki çayı'};
 const RENK={kirmizi:['#B83A3A','#8E2A2A'],adacayi:['#7F9B82','#5F7A63'],lacivert:['#2F4A6B','#22364F'],hardal:['#C9A043','#A07E2E'],gul:['#C27C86','#9C5B66']};
@@ -161,7 +161,8 @@ const BOOKC=['#7A8B4F','#C0683F','#5E7286','#C27C86','#7F9B82','#8E83B8','#B8955
 const KEY='abel-odak-v2';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 S.tasks=S.tasks||[];S.cfg=Object.assign({act:'kitap',si:0,mola:5,drink:'cay',tekrar:1,yon:'geri',koltuk:'kirmizi',sandalye:'adacayi'},S.cfg||{});
-S.books=S.books||0;if(S.cfg&&S.cfg.act==='mum')S.cfg.act='kitap';
+S.books=S.books||0;
+{const d=new Date().toISOString().slice(0,10);if(!S.today||S.today.day!==d)S.today={day:d,min:0}}if(S.cfg&&S.cfg.act==='mum')S.cfg.act='kitap';
 {const d=new Date().toISOString().slice(0,10);if(!S.desk||S.desk.day!==d)S.desk={day:d,seed:(Date.now()%1e9)|0,total:75,done:0}}S.min=S.min||0;S.masa=S.masa||0;S.oturum=S.oturum||0;S.seed=S.seed||1;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -302,6 +303,21 @@ function wingback(x,y,s,col){ // kocaman, kapitone, kulaklı koltuk; x,y sol-üs
   g.fillStyle='#F3E6D3';g.beginPath();g.moveTo(92,196);g.quadraticCurveTo(130,180,170,196);g.quadraticCurveTo(178,232,168,262);g.quadraticCurveTo(130,272,94,262);g.quadraticCurveTo(84,230,92,196);g.fill();g.strokeStyle='rgba(120,90,60,.3)';g.lineWidth=2;g.stroke();
   g.restore();return [x+165*s,y+250*s]}
 /* ================= tek oda: dünya koordinatları ================= */
+function todayMin(){const r=S.run;return S.today.min+((r&&r.phase==='calis')?Math.min(elapsed(r),SURE[r.si].m*60)/60:0)}
+function rugFold(cx,cy,rw,rh,f){ // halı: başta rulo, çalıştıkça açılıyor
+  const x0=cx-rw,x1=x0+2*rw*Math.max(.18,f);g.save();g.beginPath();g.rect(x0-10,cy-rh-10,x1-x0+10,2*rh+20);g.clip();rug(cx,cy,rw,rh);g.restore();
+  if(f<.98){const h=Math.sqrt(Math.max(0,1-Math.pow((x1-cx)/rw,2)))*rh;g.fillStyle='#C9A48A';rr(x1-22,cy-h-18,44,2*h+28,20);g.fill();g.fillStyle='#B4421F';g.globalAlpha=.4;g.fillRect(x1-22,cy-h-6,44,6);g.fillRect(x1-22,cy+h+2,44,6);g.globalAlpha=1;g.fillStyle='#E4CBB4';g.beginPath();g.ellipse(x1,cy-h-12,22,8,0,0,7);g.fill();g.strokeStyle='#B99A80';g.lineWidth=2;g.beginPath();g.ellipse(x1,cy-h-12,12,4,0,0,7);g.stroke()}}
+function crumple(x,y,s){g.fillStyle='#FFFFFF';g.beginPath();for(let i=0;i<9;i++){const a=i/9*Math.PI*2,r=s*(.8+((i*7)%3)*.12);g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}g.closePath();g.fill();g.strokeStyle='#CFC6B8';g.lineWidth=1.5;g.beginPath();g.moveTo(x-s*.5,y-s*.2);g.lineTo(x,y+s*.3);g.lineTo(x+s*.4,y-s*.3);g.stroke()}
+function trashArea(thrown){const bx=1880,by=1170;
+  const pos=[[1700,1215],[1745,1250],[1790,1205],[1985,1225],[1660,1160],[1820,1265],[1950,1270],[1720,1120],[1640,1245],[1770,1150],[1990,1160],[1600,1200]];
+  for(let i=thrown;i<12;i++)crumple(pos[i][0],pos[i][1],18);
+  // delikli sepet
+  g.fillStyle='rgba(60,40,25,.18)';g.beginPath();g.ellipse(bx,by+70,70,14,0,0,7);g.fill();
+  g.fillStyle='#F4F1EC';g.beginPath();g.moveTo(bx-62,by-70);g.lineTo(bx+62,by-70);g.lineTo(bx+48,by+66);g.lineTo(bx-48,by+66);g.closePath();g.fill();
+  g.fillStyle='#2E2822';for(let r=0;r<8;r++)for(let c=0;c<9;c++){const t=r/8,w=lerp(124,96,t),x=bx-w/2+8+c*(w-16)/8,y=by-56+r*16;g.beginPath();g.arc(x,y,3.2,0,7);g.fill()}
+  g.strokeStyle='#2E2822';g.lineWidth=4;g.beginPath();g.ellipse(bx,by-70,62,10,0,0,7);g.stroke();
+  for(let i=0;i<Math.min(thrown,6);i++)crumple(bx-34+i*13,by-74-(i%2)*8,14)}
+
 const WW=2000,WH=1360,KAG=3; // dakikada 3 kâğıt
 const RB=a=>a==='kitap'?DK:a==='oda'?DK/2:0, RP=a=>a==='masa'?KAG:a==='oda'?KAG/2:0;
 const world=document.createElement('canvas');world.width=WW;world.height=WH;
@@ -370,7 +386,7 @@ function bookcaseW(x,y,ci,tidyUntil,messyUntil){const cw=205,ch=840,sh=(ch-24)/6
 function bookSlot(id){const ci=Math.floor(id/KITAPLIK),x=CASEX[ci];if(x==null)return null;const k=id%KITAPLIK,r=Math.floor(k/RAF),j=k%RAF;const sh=(840-24)/6;const sb=150+12+(r+1)*sh;
   return{tx:x+16+j*5.6,mx:Math.min(x+175,x+30+j*5.6+40),y:sb-40}}
 function buildWorld(){const save=g;g=world.getContext('2d');const sW=W,sH=H;W=WW;H=WH;
-  wall('ahsap',1000);windowAt(140,110,360,400,false);plant(440,520,1.1);woodFloor(1000);rug(1050,1180,560,80);
+  wall('ahsap',1000);windowAt(140,110,360,400,false);plant(440,520,1.1);woodFloor(1000);rugFold(1050,1180,560,80,ease(todayMin()/20));trashArea(Math.min(12,Math.floor(todayMin()/6)));
   // kitaplık duvarı
   const r_=S.run,ac=r_?r_.act:S.cfg.act,kit=RB(ac)>0,sm=SURE[r_?r_.si:S.cfg.si].m;
   const live=(r_&&r_.phase==='calis')?P.books:S.books;
@@ -447,7 +463,7 @@ function robotWorld(t){const r=S.run,mola=r&&r.phase==='mola',idle=!r||r.paused;
   robot(x,y,t,idle?'idle':'work',sc);
   if(carry){g.save();g.translate(x+26*sc,y+12*sc);g.scale(sc,sc);if(carry.k==='kitap'){g.rotate(-.2);g.fillStyle=carry.c;g.fillRect(-5,-22,10,30);g.fillStyle='rgba(255,255,255,.4)';g.fillRect(-5,-14,10,3)}else{g.rotate(.15);g.scale(1.2,1.2);paperMini(carry.kind)}g.restore()}}
 function draw(t){
-  const key=[S.cfg.koltuk,S.run?S.run.act:S.cfg.act,S.run?S.run.si:S.cfg.si,S.run?S.run.phase:'',Math.floor(P.books||0),Math.floor((P.pct||0)*400),S.desk.done,S.desk.total].join('|');
+  const key=[S.cfg.koltuk,S.run?S.run.act:S.cfg.act,S.run?S.run.si:S.cfg.si,S.run?S.run.phase:'',Math.floor(P.books||0),Math.floor((P.pct||0)*400),S.desk.done,S.desk.total,Math.floor(todayMin())].join('|');
   if(key!==buildKey||t-lastBuild>4000){buildKey=key;lastBuild=t;buildWorld()}
   const tc=targetCam();const k=.06;cam.x+= (tc.x-cam.x)*k;cam.y+=(tc.y-cam.y)*k;cam.w+=(tc.w-cam.w)*k;cam.h+=(tc.h-cam.h)*k;
   const zoom=WW/cam.w;const sx=1000/cam.w;
@@ -476,10 +492,14 @@ function draw(t){
   if(zoom>1.25){g.save();g.fillStyle='rgba(255,255,255,.95)';g.beginPath();g.arc(72,606,54,0,7);g.fill();g.strokeStyle=RENK[S.cfg.koltuk][0];g.lineWidth=3;g.stroke();g.beginPath();g.arc(72,606,50,0,7);g.clip();
     g.fillStyle=tint(RENK[S.cfg.koltuk][0],.55);g.beginPath();g.ellipse(72,640,60,18,0,0,7);g.fill();g.translate(82,620);g.scale(.62,.62);const ka=S.cfg.kediAd;S.cfg.kediAd='';cat(0,0,t);S.cfg.kediAd=ka;g.restore();
     const ad=(S.cfg.kediAd||'').slice(0,14);if(ad){g.font='700 12px Karla,system-ui';const w=g.measureText(ad).width+12;g.fillStyle='rgba(255,255,255,.95)';rr(72-w/2,650,w,18,9);g.fill();g.fillStyle='#2E2822';g.fillText(ad,72-w/2+6,663)}}
+  if(S.run&&S.run.phase==='calis'){if(!SOZ_T||now-SOZ_T>120000){SOZ_I=Math.floor(Math.random()*SOZLER.length);SOZ_T=now}
+    const tx=SOZLER[SOZ_I];g.font='italic 600 17px Fraunces,Georgia,serif';const w=g.measureText(tx).width+34;g.fillStyle='rgba(255,255,255,.9)';rr(500-w/2,14,w,34,17);g.fill();g.fillStyle=RENK[S.cfg.koltuk][0];g.font='15px Karla';g.fillText('♥',500-w/2+12,36);g.fillStyle='#2E2822';g.font='italic 600 17px Fraunces,Georgia,serif';g.fillText(tx,500-w/2+28,37)}
   if(now<MIYAV.until){let bx,by;if(zoom>1.25){bx=118;by=560}else{bx=(150-cam.x)*sx;by=(1080-cam.y)*sx}g.fillStyle='rgba(255,255,255,.96)';rr(bx,by-30,78,30,15);g.fill();g.beginPath();g.moveTo(bx+10,by-2);g.lineTo(bx+4,by+10);g.lineTo(bx+22,by-2);g.fill();g.fillStyle='#2E2822';g.font='700 15px Fraunces,Georgia,serif';g.fillText('Miyav',bx+14,by-10)}
 }
 const MIYAV={until:0,next:0};
-function miyav(){MIYAV.until=performance.now()+2200;try{const a=new(window.AudioContext||window.webkitAudioContext)();const o=a.createOscillator(),f=a.createBiquadFilter(),gg=a.createGain();o.type='sawtooth';f.type='lowpass';f.frequency.value=1400;
+const SOZLER=['Bir sayfa daha, bir adım daha.','Bugün yaptığın, sınav günü yanında olacak.','Yavaş ama durmadan.','Zor gelen konu, en çok büyüten konudur.','Şu an tam olman gereken yerdesin.','Her soru, bir sonrakini kolaylaştırır.','Kendine nazik ol, ama bırakma.','Molayı hak ediyorsun, önce bu oturumu bitirelim.'];
+let SOZ_I=0,SOZ_T=0;
+function miyav(){MIYAV.until=performance.now()+2200;SOZ_I=(SOZ_I+1)%SOZLER.length;SOZ_T=performance.now();try{const a=new(window.AudioContext||window.webkitAudioContext)();const o=a.createOscillator(),f=a.createBiquadFilter(),gg=a.createGain();o.type='sawtooth';f.type='lowpass';f.frequency.value=1400;
   const t0=a.currentTime;o.frequency.setValueAtTime(520,t0);o.frequency.linearRampToValueAtTime(820,t0+.18);o.frequency.linearRampToValueAtTime(430,t0+.55);gg.gain.setValueAtTime(0,t0);gg.gain.linearRampToValueAtTime(.12,t0+.05);gg.gain.linearRampToValueAtTime(.08,t0+.35);gg.gain.exponentialRampToValueAtTime(.001,t0+.6);
   o.connect(f).connect(gg).connect(a.destination);o.start(t0);o.stop(t0+.62)}catch(e){}}
 
@@ -501,7 +521,7 @@ function renderOpts(){const C=S.cfg,s=SURE[C.si];
   $('oAct').innerHTML=Object.keys(ACT).map(k=>`<button data-a="${k}" class="${k===C.act?'on':''}"><svg viewBox="0 0 34 34">${icons[k]}</svg>${ACT[k]}</button>`).join('');
   const isMasa=C.act==='masa',key=isMasa?'sandalye':'koltuk';$('renkLbl').textContent=isMasa?'Sandalyenin rengi':'Koltuğun rengi';
   $('oRenk').innerHTML=Object.keys(RENK).map(k=>`<button class="sw ${k===C[key]?'on':''}" data-r="${k}" title="${RENKAD[k]}" aria-label="${RENKAD[k]}" style="background:${RENK[k][0]}"></button>`).join('');
-  $('oSure').innerHTML=SURE.map((x,i)=>`<button data-i="${i}" class="${i===C.si?'on':''}">${x.m} dk${C.act==='kitap'?`<small>${x.m*DK} kitap</small>`:''}</button>`).join('');
+  $('oSure').innerHTML=SURE.map((x,i)=>`<button data-i="${i}" class="${i===C.si?'on':''}">${x.m} dk${x.not?`<small>${x.not}</small>`:(C.act==='kitap'?`<small>${x.m*DK} kitap</small>`:'')}</button>`).join('');
   if(!s.mola.includes(C.mola))C.mola=s.mola[0];
   $('oMola').innerHTML=s.mola.map(m=>`<button data-m="${m}" class="${m===C.mola?'on':''}">${m} dk</button>`).join('');
   $('oDrink').innerHTML=Object.keys(DRINK).map(k=>`<button data-d="${k}" class="${k===C.drink?'on':''}"><svg viewBox="0 0 40 48">${drinkSVG[k]}</svg>${DRINK[k]}</button>`).join('');
@@ -533,7 +553,7 @@ const fmt=s=>{s=Math.max(0,Math.round(s));const h=s/3600|0,m=(s%3600)/60|0,x=s%6
 const elapsed=r=>HIZ*(r.acc+(r.paused?0:(Date.now()-r.t0)))/1000;
 function start(){VIEW='odak';const C=S.cfg;if(RP(C.act)){const need=Math.ceil(SURE[C.si].m*RP(C.act)),left=S.desk.total-S.desk.done;if(left<need)S.desk.total+=need-left}S.run={act:C.act,si:C.si,mola:C.mola,tekrar:C.tekrar,yon:C.yon,drink:C.drink,phase:'calis',no:1,acc:0,t0:Date.now(),paused:false};save();ui()}
 function pause(){const r=S.run;if(!r)return;if(r.paused){r.t0=Date.now();r.paused=false}else{r.acc+=Date.now()-r.t0;r.paused=true}save();ui()}
-function commit(full){const r=S.run,s=SURE[r.si];const e=Math.min(elapsed(r),s.m*60),mins=e/60;S.min+=mins;S.books+=Math.floor(mins*RB(r.act));if(RP(r.act)){S.desk.done=Math.min(S.desk.total,S.desk.done+Math.floor(mins*RP(r.act)));}if(full){S.oturum++;if(r.act==='masa')S.masa++}}
+function commit(full){const r=S.run,s=SURE[r.si];const e=Math.min(elapsed(r),s.m*60),mins=e/60;S.min+=mins;S.today.min+=mins;S.books+=Math.floor(mins*RB(r.act));if(RP(r.act)){S.desk.done=Math.min(S.desk.total,S.desk.done+Math.floor(mins*RP(r.act)));}if(full){S.oturum++;if(r.act==='masa')S.masa++}}
 function stop(){const r=S.run;if(!r)return;if(r.phase==='calis')commit(false);S.run=null;save();ui();tick(true)}
 function chime(){try{const a=new(window.AudioContext||window.webkitAudioContext)();[523.25,659.25,783.99].forEach((f,i)=>{const o=a.createOscillator(),gg=a.createGain();o.frequency.value=f;gg.gain.setValueAtTime(0,a.currentTime+i*.18);gg.gain.linearRampToValueAtTime(.16,a.currentTime+i*.18+.02);gg.gain.exponentialRampToValueAtTime(.001,a.currentTime+i*.18+1.2);o.connect(gg).connect(a.destination);o.start(a.currentTime+i*.18);o.stop(a.currentTime+i*.18+1.3)})}catch(e){}}
 function advance(){const r=S.run;
