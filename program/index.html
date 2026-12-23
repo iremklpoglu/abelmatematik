@@ -116,6 +116,7 @@ footer a{text-decoration:underline}
 }
 @media(max-width:520px){.sayac{gap:8px}.sy{flex:1 1 0;padding:10px 10px;border-radius:16px}.sy b{font-size:26px}.sy small{font-size:10.5px;letter-spacing:.02em}.sy span{display:block;margin:0;font-size:12px}.uzun img{width:860px;max-width:none}}
 @media(max-width:420px){.gunler{grid-template-columns:repeat(3,1fr)}}
+.secili{margin:26px 0 0;font-size:16px;color:var(--gr)}.secili b{color:var(--ink)}.secili button{font:inherit;border:0;background:none;color:var(--vurgu-k,#2F4A6B);text-decoration:underline;cursor:pointer;padding:0 0 0 6px}
 </style>
 </head>
 <body data-p="lise">
@@ -132,12 +133,15 @@ footer a{text-decoration:underline}
   </div>
 </header>
 
+<p class="secili" id="secili" hidden></p>
+<div id="secblok">
 <h2>Hangi program size uygun?</h2>
 <p class="alt">Üç program var. Seçtiğiniz program bu tarayıcıda hatırlanıyor; aşağıdaki her şey ona göre değişiyor.</p>
 <div class="secim" role="group" aria-label="Program seçimi">
   <button class="pk p-lise" data-p="lise" aria-pressed="true"><b>Lise Matematik ve AGS</b><span>AGS'nin tamamı ve lise ÖABT Matematik; diferansiyel denklemler dahil. Günde ortalama 7,5 saat.</span><i>Lise</i></button>
   <button class="pk p-ilk" data-p="ilk" aria-pressed="false"><b>İlköğretim Matematik ve AGS</b><span>AGS'nin tamamı ve ilköğretim ÖABT Matematik; düzlem geometriye daha çok yer var. Günde ortalama 7,5 saat.</span><i>İlköğretim</i></button>
   <button class="pk p-ags" data-p="ags" aria-pressed="false"><b>Yalnız AGS</b><span>ÖABT'si başka bir branşta olanlar ya da yalnız AGS'ye çalışanlar için. Günde ortalama 5 saat, bol tekrar.</span><i>Yalnız AGS</i></button>
+</div>
 </div>
 
 <section id="bugun"><div class="bugun" id="bg"></div></section>
@@ -255,6 +259,10 @@ function yukle(p){P=p;try{localStorage.setItem('abel120-p',P)}catch(e){}
   fetch(p+'.json').then(function(r){return r.json()}).then(function(v){ONB[p]=v;G=v;ciz()})}
 document.querySelectorAll('.pk').forEach(function(b){b.onclick=function(){yukle(b.getAttribute('data-p'))}});
 document.getElementById('gunler').parentNode.insertBefore(Object.assign(document.createElement('span'),{id:'hafta'}),document.querySelector('.hf-nav'));
+var AD={lise:'Lise Matematik ve AGS',ilk:'İlköğretim Matematik ve AGS',ags:'Yalnız AGS'};
+function secYaz(){var e=document.getElementById('secili');e.innerHTML='Seçtiğiniz program: <b>'+AD[P]+'</b><button type="button" id="degis">Programı değiştir</button>';document.getElementById('degis').onclick=function(){document.getElementById('secblok').hidden=false;e.hidden=true}}
+if(qp){document.getElementById('secblok').hidden=true;document.getElementById('secili').hidden=false;secYaz()}
+document.querySelectorAll('.pk').forEach(function(b){b.addEventListener('click',function(){setTimeout(secYaz,0)})});
 yukle(P);
 </script>
 </body>
