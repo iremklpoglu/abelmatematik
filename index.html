@@ -132,7 +132,7 @@ footer a{text-decoration:underline}
     <p class="lead">Öğrenmeyi seven, ürettiğini paylaşan bir öğretmenim. AGS ve ÖABT için konu kartları, testler ve denemeler hazırlıyor, birebir sınav koçluğu yapıyorum. Burada bu serilerden seçtiğim sayfaları bulabilirsiniz.</p>
     <div class="sayac" id="sayac" hidden><div class="sy-not" id="sy-not" hidden></div><div class="sy-ust">Sınava kalan</div><div class="sy-sat"><div class="sy-kutu"><b id="g-ags">–</b><span>gün</span><i>AGS · 8 Mayıs 2027</i></div><div class="sy-kutu"><b id="g-oabt">–</b><span>gün</span><i>ÖABT · 9 Mayıs 2027</i></div></div><div class="sy-alt">Tarihler ÖSYM'nin 2027 sınav takviminden alınmıştır.</div></div>
     </div>
-    <div class="hero"><img src="img/info_any_1.jpg" alt="ABEL.INFO Anayasa örnek kart"><img src="img/info_snf_1.jpg" alt="ABEL.INFO Sınıf Yönetimi örnek kart"><img src="img/focus_tarih_1.jpg" alt="ABEL.FOCUS Tarih örnek kart"></div>
+    <div class="hero"><img src="img/vitrin_note.jpg" alt="ABEL.NOTE Coğrafya ders notu örnek sayfa"><img src="img/vitrin_info.jpg" alt="ABEL.INFO Maslow örnek kart"><img src="img/vitrin_focus.jpg" alt="ABEL.FOCUS dört tür örnek sayfa"></div>
     </header>
 </div>
 
@@ -168,6 +168,12 @@ footer a{text-decoration:underline}
 .nh figure{margin:0;background:color-mix(in srgb,var(--c) 16%,#fff);border-radius:22px;padding:clamp(14px,3vw,30px);display:grid;place-items:center}
 .nh figure img{display:block;max-width:100%;max-height:540px;width:auto;height:auto;border-radius:6px;box-shadow:0 14px 34px -14px rgba(40,30,20,.35)}
 @media(max-width:820px){.nh .in{grid-template-columns:minmax(0,1fr);gap:24px}.nh .st:nth-of-type(even) .tx{order:0}.nh .st{padding:36px 0}}
+.nh figure{cursor:zoom-in;position:relative}
+.nh figure::after{content:"Büyütmek için dokunun";position:absolute;right:14px;bottom:10px;font-size:12.5px;background:rgba(255,255,255,.9);color:var(--ink);padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(25,22,20,.88);display:flex;align-items:center;justify-content:center;padding:18px;cursor:zoom-out;overflow:auto}
+.lb[hidden]{display:none}
+.lb img{max-width:min(1200px,100%);max-height:none;width:auto;height:auto;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5);margin:auto}
+.lb button{position:fixed;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
 </style>
 <div class="band nh" id="ornekler">
   <div class="wrap">
@@ -217,6 +223,13 @@ footer a{text-decoration:underline}
     </div></section>
   </div>
 </div>
+<div class="lb" id="lb" hidden><button type="button" aria-label="Kapat">×</button><img alt=""></div>
+<script>
+{const L=document.getElementById('lb'),I=L.querySelector('img');
+document.querySelectorAll('.nh figure img').forEach(im=>im.parentElement.addEventListener('click',()=>{I.src=im.getAttribute('src').replace('.jpg','_b.jpg');I.alt=im.alt;L.hidden=false;document.body.style.overflow='hidden'}));
+const close=()=>{L.hidden=true;I.removeAttribute('src');document.body.style.overflow=''};
+L.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape'&&!L.hidden)close()});}
+</script>
 <div class="wrap">
 
   
