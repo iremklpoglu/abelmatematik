@@ -245,14 +245,14 @@ function robot(x,y,t,mode,sc){ // lotus robot
   if(mode==='mola'){g.fillStyle='rgba(47,74,107,.45)';g.font='600 16px Fraunces,Georgia,serif';g.fillText('♪',x+26,y-44+Math.sin(t/500)*4)}
   g.restore();
 }
-function woodFloor(y0){const fg=g.createLinearGradient(0,y0,0,H);fg.addColorStop(0,'#B8835A');fg.addColorStop(1,'#9A6A44');g.fillStyle=fg;g.fillRect(0,y0,W,H-y0);
-  const R=rng(31);let row=0;for(let y=y0;y<H;y+=26,row++){g.strokeStyle='rgba(70,40,20,.28)';g.lineWidth=2;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();
+function woodFloor(y0){const fg=g.createLinearGradient(0,y0,0,H);fg.addColorStop(0,'#E2C9A6');fg.addColorStop(1,'#D3B48C');g.fillStyle=fg;g.fillRect(0,y0,W,H-y0);
+  const R=rng(31);let row=0;for(let y=y0;y<H;y+=26,row++){g.strokeStyle='rgba(150,110,70,.22)';g.lineWidth=2;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();
     let x=(row%2)*70-R()*60;while(x<W){x+=120+R()*110;g.beginPath();g.moveTo(x,y);g.lineTo(x,y+26);g.stroke()}
     g.strokeStyle='rgba(255,230,200,.10)';g.lineWidth=1;for(let k=0;k<3;k++){const yy=y+6+k*7;g.beginPath();g.moveTo(0,yy);g.bezierCurveTo(W*.3,yy+R()*4-2,W*.6,yy+R()*4-2,W,yy);g.stroke()}}
-  g.fillStyle='#6E4A2E';g.fillRect(0,y0-10,W,12);g.fillStyle='#8A5E3C';g.fillRect(0,y0-10,W,4)}
+  g.fillStyle='#CDB08C';g.fillRect(0,y0-10,W,12);g.fillStyle='#DCC3A2';g.fillRect(0,y0-10,W,4)}
 function wall(style,y1){
-  if(style==='ahsap'){g.fillStyle='#A9774D';g.fillRect(0,0,W,y1);const R=rng(7);for(let x=0;x<W;x+=46){g.fillStyle=R()<.5?'rgba(80,45,20,.10)':'rgba(255,220,180,.07)';g.fillRect(x,0,46,y1);g.fillStyle='rgba(60,35,15,.35)';g.fillRect(x,0,2,y1)}
-    g.fillStyle='#7C5230';g.fillRect(0,y1*.62,W,10);g.fillStyle='#93643D';g.fillRect(0,y1*.62,W,3)}
+  if(style==='ahsap'){g.fillStyle='#F4EBDD';g.fillRect(0,0,W,y1*.62);g.fillStyle='#EADBC6';g.fillRect(0,y1*.62,W,y1*.38);const R=rng(7);for(let x=0;x<W;x+=46){g.fillStyle=R()<.5?'rgba(160,120,80,.05)':'rgba(255,255,255,.12)';g.fillRect(x,y1*.62,46,y1*.38);g.fillStyle='rgba(150,110,70,.18)';g.fillRect(x,y1*.62,2,y1*.38)}
+    g.fillStyle='#D8C2A4';g.fillRect(0,y1*.62,W,10);g.fillStyle='#E7D5BD';g.fillRect(0,y1*.62,W,3)}
   else if(style==='yesil'){g.fillStyle='#C9D6C0';g.fillRect(0,0,W,y1);g.fillStyle='rgba(95,122,99,.22)';for(let y=20;y<y1*.6;y+=46)for(let x=(y/46%2)*28;x<W;x+=56){g.beginPath();g.ellipse(x,y,5,11,.6,0,7);g.fill();g.beginPath();g.ellipse(x+9,y+4,5,11,-.6,0,7);g.fill()}
     g.fillStyle='#A47450';g.fillRect(0,y1*.6,W,y1*.4);for(let x=0;x<W;x+=120){g.strokeStyle='rgba(70,40,20,.35)';g.lineWidth=3;g.strokeRect(x+14,y1*.6+18,92,y1*.4-36)}g.fillStyle='#7C5230';g.fillRect(0,y1*.6-8,W,10)}
   else{g.fillStyle='#BFCFDD';g.fillRect(0,0,W,y1);g.fillStyle='rgba(255,255,255,.18)';for(let x=0;x<W;x+=34)g.fillRect(x,0,14,y1)}}
@@ -299,13 +299,13 @@ const blurC=document.createElement('canvas');blurC.width=WW/2;blurC.height=WH/2;
 const vctx=g; // görünür tuval
 let lastBuild=0,buildKey='';
 function tint(hex,f){return shade(hex,f)}
-function sideTable(cx,top){g.fillStyle='rgba(40,20,5,.22)';g.beginPath();g.ellipse(cx,top+204,150,16,0,0,7);g.fill();g.fillStyle='#6E4A2E';g.fillRect(cx-100,top,14,196);g.fillRect(cx+86,top,14,196);g.fillRect(cx-100,top+120,200,10);const tg=g.createLinearGradient(0,top-24,0,top+24);tg.addColorStop(0,'#C79A6C');tg.addColorStop(1,'#9A6C45');g.fillStyle='#8A5E3C';rr(cx-150,top-8,300,26,8);g.fill();g.fillStyle=tg;rr(cx-146,top-22,292,26,8);g.fill();g.fillStyle='rgba(255,255,255,.14)';rr(cx-140,top-20,280,5,3);g.fill()}
+function sideTable(cx,top){g.fillStyle='rgba(40,20,5,.22)';g.beginPath();g.ellipse(cx,top+204,150,16,0,0,7);g.fill();g.fillStyle='#B89470';g.fillRect(cx-100,top,14,196);g.fillRect(cx+86,top,14,196);g.fillRect(cx-100,top+120,200,10);const tg=g.createLinearGradient(0,top-24,0,top+24);tg.addColorStop(0,'#EAD3B2');tg.addColorStop(1,'#D2B38C');g.fillStyle='#C9A47C';rr(cx-150,top-8,300,26,8);g.fill();g.fillStyle=tg;rr(cx-146,top-22,292,26,8);g.fill();g.fillStyle='rgba(255,255,255,.14)';rr(cx-140,top-20,280,5,3);g.fill()}
 function archDesk(){ // mimar masası
-  g.fillStyle='#6E4A2E';[[650,770],[1250,770]].forEach(([x,y])=>{g.fillRect(x-8,y,16,230)});g.fillRect(650,900,600,12);
-  g.fillStyle='#8A5E3C';g.beginPath();g.moveTo(670,640);g.lineTo(1230,640);g.lineTo(1280,770);g.lineTo(620,770);g.closePath();g.fill();
-  g.fillStyle='#B98A5E';g.beginPath();g.moveTo(674,644);g.lineTo(1226,644);g.lineTo(1272,764);g.lineTo(628,764);g.closePath();g.fill();
+  g.fillStyle='#B89470';[[650,770],[1250,770]].forEach(([x,y])=>{g.fillRect(x-8,y,16,230)});g.fillRect(650,900,600,12);
+  g.fillStyle='#C9A47C';g.beginPath();g.moveTo(670,640);g.lineTo(1230,640);g.lineTo(1280,770);g.lineTo(620,770);g.closePath();g.fill();
+  g.fillStyle='#E4CBA6';g.beginPath();g.moveTo(674,644);g.lineTo(1226,644);g.lineTo(1272,764);g.lineTo(628,764);g.closePath();g.fill();
   const R=rng(9);g.strokeStyle='rgba(90,55,25,.18)';g.lineWidth=1.2;for(let i=0;i<9;i++){const y=652+i*13;g.beginPath();g.moveTo(640,y);g.bezierCurveTo(850,y+R()*6-3,1050,y+R()*6-3,1265,y);g.stroke()}
-  g.fillStyle='#7C5230';g.fillRect(620,764,660,16);
+  g.fillStyle='#C9A47C';g.fillRect(620,764,660,16);
   // eğimli çizim tahtası
   g.fillStyle='#6E4A2E';g.fillRect(700,560,10,90);g.fillRect(900,560,10,90);
   g.fillStyle='#D8C3A5';g.beginPath();g.moveTo(690,520);g.lineTo(930,520);g.lineTo(950,646);g.lineTo(670,646);g.closePath();g.fill();
@@ -340,7 +340,7 @@ function deskPapers(t){const r=S.run,s=SURE[r?r.si:S.cfg.si];const N=s.m*KAG;con
     g.restore()});
   return{placed,N}}
 function bookcaseW(x,y,placed,tidyAll){const cw=205,ch=840,sh=(ch-24)/6;
-  g.fillStyle='rgba(40,20,5,.25)';g.fillRect(x+8,y+10,cw,ch);g.fillStyle='#7C5230';g.fillRect(x,y,cw,ch);g.fillStyle='#4E3220';g.fillRect(x+10,y+10,cw-20,ch-20);
+  g.fillStyle='rgba(120,90,60,.14)';g.fillRect(x+8,y+10,cw,ch);g.fillStyle='#E6D3B8';g.fillRect(x,y,cw,ch);g.fillStyle='#F6EEE2';g.fillRect(x+10,y+10,cw-20,ch-20);
   for(let r=0;r<6;r++){const sb=y+12+(r+1)*sh;const base=r*RAF;const doneHere=tidyAll?RAF:Math.max(0,Math.min(RAF,placed-base));
     const ids=[];for(let j=0;j<RAF;j++)ids.push(base+j+x*7);
     const tidy=ids.slice(0,doneHere).map(i=>book(i)).sort((a,b)=>a.ci-b.ci);let bx=x+14;
@@ -352,7 +352,7 @@ function bookcaseW(x,y,placed,tidyAll){const cw=205,ch=840,sh=(ch-24)/6;
       if(k%4===3){g.fillStyle=b.c;g.fillRect(mx,sb-8-stack*9,bh*.8,8);stack++;if(stack>4){stack=0;mx+=bh*.8+4}}
       else{g.save();g.translate(mx,sb-6);g.rotate(-(.25+R()*.45));g.fillStyle=b.c;g.fillRect(0,-bh,b.w*.62,bh);g.restore();mx+=b.w*.62+5}});
     g.restore();
-    g.fillStyle='#A0714A';g.fillRect(x+10,sb-6,cw-20,7)}
+    g.fillStyle='#D9C2A2';g.fillRect(x+10,sb-6,cw-20,7)}
   return cw}
 function buildWorld(){const save=g;g=world.getContext('2d');const sW=W,sH=H;W=WW;H=WH;
   wall('ahsap',1000);windowAt(140,110,360,400,false);plant(440,520,1.1);woodFloor(1000);rug(1050,1180,560,80);
@@ -360,8 +360,8 @@ function buildWorld(){const save=g;g=world.getContext('2d');const sW=W,sH=H;W=WW
   const full=Math.floor(S.books/KITAPLIK);const cur=S.books%KITAPLIK;const live=(S.run&&S.run.phase==='calis'&&S.run.act==='kitap')?P.books:S.books;
   const lf=Math.floor(live/KITAPLIK),lc=live%KITAPLIK;let first=Math.max(0,lf-2);let bx=1330;
   for(let i=first;i<=lf;i++){bookcaseW(bx,150,i<lf?KITAPLIK:lc,i<lf);if(i===lf)FOC.kitap=[bx-40,120,bx+250,1010];bx+=215}
-  while(bx<WW-150){g.fillStyle='rgba(40,20,5,.2)';g.fillRect(bx+8,160,205,840);g.fillStyle='#7C5230';g.fillRect(bx,150,205,840);g.fillStyle='#4E3220';g.fillRect(bx+10,160,185,820);for(let r=1;r<=6;r++){g.fillStyle='#A0714A';g.fillRect(bx+10,162+r*136-6,185,7)}bx+=215}
-  if(first>0){g.fillStyle='#FFF8EE';g.font='700 22px Karla,system-ui';g.fillText('+'+first+' kitaplık daha',1330,135)}
+  while(bx<WW-150){g.fillStyle='rgba(120,90,60,.12)';g.fillRect(bx+8,160,205,840);g.fillStyle='#E6D3B8';g.fillRect(bx,150,205,840);g.fillStyle='#F6EEE2';g.fillRect(bx+10,160,185,820);for(let r=1;r<=6;r++){g.fillStyle='#D9C2A2';g.fillRect(bx+10,162+r*136-6,185,7)}bx+=215}
+  if(first>0){g.fillStyle='#6B6157';g.font='700 22px Karla,system-ui';g.fillText('+'+first+' kitaplık daha',1330,135)}
   archDesk();
   SEAT=wingback(30,560,1.02,S.cfg.koltuk);
   sideTable(520,808);
