@@ -152,7 +152,7 @@ h2{font-family:Fraunces,Georgia,serif;font-size:23px;margin:0 0 12px}
 (()=>{
 /* ================= veri ================= */
 const SURE=[{m:25,mola:[5]},{m:50,mola:[10]},{m:60,mola:[12,15]},{m:90,mola:[20,30]},{m:110,mola:[30,40]}];
-const ACT={kitap:'Kitaplığı düzelt',masa:'Masayı topla',kum:'Kum saati',saat:'Çalar saat'};
+const ACT={oda:'Bütün odayı topla',kitap:'Kitaplığı düzelt',masa:'Masayı topla',kum:'Kum saati',saat:'Çalar saat'};
 const DRINK={cay:'Türk çayı',espresso:'Espresso',kahve:'Türk kahvesi',bitki:'Bitki çayı'};
 const RENK={kirmizi:['#B83A3A','#8E2A2A'],adacayi:['#7F9B82','#5F7A63'],lacivert:['#2F4A6B','#22364F'],hardal:['#C9A043','#A07E2E'],gul:['#C27C86','#9C5B66']};
 const RENKAD={kirmizi:'Kırmızı',adacayi:'Adaçayı',lacivert:'Lacivert',hardal:'Hardal',gul:'Gül'};
@@ -303,6 +303,7 @@ function wingback(x,y,s,col){ // kocaman, kapitone, kulaklı koltuk; x,y sol-üs
   g.restore();return [x+165*s,y+250*s]}
 /* ================= tek oda: dünya koordinatları ================= */
 const WW=2000,WH=1360,KAG=3; // dakikada 3 kâğıt
+const RB=a=>a==='kitap'?DK:a==='oda'?DK/2:0, RP=a=>a==='masa'?KAG:a==='oda'?KAG/2:0;
 const world=document.createElement('canvas');world.width=WW;world.height=WH;
 const blurC=document.createElement('canvas');blurC.width=WW/2;blurC.height=WH/2;
 const vctx=g; // görünür tuval
@@ -335,7 +336,7 @@ function paperMini(kind){g.fillStyle='#FFFFFF';g.fillRect(-15,-11,30,22);g.strok
   else if(kind===1){g.fillStyle='#5E7286';g.font='700 7px Karla';g.fillText('1)',-12,-3);g.strokeStyle='#BDB4A6';for(let i=0;i<3;i++){g.beginPath();g.moveTo(-4,-6+i*5);g.lineTo(12,-6+i*5);g.stroke()}}
   else{g.strokeStyle='#7F9B82';g.beginPath();g.moveTo(-11,6);g.quadraticCurveTo(-2,-14,10,6);g.stroke();g.strokeStyle='#BDB4A6';g.beginPath();g.moveTo(-12,7);g.lineTo(12,7);g.stroke()}}
 function deskPapers(t){const r=S.run;const D=S.desk;const N=D.total;PAPERS=[];const R=rng(D.seed);
-  const run=r&&r.phase==='calis'&&r.act==='masa';const placed=Math.min(N,D.done+(run?Math.floor(elapsed(r)*KAG/60):0));const cnt=[0,0,0];
+  const run=r&&r.phase==='calis';const placed=Math.min(N,D.done+(run?Math.floor(elapsed(r)*RP(r.act)/60):0));const cnt=[0,0,0];
   for(let i=0;i<N;i++){const kind=Math.floor(R()*3),mx=690+R()*290,my=652+R()*108,mr=(R()-.5)*2.6;PAPERS.push({kind,mx,my});
     if(i<placed){cnt[kind]++;continue}
     g.save();g.translate(mx,my);g.rotate(mr);g.scale(1.35,1.35);g.fillStyle='rgba(60,35,15,.12)';g.fillRect(-14,-9,30,22);paperMini(kind);g.restore()}
@@ -371,9 +372,9 @@ function bookSlot(id){const ci=Math.floor(id/KITAPLIK),x=CASEX[ci];if(x==null)re
 function buildWorld(){const save=g;g=world.getContext('2d');const sW=W,sH=H;W=WW;H=WH;
   wall('ahsap',1000);windowAt(140,110,360,400,false);plant(440,520,1.1);woodFloor(1000);rug(1050,1180,560,80);
   // kitaplık duvarı
-  const r_=S.run,kit=(r_?r_.act:S.cfg.act)==='kitap',sm=SURE[r_?r_.si:S.cfg.si].m;
-  const live=(r_&&r_.phase==='calis'&&r_.act==='kitap')?P.books:S.books;
-  const target=Math.max((Math.floor(S.books/KITAPLIK)+1)*KITAPLIK,kit&&(!r_||r_.phase==='calis')?S.books+sm*DK:0);
+  const r_=S.run,ac=r_?r_.act:S.cfg.act,kit=RB(ac)>0,sm=SURE[r_?r_.si:S.cfg.si].m;
+  const live=(r_&&r_.phase==='calis')?P.books:S.books;
+  const target=Math.max((Math.floor(S.books/KITAPLIK)+1)*KITAPLIK,kit&&(!r_||r_.phase==='calis')?S.books+Math.round(sm*RB(ac)):0);
   const cur=Math.floor(live/KITAPLIK),last=Math.max(cur,Math.floor(Math.max(target-1,0)/KITAPLIK));let first=Math.max(0,Math.min(cur-1,last-2));let bx=1330;
   for(let i=first;i<=Math.min(last,first+2);i++){bookcaseW(bx,150,i,live,target);if(i===cur)FOC.kitap=[bx-40,80,bx+250,1010];bx+=215}
   if(kit&&(!r_||r_.phase==='calis')){const n=target-live;if(n>0){const tx=`${n} kitap düzelmeyi bekliyor · ${(n/KITAPLIK).toLocaleString('tr-TR',{maximumFractionDigits:1})} kitaplık`;g.font='700 24px Karla,system-ui';const w=g.measureText(tx).width+30;g.fillStyle='rgba(255,255,255,.9)';rr(1330,92,w,40,20);g.fill();g.fillStyle='#2E2822';g.fillText(tx,1345,120)}}
@@ -398,7 +399,7 @@ function drawCandle(flame,t){const cx=440,base=788,p=0;const full=candleH(),h=le
   const fy=base-12-h,fl=1+Math.sin(t/90)*.06+Math.sin(t/37)*.04;
   const gl=g.createRadialGradient(cx,fy-20,3,cx,fy-20,130);gl.addColorStop(0,'rgba(255,214,120,.45)');gl.addColorStop(1,'rgba(255,214,120,0)');g.fillStyle=gl;g.fillRect(cx-140,fy-160,280,280);
   g.save();g.translate(cx,fy);g.scale(1,fl);g.fillStyle='#F7B64A';g.beginPath();g.moveTo(0,-32);g.quadraticCurveTo(12,-9,0,0);g.quadraticCurveTo(-12,-9,0,-32);g.fill();g.fillStyle='#FFE9A8';g.beginPath();g.moveTo(0,-20);g.quadraticCurveTo(6,-5,0,0);g.quadraticCurveTo(-6,-5,0,-20);g.fill();g.restore()}
-function drawHourglass(stream,t){const sm_=SURE[S.run?S.run.si:S.cfg.si].m,hh=56+sm_*.75,cx=532,bot=784,top=bot-hh,mid=(top+bot)/2,hw=16+sm_*.14;FOC.kum=[cx-100,600,cx+100,808];const p=(S.run&&S.run.act==='kum')?P.pct:0;const sand=tint(RENK[S.cfg.koltuk][0],.35);
+function drawHourglass(stream,t){const sm_=((S.run?S.run.act:S.cfg.act)==='kum')?SURE[S.run?S.run.si:S.cfg.si].m:25,hh=56+sm_*.75,cx=532,bot=784,top=bot-hh,mid=(top+bot)/2,hw=16+sm_*.14;FOC.kum=[cx-100,600,cx+100,808];const p=(S.run&&S.run.act==='kum')?P.pct:0;const sand=tint(RENK[S.cfg.koltuk][0],.35);
   if(stream){if(p<1){g.fillStyle=sand;g.fillRect(cx-.8,mid,1.6,bot-mid-6)}return}
   g.fillStyle='#B89470';rr(cx-hw-8,top-8,2*hw+16,8,3);g.fill();rr(cx-hw-8,bot,2*hw+16,8,3);g.fill();g.fillStyle='#A07E5C';g.fillRect(cx-hw-5,top,4,bot-top);g.fillRect(cx+hw+1,top,4,bot-top);
   const glass=()=>{g.beginPath();g.moveTo(cx-hw,top);g.bezierCurveTo(cx-hw,mid-hh*.2,cx-4,mid-hh*.07,cx-3,mid);g.bezierCurveTo(cx-4,mid+hh*.07,cx-hw,mid+hh*.2,cx-hw,bot);g.lineTo(cx+hw,bot);g.bezierCurveTo(cx+hw,mid+hh*.2,cx+4,mid+hh*.07,cx+3,mid);g.bezierCurveTo(cx+4,mid-hh*.07,cx+hw,mid-hh*.2,cx+hw,top);g.closePath()};
@@ -408,7 +409,7 @@ function drawClock(hand,t){const cx=612,cy=744,r=28;const run=S.run&&S.run.act==
   if(!hand){g.fillStyle='#2F4A6B';[-1,1].forEach(sg=>{g.beginPath();g.arc(cx+sg*20,cy-26,11,Math.PI,0);g.fill()});g.fillRect(cx-2,cy-40,4,8);
     g.strokeStyle='#2F4A6B';g.lineWidth=4;g.beginPath();g.moveTo(cx-20,cy+24);g.lineTo(cx-26,cy+40);g.moveTo(cx+20,cy+24);g.lineTo(cx+26,cy+40);g.stroke();
     g.fillStyle='#2F4A6B';g.beginPath();g.arc(cx,cy,r+6,0,7);g.fill();g.fillStyle='#FBF8F2';g.beginPath();g.arc(cx,cy,r,0,7);g.fill();
-    {const m=SURE[S.run?S.run.si:S.cfg.si].m;g.strokeStyle='#2E2822';for(let i=0;i<m;i++){const a=i/m*Math.PI*2,big=i%5===0,l=big?6:3;g.lineWidth=big?1.4:.6;g.beginPath();g.moveTo(cx+Math.sin(a)*(r-2),cy-Math.cos(a)*(r-2));g.lineTo(cx+Math.sin(a)*(r-2-l),cy-Math.cos(a)*(r-2-l));g.stroke()}}
+    {const m=((S.run?S.run.act:S.cfg.act)==='saat')?SURE[S.run?S.run.si:S.cfg.si].m:60;g.strokeStyle='#2E2822';for(let i=0;i<m;i++){const a=i/m*Math.PI*2,big=i%5===0,l=big?6:3;g.lineWidth=big?1.4:.6;g.beginPath();g.moveTo(cx+Math.sin(a)*(r-2),cy-Math.cos(a)*(r-2));g.lineTo(cx+Math.sin(a)*(r-2-l),cy-Math.cos(a)*(r-2-l));g.stroke()}}
     // kalan süre dilimi
     g.fillStyle=tint(RENK[S.cfg.koltuk][0],.3);g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,r-9,-Math.PI/2+p*Math.PI*2,Math.PI*1.5);g.closePath();g.fill();return}
   const a=-Math.PI/2+p*Math.PI*2;g.strokeStyle='#2E2822';g.lineWidth=2.5;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*(r-8),cy+Math.sin(a)*(r-8));g.stroke();
@@ -416,7 +417,7 @@ function drawClock(hand,t){const cx=612,cy=744,r=28;const run=S.run&&S.run.act==
 var SEAT=[200,820];
 let cam={x:0,y:0,w:WW,h:WH};
 let VIEW='oda';
-function targetCam(){const r=S.run;let a=r?r.act:S.cfg.act;if((r&&r.phase==='mola')||(!r&&VIEW==='oda'))return{x:0,y:0,w:WW,h:WH};
+function targetCam(){const r=S.run;let a=r?r.act:S.cfg.act;if(a==='oda'||(r&&r.phase==='mola')||(!r&&VIEW==='oda'))return{x:0,y:0,w:WW,h:WH};
   let [x0,y0,x1,y1]=FOC[a];let w=x1-x0,h=y1-y0;const asp=1000/680;if(w/h<asp){const nw=h*asp;x0-=(nw-w)/2;w=nw}else{const nh=w/asp;y0-=(nh-h)/2;h=nh}
   x0=Math.max(0,Math.min(WW-w,x0));y0=Math.max(0,Math.min(WH-h,y0));return{x:x0,y:y0,w,h}}
 function carryPath(u,from,src,dst){ // u: 0..1 tek bir nesnenin süresi
@@ -429,6 +430,9 @@ function robotWorld(t){const r=S.run,mola=r&&r.phase==='mola',idle=!r||r.paused;
   const a=r?r.act:S.cfg.act;let x,y,sc=1.7,carry=null;
   const live=r&&r.phase==='calis';const e=live?elapsed(r):0;
   if(!r){x=1150;y=930}
+  else if(a==='oda'&&live){const cyc=40,ph=(e%cyc)/cyc,c=Math.floor(e/cyc);
+    if(ph<2/3){const bi=S.books+c*2+Math.floor(ph*3),u=(ph*3)%1;const sl=bookSlot(bi),pv=bookSlot(Math.max(0,bi-1));if(sl){const p=carryPath(u,{x:(pv?pv.tx:sl.tx)+20,y:(pv?pv.y:sl.y)},{x:sl.mx+20,y:sl.y},{x:sl.tx+20,y:sl.y});x=p.x;y=p.y;sc=1.2;if(p.c)carry={k:'kitap',c:book(bi).c}}else{x=1150;y=930}}
+    else{const pi=Math.min(PAPERS.length-1,S.desk.done+c),u=(ph-2/3)*3;const pp=PAPERS[pi];if(pp&&S.desk.done+c<PAPERS.length){const tr=TRAY[pp.kind];const p=carryPath(u,{x:1300,y:900},{x:pp.mx,y:pp.my-34},{x:tr.x+32,y:tr.y-34});x=p.x;y=p.y;sc=1.0;if(p.c)carry={k:'kagit',kind:pp.kind}}else{x=1150;y=930}}}
   else if(a==='kitap'&&live){const n=e*DK/60,idx=S.books+Math.floor(n),u=n%1;const sl=bookSlot(idx),pv=bookSlot(Math.max(0,idx-1));
     if(sl){const p=carryPath(u,{x:(pv?pv.tx:sl.tx)+20,y:(pv?pv.y:sl.y)},{x:sl.mx+20,y:sl.y},{x:sl.tx+20,y:sl.y});x=p.x;y=p.y;sc=1.2;if(p.c)carry={k:'kitap',c:book(idx).c}}
     else{const f=FOC.kitap;x=f[0]+120;y=930}}
@@ -439,7 +443,7 @@ function robotWorld(t){const r=S.run,mola=r&&r.phase==='mola',idle=!r||r.paused;
   else if(a==='mum'){x=700;y=930;sc=1.2}
   else if(a==='kum'){x=640;y=930;sc=1.2}
   else{x=700;y=930;sc=1.2}
-  if(y<880&&a==='kitap'&&live){g.fillStyle='rgba(191,227,208,.35)';g.beginPath();g.ellipse(x,y+50*sc,14*sc,5*sc,0,0,7);g.fill()}
+  if(y<880&&(a==='kitap'||a==='oda')&&live){g.fillStyle='rgba(191,227,208,.35)';g.beginPath();g.ellipse(x,y+50*sc,14*sc,5*sc,0,0,7);g.fill()}
   robot(x,y,t,idle?'idle':'work',sc);
   if(carry){g.save();g.translate(x+26*sc,y+12*sc);g.scale(sc,sc);if(carry.k==='kitap'){g.rotate(-.2);g.fillStyle=carry.c;g.fillRect(-5,-22,10,30);g.fillStyle='rgba(255,255,255,.4)';g.fillRect(-5,-14,10,3)}else{g.rotate(.15);g.scale(1.2,1.2);paperMini(carry.kind)}g.restore()}}
 function draw(t){
@@ -466,10 +470,22 @@ function draw(t){
   {const c=RENK[S.cfg.koltuk][0];g.fillStyle=shade(c,-.15);g.beginPath();g.ellipse(250,1196,170,46,0,0,7);g.fill();g.fillStyle=tint(c,.55);g.beginPath();g.ellipse(250,1184,150,36,0,0,7);g.fill();}
   g.save();g.translate(270,1150);g.scale(2.1,2.1);cat(0,0,t);g.restore();
   robotWorld(t);
-  g.restore()}
+  g.restore();
+  // kedi kadraj dışındaysa köşede küçük pencerede görünsün
+  const now=performance.now();if(!MIYAV.next)MIYAV.next=now+60000+Math.random()*90000;if(now>MIYAV.next){MIYAV.until=now+2600;MIYAV.next=now+120000+Math.random()*120000}
+  if(zoom>1.25){g.save();g.fillStyle='rgba(255,255,255,.95)';g.beginPath();g.arc(72,606,54,0,7);g.fill();g.strokeStyle=RENK[S.cfg.koltuk][0];g.lineWidth=3;g.stroke();g.beginPath();g.arc(72,606,50,0,7);g.clip();
+    g.fillStyle=tint(RENK[S.cfg.koltuk][0],.55);g.beginPath();g.ellipse(72,640,60,18,0,0,7);g.fill();g.translate(82,620);g.scale(.62,.62);const ka=S.cfg.kediAd;S.cfg.kediAd='';cat(0,0,t);S.cfg.kediAd=ka;g.restore();
+    const ad=(S.cfg.kediAd||'').slice(0,14);if(ad){g.font='700 12px Karla,system-ui';const w=g.measureText(ad).width+12;g.fillStyle='rgba(255,255,255,.95)';rr(72-w/2,650,w,18,9);g.fill();g.fillStyle='#2E2822';g.fillText(ad,72-w/2+6,663)}}
+  if(now<MIYAV.until){let bx,by;if(zoom>1.25){bx=118;by=560}else{bx=(150-cam.x)*sx;by=(1080-cam.y)*sx}g.fillStyle='rgba(255,255,255,.96)';rr(bx,by-30,78,30,15);g.fill();g.beginPath();g.moveTo(bx+10,by-2);g.lineTo(bx+4,by+10);g.lineTo(bx+22,by-2);g.fill();g.fillStyle='#2E2822';g.font='700 15px Fraunces,Georgia,serif';g.fillText('Miyav',bx+14,by-10)}
+}
+const MIYAV={until:0,next:0};
+function miyav(){MIYAV.until=performance.now()+2200;try{const a=new(window.AudioContext||window.webkitAudioContext)();const o=a.createOscillator(),f=a.createBiquadFilter(),gg=a.createGain();o.type='sawtooth';f.type='lowpass';f.frequency.value=1400;
+  const t0=a.currentTime;o.frequency.setValueAtTime(520,t0);o.frequency.linearRampToValueAtTime(820,t0+.18);o.frequency.linearRampToValueAtTime(430,t0+.55);gg.gain.setValueAtTime(0,t0);gg.gain.linearRampToValueAtTime(.12,t0+.05);gg.gain.linearRampToValueAtTime(.08,t0+.35);gg.gain.exponentialRampToValueAtTime(.001,t0+.6);
+  o.connect(f).connect(gg).connect(a.destination);o.start(t0);o.stop(t0+.62)}catch(e){}}
 
 /* ================= arayüz ================= */
 const icons={
+ oda:'<rect x="2" y="4" width="30" height="24" rx="3" fill="#F4EBDD" stroke="#D9C2A2"/><rect x="22" y="7" width="8" height="19" fill="#C27C86"/><rect x="5" y="16" width="10" height="9" rx="3" fill="#B83A3A"/><rect x="14" y="19" width="8" height="2" fill="#C9A47C"/>',
  kitap:'<rect x="4" y="6" width="5" height="22" rx="1" fill="#5E7286"/><rect x="10" y="9" width="4" height="19" rx="1" fill="#C27C86"/><rect x="15" y="5" width="6" height="23" rx="1" fill="#7A8B4F"/><rect x="22" y="10" width="4" height="18" rx="1" transform="rotate(10 24 19)" fill="#B8955A"/><rect x="2" y="28" width="30" height="3" fill="#8A6A4C"/>',
  masa:'<rect x="2" y="18" width="30" height="4" rx="1" fill="#A47E5B"/><rect x="5" y="22" width="3" height="10" fill="#8A6A4C"/><rect x="26" y="22" width="3" height="10" fill="#8A6A4C"/><rect x="8" y="10" width="12" height="8" rx="1" fill="#5E6570"/><rect x="22" y="12" width="6" height="6" rx="1" fill="#F7D774"/>',
  mum:'<ellipse cx="17" cy="30" rx="11" ry="2.5" fill="#E8DCC8"/><rect x="12" y="14" width="10" height="16" fill="#FBF5EA" stroke="#D8CDB8"/><path d="M17 4q5 6 0 9q-5-3 0-9z" fill="#F7B64A"/>',
@@ -515,9 +531,9 @@ function say(a){const c=RENK[S.cfg.koltuk][0];$('msg').innerHTML='Tebrikler! <sp
 const HIZ=window.ABEL_HIZ||+(new URLSearchParams(location.search).get('hiz'))||1;
 const fmt=s=>{s=Math.max(0,Math.round(s));const h=s/3600|0,m=(s%3600)/60|0,x=s%60;return(h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0')};
 const elapsed=r=>HIZ*(r.acc+(r.paused?0:(Date.now()-r.t0)))/1000;
-function start(){VIEW='odak';const C=S.cfg;if(C.act==='masa'){const need=SURE[C.si].m*KAG,left=S.desk.total-S.desk.done;if(left<need)S.desk.total+=need-left}S.run={act:C.act,si:C.si,mola:C.mola,tekrar:C.tekrar,yon:C.yon,drink:C.drink,phase:'calis',no:1,acc:0,t0:Date.now(),paused:false};save();ui()}
+function start(){VIEW='odak';const C=S.cfg;if(RP(C.act)){const need=Math.ceil(SURE[C.si].m*RP(C.act)),left=S.desk.total-S.desk.done;if(left<need)S.desk.total+=need-left}S.run={act:C.act,si:C.si,mola:C.mola,tekrar:C.tekrar,yon:C.yon,drink:C.drink,phase:'calis',no:1,acc:0,t0:Date.now(),paused:false};save();ui()}
 function pause(){const r=S.run;if(!r)return;if(r.paused){r.t0=Date.now();r.paused=false}else{r.acc+=Date.now()-r.t0;r.paused=true}save();ui()}
-function commit(full){const r=S.run,s=SURE[r.si];const e=Math.min(elapsed(r),s.m*60),mins=e/60;S.min+=mins;if(r.act==='kitap')S.books+=Math.floor(mins*DK);if(r.act==='masa'){S.desk.done=Math.min(S.desk.total,S.desk.done+Math.floor(mins*KAG));}if(full){S.oturum++;if(r.act==='masa')S.masa++}}
+function commit(full){const r=S.run,s=SURE[r.si];const e=Math.min(elapsed(r),s.m*60),mins=e/60;S.min+=mins;S.books+=Math.floor(mins*RB(r.act));if(RP(r.act)){S.desk.done=Math.min(S.desk.total,S.desk.done+Math.floor(mins*RP(r.act)));}if(full){S.oturum++;if(r.act==='masa')S.masa++}}
 function stop(){const r=S.run;if(!r)return;if(r.phase==='calis')commit(false);S.run=null;save();ui();tick(true)}
 function chime(){try{const a=new(window.AudioContext||window.webkitAudioContext)();[523.25,659.25,783.99].forEach((f,i)=>{const o=a.createOscillator(),gg=a.createGain();o.frequency.value=f;gg.gain.setValueAtTime(0,a.currentTime+i*.18);gg.gain.linearRampToValueAtTime(.16,a.currentTime+i*.18+.02);gg.gain.exponentialRampToValueAtTime(.001,a.currentTime+i*.18+1.2);o.connect(gg).connect(a.destination);o.start(a.currentTime+i*.18);o.stop(a.currentTime+i*.18+1.3)})}catch(e){}}
 function advance(){const r=S.run;
@@ -534,12 +550,12 @@ function ui(){const r=S.run,mola=r&&r.phase==='mola';
 let last='';
 function tick(force){const r=S.run,a=r?r.act:S.cfg.act,s=SURE[r?r.si:S.cfg.si];let txt,st,frac=0,em=0,eb=0;
   if(!r){const tot=s.m*60;txt=fmt(S.cfg.yon==='geri'?tot:0);
-    const n=S.books%KITAPLIK;st=a==='kitap'?`${s.m} dakikada ${s.m*DK} kitap dizeceksin. Şu anki kitaplığında ${n} / ${KITAPLIK} kitap var.`:a==='masa'?`Masada ${S.desk.total-S.desk.done} dağınık kâğıt var. ${s.m} dakikada ${s.m*KAG} kâğıt kendi kutusuna gidecek.`:a==='mum'?`Mum ${s.m} dakikalık. Mum bitene kadar çalışıyoruz.`:a==='kum'?`Kum saati ${s.m} dakikada akacak.`:`Çalar saat ${s.m} dakika sonra çalacak.`;
+    const n=S.books%KITAPLIK;st=a==='oda'?`${s.m} dakikada Abel ${s.m*DK/2} kitabı düzeltecek, ${s.m*KAG/2} kâğıdı toplayacak.`:a==='kitap'?`${s.m} dakikada ${s.m*DK} kitap dizeceksin. Şu anki kitaplığında ${n} / ${KITAPLIK} kitap var.`:a==='masa'?`Masada ${S.desk.total-S.desk.done} dağınık kâğıt var. ${s.m} dakikada ${s.m*KAG} kâğıt kendi kutusuna gidecek.`:a==='mum'?`Mum ${s.m} dakikalık. Mum bitene kadar çalışıyoruz.`:a==='kum'?`Kum saati ${s.m} dakikada akacak.`:`Çalar saat ${s.m} dakika sonra çalacak.`;
     P={pct:0,books:S.books,target:a==='kitap'?S.books+s.m*DK:0,idle:true}}
   else{const dur=(r.phase==='calis'?s.m:r.mola)*60,e=elapsed(r);if(e>=dur&&!r.paused){advance();return}frac=Math.min(1,e/dur);txt=fmt(r.yon==='geri'?dur-e:e);
-    if(r.phase==='calis'){em=e/60;eb=a==='kitap'?Math.floor(em*DK):0;
+    if(r.phase==='calis'){em=e/60;eb=Math.floor(em*RB(a));
       const placed=S.books+eb,cur=placed%KITAPLIK;
-      st=`<b>${r.no}. oturum</b>${r.tekrar>1?' / '+r.tekrar:''} · `+(a==='kitap'?`${eb} / ${s.m*DK} kitap · bu rafta ${cur%RAF} / ${RAF}`:a==='masa'?`${Math.min(S.desk.total-S.desk.done,Math.floor(em*KAG))} / ${s.m*KAG} kâğıt yerinde`:a==='mum'?`mumun %${Math.round(frac*100)}'i eridi`:a==='kum'?`kumun %${Math.round(frac*100)}'i aktı`:`kalan süre saatte işaretli`)+(r.paused?' · duraklatıldı':'');
+      st=`<b>${r.no}. oturum</b>${r.tekrar>1?' / '+r.tekrar:''} · `+(a==='oda'?`${eb} kitap düzeldi · ${Math.floor(em*KAG/2)} kâğıt toplandı`:a==='kitap'?`${eb} / ${s.m*DK} kitap · bu rafta ${cur%RAF} / ${RAF}`:a==='masa'?`${Math.min(S.desk.total-S.desk.done,Math.floor(em*KAG))} / ${s.m*KAG} kâğıt yerinde`:a==='mum'?`mumun %${Math.round(frac*100)}'i eridi`:a==='kum'?`kumun %${Math.round(frac*100)}'i aktı`:`kalan süre saatte işaretli`)+(r.paused?' · duraklatıldı':'');
       P={pct:frac,books:placed,target:S.books+s.m*DK,idle:!!r.paused}}
     else{st=`<b>Mola</b> · ${DRINK[r.drink]} zamanı. Sonraki oturum kendiliğinden başlar.`;P={pct:1,books:S.books,target:S.books,idle:true}}}
   if(txt!==last||force){$('clock').textContent=txt;$('state').innerHTML=st;last=txt;document.title=(r?txt+' · ':'')+'Birlikte Çalışalım';renderStats(em,eb)}
@@ -552,6 +568,8 @@ renderOpts();renderTasks();ui();tick(true);setInterval(()=>tick(false),500);
 cv.style.cursor='pointer';
 cv.addEventListener('click',e=>{const b=cv.getBoundingClientRect();const px=(e.clientX-b.left)/b.width*1000,py=(e.clientY-b.top)/b.height*680;
   const wx=cam.x+px*cam.w/1000,wy=cam.y+py*cam.h/680;const zoomed=WW/cam.w>1.25;
+  if(zoomed&&Math.hypot(px-72,py-606)<56){miyav();return}
+  if(!zoomed&&wx>120&&wx<420&&wy>1060&&wy<1240){miyav();return}
   if(zoomed){if(!S.run){VIEW='oda';tick(true)}return}
   let a=null;if(wx>495&&wx<572&&wy>620&&wy<800)a='kum';else if(wx>575&&wx<650&&wy>700&&wy<800)a='saat';else if(false&&wx>370&&wx<500&&wy>560&&wy<1000)a='mum';else if(wx>620&&wx<1290&&wy>480&&wy<1000)a='masa';else if(wx>1300)a='kitap';
   if(a&&!S.run){S.cfg.act=a;VIEW='odak';renderOpts();tick(true)}});
