@@ -35,6 +35,7 @@ h2{font-family:Fraunces,Georgia,serif;font-size:23px;margin:0 0 12px}
 .sw.on{box-shadow:0 0 0 2.5px var(--acc)}
 .room{position:relative;width:100%;border-radius:16px;overflow:hidden;background:#EFE9DF}
 .room canvas{display:block;width:100%;height:auto}
+.ipucu{position:absolute;left:10px;bottom:10px;font-size:12px;background:rgba(255,255,255,.85);border-radius:99px;padding:4px 10px;color:var(--gr);pointer-events:none}
 .msg{position:absolute;left:50%;top:14px;transform:translate(-50%,-6px);background:rgba(255,255,255,.94);border-radius:14px;padding:8px 16px;font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:700;opacity:0;transition:.5s;pointer-events:none;text-align:center;max-width:90%}
 .msg.show{opacity:1;transform:translate(-50%,0)}
 .hud{display:flex;align-items:center;gap:16px;margin-top:16px}
@@ -89,7 +90,7 @@ h2{font-family:Fraunces,Georgia,serif;font-size:23px;margin:0 0 12px}
 
   <div class="grid">
     <div class="card">
-      <div class="room"><canvas id="cv" width="1000" height="680"></canvas><div class="msg" id="msg"></div></div>
+      <div class="room"><canvas id="cv" width="1000" height="680"></canvas><div class="ipucu" id="ipucu">Odaya dönmek için resme dokun · Odada bir nesneye dokunarak seçebilirsin</div><div class="msg" id="msg"></div></div>
       <div class="hud">
         <div class="mascot paused" id="mascot">
           <svg viewBox="0 0 100 100" aria-hidden="true"><g class="lotus">
@@ -115,11 +116,9 @@ h2{font-family:Fraunces,Georgia,serif;font-size:23px;margin:0 0 12px}
 
     <div>
       <div class="card" id="setup">
-        <p class="lbl">Robotunun adı</p>
-        <input id="adi" class="adi" maxlength="18" placeholder="Lotus">
-        <p class="lbl">Kedin</p>
+                <p class="lbl">Kedin</p>
         <div class="opts" id="oKedi"></div>
-        <input id="kediAd" class="adi" maxlength="16" placeholder="Kedinin adı">
+        <input id="kediAd" class="adi" maxlength="16" placeholder="Kedine bir isim ver">
         <p class="lbl">Bugün ne yapalım?</p>
         <div class="opts act" id="oAct"></div>
         <div id="renkKutu"><p class="lbl" id="renkLbl">Koltuğun rengi</p><div class="opts" id="oRenk"></div></div>
@@ -234,7 +233,7 @@ function robot(x,y,t,mode,sc){ // lotus robot
   const P=(rot,len,wid,col)=>{g.save();g.translate(x,y-40);g.rotate(rot);g.fillStyle=col;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(wid,-len*.5,0,-len);g.quadraticCurveTo(-wid,-len*.5,0,0);g.fill();g.restore()};
   P(-.9,16,6,'#C27C86');P(.9,16,6,'#C27C86');P(-.45,19,6.5,'#D98C99');P(.45,19,6.5,'#D98C99');P(0,21,7,'#E9A9B3');
   // isim
-  const ad=(S.cfg.ad||'Lotus').slice(0,18);g.font='700 13px Karla,system-ui';const w=g.measureText(ad).width+14;
+  const ad='Abel';g.font='700 13px Karla,system-ui';const w=g.measureText(ad).width+14;
   g.fillStyle='rgba(255,255,255,.92)';rr(x-w/2,y-82,w,20,10);g.fill();g.fillStyle='#2E2822';g.fillText(ad,x-w/2+7,y-67);
   if(mode==='mola'){g.fillStyle='rgba(47,74,107,.45)';g.font='600 16px Fraunces,Georgia,serif';g.fillText('♪',x+26,y-44+Math.sin(t/500)*4)}
   g.restore();
@@ -365,13 +364,13 @@ function buildWorld(){const save=g;g=world.getContext('2d');const sW=W,sH=H;W=WW
   drawCandle(false,0);drawHourglass(false,0);drawClock(false,0);
   g=save;W=sW;H=sH;
   const b=blurC.getContext('2d');b.clearRect(0,0,blurC.width,blurC.height);b.filter='blur(5px)';b.drawImage(world,0,0,blurC.width,blurC.height);b.filter='none'}
-const FOC={masa:[600,470,1300,830],mum:[400,470,650,840],kum:[600,560,900,800],saat:[1080,520,1360,760],kitap:[1290,120,1560,1010]};
+const FOC={masa:[600,470,1300,830],mum:[400,470,650,840],kum:[650,630,750,770],saat:[1195,575,1295,690],kitap:[1290,120,1560,1010]};
 function candleH(){const s=SURE[S.run?S.run.si:S.cfg.si];return 50+s.m*1.5}
 function drawCandle(flame,t){const cx=520,base=786,p=(S.run&&S.run.act==='mum')?P.pct:0;const full=candleH(),h=lerp(full,14,p);const c=RENK[S.cfg.koltuk][0];
   if(!flame){g.fillStyle='#E8DCC8';g.beginPath();g.ellipse(cx,base,46,9,0,0,7);g.fill();g.fillStyle=tint(c,.35);g.beginPath();g.ellipse(cx,base-2,20+22*p,5+2*p,0,0,7);g.fill();
     const mg=g.createLinearGradient(cx-20,0,cx+20,0);mg.addColorStop(0,shade(c,-.1));mg.addColorStop(.5,tint(c,.25));mg.addColorStop(1,shade(c,-.2));g.fillStyle=mg;g.fillRect(cx-19,base-2-h,38,h);
     g.fillStyle=tint(c,.4);g.beginPath();g.ellipse(cx,base-2-h,19,5,0,0,7);g.fill();const R=rng(4);g.fillStyle=tint(c,.3);for(let i=0;i<4;i++){const dx=cx-15+R()*30,dl=6+p*40*R();g.fillRect(dx-2,base-2-h,4,dl);g.beginPath();g.arc(dx,base-2-h+dl,2,0,Math.PI);g.fill()}
-    g.strokeStyle='#3d3833';g.lineWidth=2;g.beginPath();g.moveTo(cx,base-2-h);g.lineTo(cx,base-12-h);g.stroke();FOC.mum=[cx-140,base-full-150,cx+230,base+120];return}
+    g.strokeStyle='#3d3833';g.lineWidth=2;g.beginPath();g.moveTo(cx,base-2-h);g.lineTo(cx,base-12-h);g.stroke();FOC.mum=[cx-95,base-full-75,cx+95,base+35];return}
   const fy=base-12-h,fl=1+Math.sin(t/90)*.06+Math.sin(t/37)*.04;
   const gl=g.createRadialGradient(cx,fy-20,3,cx,fy-20,130);gl.addColorStop(0,'rgba(255,214,120,.45)');gl.addColorStop(1,'rgba(255,214,120,0)');g.fillStyle=gl;g.fillRect(cx-140,fy-160,280,280);
   g.save();g.translate(cx,fy);g.scale(1,fl);g.fillStyle='#F7B64A';g.beginPath();g.moveTo(0,-32);g.quadraticCurveTo(12,-9,0,0);g.quadraticCurveTo(-12,-9,0,-32);g.fill();g.fillStyle='#FFE9A8';g.beginPath();g.moveTo(0,-20);g.quadraticCurveTo(6,-5,0,0);g.quadraticCurveTo(-6,-5,0,-20);g.fill();g.restore()}
@@ -392,7 +391,8 @@ function drawClock(hand,t){const cx=1245,cy=630,r=30;const run=S.run&&S.run.act=
   const sa=-Math.PI/2+(t/1000%60)/60*Math.PI*2;g.strokeStyle='#B4421F';g.lineWidth=1;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(sa)*(r-4),cy+Math.sin(sa)*(r-4));g.stroke();g.fillStyle='#2E2822';g.beginPath();g.arc(cx,cy,3,0,7);g.fill()}
 var SEAT=[200,820];
 let cam={x:0,y:0,w:WW,h:WH};
-function targetCam(){const r=S.run;let a=r?r.act:S.cfg.act;if(!r||r.phase==='mola')return{x:0,y:0,w:WW,h:WH};
+let VIEW='odak';
+function targetCam(){const r=S.run;let a=r?r.act:S.cfg.act;if((r&&r.phase==='mola')||(!r&&VIEW==='oda'))return{x:0,y:0,w:WW,h:WH};
   let [x0,y0,x1,y1]=FOC[a];let w=x1-x0,h=y1-y0;const asp=1000/680;if(w/h<asp){const nw=h*asp;x0-=(nw-w)/2;w=nw}else{const nh=w/asp;y0-=(nh-h)/2;h=nh}
   x0=Math.max(0,Math.min(WW-w,x0));y0=Math.max(0,Math.min(WH-h,y0));return{x:x0,y:y0,w,h}}
 function robotWorld(t){const r=S.run,mola=r&&r.phase==='mola',idle=!r||r.paused;
@@ -418,6 +418,10 @@ function draw(t){
   else g.drawImage(world,cam.x,cam.y,cam.w,cam.h,0,0,1000,680);
   g.translate(-cam.x*sx,-cam.y*sx);g.scale(sx,sx);
   const live=S.run&&S.run.phase==='calis'&&!S.run.paused;
+  const fa=S.run?S.run.act:S.cfg.act,zz=WW/cam.w>1.25;
+  if(zz&&fa==='mum'){g.fillStyle='rgba(0,0,0,0)';drawCandle(false,t)}
+  if(zz&&fa==='kum')drawHourglass(false,t);
+  if(zz&&fa==='saat')drawClock(false,t);
   if(!S.run||(live&&S.run.act==='mum'))drawCandle(true,t);
   if(live&&S.run.act==='kum')drawHourglass(true,t);
   drawClock(true,t);
@@ -453,7 +457,7 @@ function renderOpts(){const C=S.cfg,s=SURE[C.si];
 $('setup').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const C=S.cfg;
   const live=['v','d','r','kd'];if(S.run&&!live.some(k=>b.dataset[k]!=null))return;
   if(b.dataset.kd){C.kedi=b.dataset.kd}
-  else if(b.dataset.a){C.act=b.dataset.a;if(C.act==='masa')S.seed=(Date.now()%1e9)|0}
+  else if(b.dataset.a){VIEW='odak';C.act=b.dataset.a;if(C.act==='masa')S.seed=(Date.now()%1e9)|0}
   else if(b.dataset.r){C[C.act==='masa'?'sandalye':'koltuk']=b.dataset.r}
   else if(b.dataset.i!=null){C.si=+b.dataset.i;C.mola=SURE[C.si].mola[0]}else if(b.dataset.m)C.mola=+b.dataset.m;else if(b.dataset.d)C.drink=b.dataset.d;else if(b.dataset.t)C.tekrar=+b.dataset.t;else if(b.dataset.v)C.yon=b.dataset.v;
   renderOpts();tick(true)});
@@ -473,7 +477,7 @@ function say(a){const c=RENK[S.cfg.koltuk][0];$('msg').innerHTML='Tebrikler! <sp
 const HIZ=window.ABEL_HIZ||+(new URLSearchParams(location.search).get('hiz'))||1;
 const fmt=s=>{s=Math.max(0,Math.round(s));const h=s/3600|0,m=(s%3600)/60|0,x=s%60;return(h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0')};
 const elapsed=r=>HIZ*(r.acc+(r.paused?0:(Date.now()-r.t0)))/1000;
-function start(){const C=S.cfg;if(C.act==='masa')S.seed=(Date.now()%1e9)|0;S.run={act:C.act,si:C.si,mola:C.mola,tekrar:C.tekrar,yon:C.yon,drink:C.drink,phase:'calis',no:1,acc:0,t0:Date.now(),paused:false};save();ui()}
+function start(){VIEW='odak';const C=S.cfg;if(C.act==='masa')S.seed=(Date.now()%1e9)|0;S.run={act:C.act,si:C.si,mola:C.mola,tekrar:C.tekrar,yon:C.yon,drink:C.drink,phase:'calis',no:1,acc:0,t0:Date.now(),paused:false};save();ui()}
 function pause(){const r=S.run;if(!r)return;if(r.paused){r.t0=Date.now();r.paused=false}else{r.acc+=Date.now()-r.t0;r.paused=true}save();ui()}
 function commit(full){const r=S.run,s=SURE[r.si];const e=Math.min(elapsed(r),s.m*60),mins=e/60;S.min+=mins;if(r.act==='kitap')S.books+=Math.floor(mins*DK);if(full){S.oturum++;if(r.act==='masa')S.masa++}}
 function stop(){const r=S.run;if(!r)return;if(r.phase==='calis')commit(false);S.run=null;save();ui();tick(true)}
@@ -505,8 +509,14 @@ function tick(force){const r=S.run,a=r?r.act:S.cfg.act,s=SURE[r?r.si:S.cfg.si];l
 $('bStart').onclick=start;$('bPause').onclick=pause;$('bSkip').onclick=()=>{S.run.acc=1e15;S.run.paused=false;tick(true)};$('bStop').onclick=stop;
 document.addEventListener('visibilitychange',()=>tick(true));
 
-$('adi').value=S.cfg.ad||'';$('kediAd').value=S.cfg.kediAd||'';$('kediAd').addEventListener('input',e=>{S.cfg.kediAd=e.target.value.trim();save()});$('adi').addEventListener('input',e=>{S.cfg.ad=e.target.value.trim();save()});
+$('kediAd').value=S.cfg.kediAd||'';$('kediAd').addEventListener('input',e=>{S.cfg.kediAd=e.target.value.trim();save()});
 renderOpts();renderTasks();ui();tick(true);setInterval(()=>tick(false),500);
+cv.style.cursor='pointer';
+cv.addEventListener('click',e=>{const b=cv.getBoundingClientRect();const px=(e.clientX-b.left)/b.width*1000,py=(e.clientY-b.top)/b.height*680;
+  const wx=cam.x+px*cam.w/1000,wy=cam.y+py*cam.h/680;const zoomed=WW/cam.w>1.25;
+  if(zoomed){if(!S.run){VIEW='oda';tick(true)}return}
+  let a=null;if(wx>650&&wx<750&&wy>630&&wy<770)a='kum';else if(wx>1195&&wx<1295&&wy>575&&wy<690)a='saat';else if(wx>400&&wx<640&&wy>560&&wy<1000)a='mum';else if(wx>620&&wx<1290&&wy>480&&wy<1000)a='masa';else if(wx>1300)a='kitap';
+  if(a&&!S.run){S.cfg.act=a;VIEW='odak';if(a==='masa')S.seed=(Date.now()%1e9)|0;renderOpts();tick(true)}});
 (function loop(t){draw(t||0);requestAnimationFrame(loop)})();
 })();
 </script>
