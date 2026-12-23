@@ -488,18 +488,23 @@ function draw(t){
   robotWorld(t);
   g.restore();
   // kedi kadraj dışındaysa köşede küçük pencerede görünsün
-  const now=performance.now();if(!MIYAV.next)MIYAV.next=now+60000+Math.random()*90000;if(now>MIYAV.next){MIYAV.until=now+2600;MIYAV.next=now+120000+Math.random()*120000}
+  const now=performance.now();if(!MIYAV.next)MIYAV.next=now+60000+Math.random()*90000;if(!S.run&&now>MIYAV.next){MIYAV.txt='Miyav';MIYAV.until=now+2600;MIYAV.next=now+120000+Math.random()*120000}
   if(zoom>1.25){g.save();g.fillStyle='rgba(255,255,255,.95)';g.beginPath();g.arc(72,606,54,0,7);g.fill();g.strokeStyle=RENK[S.cfg.koltuk][0];g.lineWidth=3;g.stroke();g.beginPath();g.arc(72,606,50,0,7);g.clip();
     g.fillStyle=tint(RENK[S.cfg.koltuk][0],.55);g.beginPath();g.ellipse(72,640,60,18,0,0,7);g.fill();g.translate(82,620);g.scale(.62,.62);const ka=S.cfg.kediAd;S.cfg.kediAd='';cat(0,0,t);S.cfg.kediAd=ka;g.restore();
     const ad=(S.cfg.kediAd||'').slice(0,14);if(ad){g.font='700 12px Karla,system-ui';const w=g.measureText(ad).width+12;g.fillStyle='rgba(255,255,255,.95)';rr(72-w/2,650,w,18,9);g.fill();g.fillStyle='#2E2822';g.fillText(ad,72-w/2+6,663)}}
-  if(S.run&&S.run.phase==='calis'){if(!SOZ_T||now-SOZ_T>120000){SOZ_I=Math.floor(Math.random()*SOZLER.length);SOZ_T=now}
-    const tx=SOZLER[SOZ_I];g.font='italic 600 17px Fraunces,Georgia,serif';const w=g.measureText(tx).width+34;g.fillStyle='rgba(255,255,255,.9)';rr(500-w/2,14,w,34,17);g.fill();g.fillStyle=RENK[S.cfg.koltuk][0];g.font='15px Karla';g.fillText('♥',500-w/2+12,36);g.fillStyle='#2E2822';g.font='italic 600 17px Fraunces,Georgia,serif';g.fillText(tx,500-w/2+28,37)}
-  if(now<MIYAV.until){let bx,by;if(zoom>1.25){bx=118;by=560}else{bx=(150-cam.x)*sx;by=(1080-cam.y)*sx}g.fillStyle='rgba(255,255,255,.96)';rr(bx,by-30,78,30,15);g.fill();g.beginPath();g.moveTo(bx+10,by-2);g.lineTo(bx+4,by+10);g.lineTo(bx+22,by-2);g.fill();g.fillStyle='#2E2822';g.font='700 15px Fraunces,Georgia,serif';g.fillText('Miyav',bx+14,by-10)}
+  // kedi konuşuyor: çalışmanın ilerleyişine göre tatlı sözler
+  if(S.run&&!S.run.paused&&now>MIYAV.konus){MIYAV.konus=now+150000;MIYAV.txt=kediSoz();MIYAV.until=now+8000}
+  if(now<MIYAV.until){const tx=MIYAV.txt||'Miyav';g.font='italic 600 16px Fraunces,Georgia,serif';const w=g.measureText(tx).width+28;let bx,by;
+    if(zoom>1.25){bx=124;by=566}else{bx=Math.max(8,(170-cam.x)*sx);by=(1085-cam.y)*sx}bx=Math.min(bx,1000-w-8);
+    g.fillStyle='rgba(255,255,255,.97)';g.strokeStyle=RENK[S.cfg.koltuk][0];g.lineWidth=2;rr(bx,by-36,w,34,17);g.fill();g.stroke();g.fillStyle='rgba(255,255,255,.97)';g.beginPath();g.moveTo(bx+14,by-4);g.lineTo(bx+6,by+10);g.lineTo(bx+28,by-4);g.fill();
+    g.fillStyle='#2E2822';g.fillText(tx,bx+14,by-14)}
 }
-const MIYAV={until:0,next:0};
+const MIYAV={until:0,next:0,konus:0,txt:''};
+const KSOZ={bas:['Hadi başlayalım, ben buradayım.','İlk adım en zoru, attın bile.','Kalemini al, yanındayım.'],orta:['Devam et, sana inanıyorum.','Çok güzel gidiyorsun.','Bir sayfa daha, bir adım daha.'],ileri:['Yarıyı geçtin bile!','Zor gelen konu en çok büyütendir.','Seninle gurur duyuyorum.'],son:['Az kaldı, dayan!','Son düzlükteyiz, bırakma.','Bitirince sana mırlayacağım.'],mola:['Çayını iç, biraz dinlen.','Gözlerini dinlendir, sonra devam.'],bos:['Miyav!','Bugün ne çalışıyoruz?','Hazır olduğunda ben de hazırım.']};
+function kediSoz(){const r=S.run;let k='bos';if(r&&r.phase==='mola')k='mola';else if(r){const p=P.pct||0;k=p<.15?'bas':p<.5?'orta':p<.85?'ileri':'son'}const L=KSOZ[k];return L[Math.floor(Math.random()*L.length)]}
 const SOZLER=['Bir sayfa daha, bir adım daha.','Bugün yaptığın, sınav günü yanında olacak.','Yavaş ama durmadan.','Zor gelen konu, en çok büyüten konudur.','Şu an tam olman gereken yerdesin.','Her soru, bir sonrakini kolaylaştırır.','Kendine nazik ol, ama bırakma.','Molayı hak ediyorsun, önce bu oturumu bitirelim.'];
 let SOZ_I=0,SOZ_T=0;
-function miyav(){MIYAV.until=performance.now()+2200;SOZ_I=(SOZ_I+1)%SOZLER.length;SOZ_T=performance.now();try{const a=new(window.AudioContext||window.webkitAudioContext)();const o=a.createOscillator(),f=a.createBiquadFilter(),gg=a.createGain();o.type='sawtooth';f.type='lowpass';f.frequency.value=1400;
+function miyav(){MIYAV.txt=kediSoz();MIYAV.until=performance.now()+6000;try{const a=new(window.AudioContext||window.webkitAudioContext)();const o=a.createOscillator(),f=a.createBiquadFilter(),gg=a.createGain();o.type='sawtooth';f.type='lowpass';f.frequency.value=1400;
   const t0=a.currentTime;o.frequency.setValueAtTime(520,t0);o.frequency.linearRampToValueAtTime(820,t0+.18);o.frequency.linearRampToValueAtTime(430,t0+.55);gg.gain.setValueAtTime(0,t0);gg.gain.linearRampToValueAtTime(.12,t0+.05);gg.gain.linearRampToValueAtTime(.08,t0+.35);gg.gain.exponentialRampToValueAtTime(.001,t0+.6);
   o.connect(f).connect(gg).connect(a.destination);o.start(t0);o.stop(t0+.62)}catch(e){}}
 
@@ -551,7 +556,7 @@ function say(a){const c=RENK[S.cfg.koltuk][0];$('msg').innerHTML='Tebrikler! <sp
 const HIZ=window.ABEL_HIZ||+(new URLSearchParams(location.search).get('hiz'))||1;
 const fmt=s=>{s=Math.max(0,Math.round(s));const h=s/3600|0,m=(s%3600)/60|0,x=s%60;return(h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0')};
 const elapsed=r=>HIZ*(r.acc+(r.paused?0:(Date.now()-r.t0)))/1000;
-function start(){VIEW='odak';const C=S.cfg;if(RP(C.act)){const need=Math.ceil(SURE[C.si].m*RP(C.act)),left=S.desk.total-S.desk.done;if(left<need)S.desk.total+=need-left}S.run={act:C.act,si:C.si,mola:C.mola,tekrar:C.tekrar,yon:C.yon,drink:C.drink,phase:'calis',no:1,acc:0,t0:Date.now(),paused:false};save();ui()}
+function start(){VIEW='odak';MIYAV.konus=performance.now()+4000;const C=S.cfg;if(RP(C.act)){const need=Math.ceil(SURE[C.si].m*RP(C.act)),left=S.desk.total-S.desk.done;if(left<need)S.desk.total+=need-left}S.run={act:C.act,si:C.si,mola:C.mola,tekrar:C.tekrar,yon:C.yon,drink:C.drink,phase:'calis',no:1,acc:0,t0:Date.now(),paused:false};save();ui()}
 function pause(){const r=S.run;if(!r)return;if(r.paused){r.t0=Date.now();r.paused=false}else{r.acc+=Date.now()-r.t0;r.paused=true}save();ui()}
 function commit(full){const r=S.run,s=SURE[r.si];const e=Math.min(elapsed(r),s.m*60),mins=e/60;S.min+=mins;S.today.min+=mins;S.books+=Math.floor(mins*RB(r.act));if(RP(r.act)){S.desk.done=Math.min(S.desk.total,S.desk.done+Math.floor(mins*RP(r.act)));}if(full){S.oturum++;if(r.act==='masa')S.masa++}}
 function stop(){const r=S.run;if(!r)return;if(r.phase==='calis')commit(false);S.run=null;save();ui();tick(true)}
