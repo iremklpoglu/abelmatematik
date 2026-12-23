@@ -175,10 +175,10 @@ function book(i){const R=rng(i*9973+17);const ci=R()*BOOKC.length|0;const c=BOOK
 /* ================= çizim yardımcıları ================= */
 const cv=$('cv');let g=cv.getContext('2d'),W=1000,H=680;
 function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
-const KEDI={sarman:{ad:'Sarman',b:'#E39A4E',d:'#C06F2A',cz:1},tekir:{ad:'Tekir',b:'#A39482',d:'#5F5448',cz:1},siyah:{ad:'Siyah',b:'#3A3633',d:'#24211F'},beyaz:{ad:'Beyaz',b:'#F5F2EC',d:'#D9D3C8'},british:{ad:'British',b:'#8E97A3',d:'#6F7885'},van:{ad:'Van',b:'#F5F2EC',d:'#D9D3C8',van:1}};
+const KEDI={sarman:{ad:'Sarman',b:'#E39A4E',d:'#C06F2A',cz:1},tekir:{ad:'Tekir',b:'#A39482',d:'#5F5448',cz:1},siyah:{ad:'Siyah',b:'#3A3633',d:'#24211F'},beyaz:{ad:'Beyaz',b:'#F5F2EC',d:'#D9D3C8'},british:{ad:'British',b:'#8E97A3',d:'#6F7885'}};
 function fluff(cx,cy,rx,ry,col,n,amp){g.fillStyle=col;g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,7);g.fill();for(let i=0;i<n;i++){const a=i/n*Math.PI*2;const r=amp*(.8+((i*37)%5)/10);g.beginPath();g.arc(cx+Math.cos(a)*rx,cy+Math.sin(a)*ry,r,0,7);g.fill()}}
 function cat(x,y,t){ // kabarık, uyuyan kedi; türü ve adı seçilebilir
-  const k=KEDI[S.cfg.kedi||'tekir'];const br=1+Math.sin(t/900)*.03;
+  const k=KEDI[S.cfg.kedi]||KEDI.tekir;const br=1+Math.sin(t/900)*.03;
   g.fillStyle='rgba(60,40,25,.18)';g.beginPath();g.ellipse(x,y+20,68,11,0,0,7);g.fill();
   // kabarık kuyruk
   const tc=k.van?'#E39A4E':k.d;fluff(x+40,y+16,26,10,tc,14,6);fluff(x+16,y+24,20,8,tc,10,5);
