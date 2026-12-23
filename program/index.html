@@ -204,9 +204,6 @@ footer a{text-decoration:underline}
   <div class="aj-not"><div class="aj-nb"><span class="aj-ik">♡</span>BU HAFTADAN AKLIMDA KALAN</div><textarea id="ajnot" rows="3" placeholder="Bu haftayı bir cümleyle özetle..."></textarea></div>
 </div>
 
-<h2>Son hafta</h2>
-<p class="alt" id="shnot"></p>
-<div class="sh" id="sh"></div>
 
 <h2>İndir</h2>
 <div class="indir">
@@ -309,8 +306,6 @@ function ciz(){document.body.setAttribute('data-p',P);
   document.getElementById('afisimg').src=P+'-afis.jpg';document.getElementById('afisad').textContent=PR[P].ad;
   document.getElementById('afislink').href=P+'-afis.pdf';
   document.getElementById('d-afis').href=P+'-afis.pdf';
-  var s=sonHafta(P);document.getElementById('sh').innerHTML=s.map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
-  document.getElementById('shnot').textContent=P==='ags'?'Program 1 Mayıs\'ta bitiyor. Sınava kadar kalan günlerde her gün bir AGS genel denemesi var.':'Program 1 Mayıs\'ta bitiyor. Sınava kadar kalan günlerde '+PR[P].brn+' ÖABT Matematik çıkmışları geçmişten bugüne her gün iki yıl olarak çözülüyor.';
   H=Math.max(0,Math.min(17,Math.floor(Math.max(FARK,0)/7)));
   bugunKarti();hafta(H)}
 function yukle(p){P=p;try{localStorage.setItem('abel120-p',P)}catch(e){}
