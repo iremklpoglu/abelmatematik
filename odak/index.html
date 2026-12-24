@@ -536,7 +536,9 @@ cv.addEventListener('click',ev=>{const b=cv.getBoundingClientRect();mv.set((ev.c
   const tests=[[CAT,'kedi'],[CH,'koltuk'],[BOOKCASE,'kitap'],[PILE,'kitap'],[DESK,'masa'],[TRASH,'cop'],[CRUMP,'cop'],[window.SIDE,'kum']];let best=null;
   tests.forEach(([o,k])=>{if(!o)return;const h=ray.intersectObject(o,true)[0];if(h&&(!best||h.distance<best.d))best={d:h.distance,k}});
   if(!best){if(!G.run&&VIEWK!=='oda'){VIEWK='oda'}return}
-  if(best.k==='kedi'){const nw=performance.now(),uyku=nw<(window.MAYIS||0);window.MAYIS=nw+6000;if(!uyku){purr();say(G.run?catLine():'Mrrr…')}return}
+  if(best.k==='kedi'){const cp=new THREE.Vector3();CAT.getWorldPosition(cp);cp.y+=.22;cp.project(cam);const sx=b.left+(cp.x+1)/2*b.width,sy=b.top+(1-cp.y)/2*b.height;
+    if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>Math.max(45,b.height*.08))return;
+    const nw=performance.now(),uyku=nw<(window.MAYIS||0);window.MAYIS=nw+15000;if(!uyku){meow();say(G.run?catLine():'Miyav')}return}
   if(best.k==='koltuk'){hisirti();return}
   if(G.run)return;if(VIEWK===best.k){VIEWK='oda';return}G.clean=false;G.cfg.act=best.k;VIEWK=best.k;gsave();ui()});
 setRenk(G.cfg.renk||'gul');VIEWK=G.run?G.run.act:'oda';ui();
