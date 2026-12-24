@@ -478,6 +478,7 @@ function abelAt(info,t){const r=G.run;const H={pos:HOME,carry:false,sc:.8};if(!r
 let AC=null;const ac=()=>AC||(AC=new(window.AudioContext||window.webkitAudioContext)());
 function chime(){try{const a=ac();[523.25,659.25,783.99].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,a.currentTime+i*.18);g.gain.linearRampToValueAtTime(.16,a.currentTime+i*.18+.02);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+i*.18+1.2);o.connect(g).connect(a.destination);o.start(a.currentTime+i*.18);o.stop(a.currentTime+i*.18+1.3)})}catch(e){}}
 function meow(){try{const a=ac(),o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();o.type='sawtooth';f.type='lowpass';f.frequency.value=1400;const t0=a.currentTime;o.frequency.setValueAtTime(520,t0);o.frequency.linearRampToValueAtTime(820,t0+.18);o.frequency.linearRampToValueAtTime(430,t0+.55);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.12,t0+.05);g.gain.linearRampToValueAtTime(.08,t0+.35);g.gain.exponentialRampToValueAtTime(.001,t0+.6);o.connect(f).connect(g).connect(a.destination);o.start(t0);o.stop(t0+.62)}catch(e){}}
+function hisirti(){try{const a=ac(),n=a.sampleRate*.45|0,buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++){const tt=i/a.sampleRate;d[i]=(Math.random()*2-1)*Math.sin(Math.PI*tt/.45)*(.6+.4*Math.sin(2*Math.PI*9*tt))}const s=a.createBufferSource();s.buffer=buf;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=2600;f.Q.value=.7;const g=a.createGain();g.gain.value=.22;s.connect(f).connect(g).connect(a.destination);s.start()}catch(e){}}
 function purr(){try{const a=ac(),n=a.sampleRate*2.4,buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++){const tt=i/a.sampleRate;d[i]=(Math.random()*2-1)*(.5+.5*Math.sin(2*Math.PI*24*tt))*Math.min(1,tt*3)*Math.min(1,(2.4-tt)*2)*.5}const s=a.createBufferSource();s.buffer=buf;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=320;const g=a.createGain();g.gain.value=.5;s.connect(f).connect(g).connect(a.destination);s.start()}catch(e){}}
 // ---------- kedi konuşma balonu ----------
 const KS={bas:['Hadi başlayalım, ben buradayım.','İlk adım en zoru, attın bile.'],orta:['Devam et, sana inanıyorum.','Bir sayfa daha, bir adım daha.'],ileri:['Yarıyı geçtin bile!','Seninle gurur duyuyorum.'],son:['Az kaldı, dayan!','Bitirince sana mırlayacağım.'],bos:['Miyav','Bugün ne çalışıyoruz?']};
@@ -525,10 +526,11 @@ function finish(full){const r=G.run;if(!r)return;const p=progress(),n=sessionNee
 // odadaki nesneye dokunarak seçme, kediye dokununca miyav
 const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
 cv.addEventListener('click',ev=>{const b=cv.getBoundingClientRect();mv.set((ev.clientX-b.left)/b.width*2-1,-(ev.clientY-b.top)/b.height*2+1);ray.setFromCamera(mv,cam);
-  const tests=[[CAT,'kedi'],[BOOKCASE,'kitap'],[PILE,'kitap'],[DESK,'masa'],[TRASH,'cop'],[CRUMP,'cop'],[window.SIDE,'kum']];let best=null;
+  const tests=[[CAT,'kedi'],[CH,'koltuk'],[BOOKCASE,'kitap'],[PILE,'kitap'],[DESK,'masa'],[TRASH,'cop'],[CRUMP,'cop'],[window.SIDE,'kum']];let best=null;
   tests.forEach(([o,k])=>{if(!o)return;const h=ray.intersectObject(o,true)[0];if(h&&(!best||h.distance<best.d))best={d:h.distance,k}});
   if(!best){if(!G.run&&VIEWK!=='oda'){VIEWK='oda'}return}
-  if(best.k==='kedi'){meow();say(G.run?catLine():'Miyav');return}
+  if(best.k==='kedi'){const nw=performance.now(),uyku=nw<(window.MAYIS||0);window.MAYIS=nw+6000;if(!uyku){purr();say(G.run?catLine():'Mrrr…')}return}
+  if(best.k==='koltuk'){hisirti();return}
   if(G.run)return;if(VIEWK===best.k){VIEWK='oda';return}G.clean=false;G.cfg.act=best.k;VIEWK=best.k;gsave();ui()});
 setRenk(G.cfg.renk||'gul');VIEWK=G.run?G.run.act:'oda';ui();
 let lastUi=0;const FOV0=cam.fov;window.DBG=()=>[SHELF.count,PILE.count,CRUMP.count,DESKP.filter(m=>m.visible).length,TRAYS.map(t=>t.st.visible)];
@@ -553,9 +555,11 @@ let lastUi=0;const FOV0=cam.fov;window.DBG=()=>[SHELF.count,PILE.count,CRUMP.cou
 // ---------- sehpadaki nesneler: kum saati, çalar saat, mum süreye göre ----------
 let FACE_T=0;
 function sideUpdate(t){const T=window.SIDE;if(!T)return;const r=G.run,act=r?r.act:G.cfg.act,m=GSURE[r?r.si:G.cfg.si].m,p=progress();
-  // kum saati: süre uzadıkça büyür; çalışırken üstten alta akar
-  const H=T.userData.hg;if(H){const sc=.85+.55*(m-25)/95;H.HG.scale.setScalar(H.HG.scale.x+(sc-H.HG.scale.x)*.08);
-    const run=r&&r.act==='kum',q=run?p:(G.clean&&act==='kum'?1:0);H.sand2.scale.set(Math.max(.02,Math.sqrt(1-q)),Math.max(.02,1-q),Math.max(.02,Math.sqrt(1-q)));H.sand.scale.set(Math.max(.05,Math.sqrt(q)),Math.max(.02,q),Math.max(.05,Math.sqrt(q)));H.strm.visible=!!(run&&!r.paused&&p<1);if(H.strm.visible)H.strm.scale.x=H.strm.scale.z=.8+.4*Math.sin(t*20)}
+  // kum saati: çalışırken üstten alta akar
+  const H=T.userData.hg;if(H){H.HG.scale.setScalar(1);
+    // kum saati sabit; süre uzadıkça içindeki kum çoğalır (25 dk az, 120 dk dolu)
+    const f=.3+.7*Math.min(1,m/120);const run=r&&r.act==='kum',q=run?p:(G.clean&&act==='kum'?1:0);const ust=f*(1-q),alt=f*q;
+    H.sand2.scale.set(Math.max(.02,Math.sqrt(ust)),Math.max(.02,ust),Math.max(.02,Math.sqrt(ust)));H.sand.scale.set(Math.max(.05,Math.sqrt(alt)),Math.max(.02,alt),Math.max(.05,Math.sqrt(alt)));H.strm.visible=!!(run&&!r.paused&&p<1);if(H.strm.visible)H.strm.scale.x=H.strm.scale.z=.8+.4*Math.sin(t*20)}
   // mum: her oturumda yavaşça erir, yeni oturumda yenilenir
   const C=T.userData.candle;if(C){const h=r?1-.75*p:1;C.scale.y=Math.max(.2,h);T.userData.flame.position.y=.64+.2*C.scale.y+.025;T.userData.fL.position.y=T.userData.flame.position.y+.03}
   // çalar saat: seçilen dakika kadar çizgi; geçen dakikalar renklenir, ibre döner
@@ -582,7 +586,7 @@ if(VW){VIEWS.oda={p:BASE.slice(),l:[look.x,look.y,look.z]};camP.set(...BASE);cam
   OUT.position.x=-(cam.position.x)*.4; // pencere dışında derinlik
   {const ph=t%5;const o=ph<4.6?1:Math.abs(ph-4.8)/.2;(CAT.userData.eyes||[]).forEach(e=>e.scale.y=Math.max(.1,o));CAT.userData.head.rotation.z=Math.sin(t*.5)*.04;CAT.userData.head.rotation.y=Math.sin(t*.23)*.12;}
   if(window.SIDE){const f=window.SIDE.userData.flame;f.scale.y=1.8+Math.sin(t*13)*.15;window.SIDE.userData.fL.intensity=.45+Math.sin(t*17)*.05}
-  ABEL.position.y=(ABEL.userData.by||0)+Math.abs(Math.sin(t*2.2))*.03;LOTUS.rotation.y=Math.sin(t*.8)*.12;if(window.TREE)TREE.userData.tick(t);THEME_TICK.forEach(f=>f(t));{const b=(t%4)>3.85;ABEL.userData.eyes.forEach(e=>e.scale.y=b?.2:1)}
+  ABEL.position.y=(ABEL.userData.by||0)+Math.abs(Math.sin(t*2.2))*.03;LOTUS.rotation.y=Math.sin(t*.8)*.12;if(window.TREE)TREE.userData.tick(t);THEME_TICK.forEach(f=>f(t));{const b=(t%4)>3.85;ABEL.userData.eyes.forEach(e=>e.scale.y=b?.2:1)}{const my=performance.now()<(window.MAYIS||0);CAT.userData.eyes.forEach(e=>e.scale.y=my?.12:1)}
   R.render(S,cam);if(!window.__ilk){window.__ilk=(window.__ilk||0);}window.__fr=(window.__fr||0)+1;if(window.__fr===3){const y=document.getElementById('yuk');if(y){y.classList.add('git');setTimeout(()=>y.remove(),700)}}requestAnimationFrame(loop)})();
 window.setPeriod=setPeriod;
 </script><script>(function(){var u=navigator.userAgent||'';if(!/Instagram|FBAN|FBAV|FB_IAB|FBIOS|TikTok|musical_ly|Line\//i.test(u))return;try{if(sessionStorage.getItem('iab-kapat'))return}catch(e){}
