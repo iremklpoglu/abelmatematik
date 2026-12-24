@@ -138,7 +138,7 @@ function plaidTex(hex){const base=new THREE.Color(hex);const c1='#'+base.getHexS
 const plaidM=new THREE.MeshStandardMaterial({map:plaidTex(chairCol),roughness:.95});CH.userData.plaidM=plaidM;
 {const g=puffBox(.46,.42,.14,.07,.0,0,1.2);const pl=new THREE.Mesh(g,plaidM);pl.position.set(.3,.98,-.42);pl.rotation.set(-.25,-.35,.08);pl.castShadow=pl.receiveShadow=true;CH.add(pl);
  const g2=new THREE.SphereGeometry(.26,40,30);g2.scale(1.1,1,.42);const sp=furry(g2,CREAM,CH,8,.03,sherpaTex,.05);sp.position.set(-.25,1.0,-.45);sp.rotation.set(-.25,.3,-.06)}
-CH.position.set(-1.95,0,-.7);CH.rotation.y=.55;CH.scale.setScalar(.82);
+CH.position.set(-1.9,0,-.65);CH.rotation.y=.55;
 
 // sol sehpa: mum, çalar saat, kum saati
 {const T=new THREE.Group();const wood=mat(0xC9A27A,{roughness:.55});
