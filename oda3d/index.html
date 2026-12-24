@@ -12,7 +12,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 
 const cv=document.getElementById('c');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});
-R.setPixelRatio(Math.min(2,devicePixelRatio));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.setPixelRatio(Math.min(1.5,devicePixelRatio));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
 const S=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(46,1,.1,200);
@@ -396,7 +396,7 @@ cv.addEventListener('click',ev=>{const b=cv.getBoundingClientRect();mv.set((ev.c
   if(G.run)return;if(VIEWK===best.k){VIEWK='oda';return}G.clean=false;G.cfg.act=best.k;VIEWK=best.k;gsave();ui()});
 setRenk(G.cfg.renk||'gul');VIEWK=G.run?G.run.act:'oda';ui();
 let lastUi=0;const FOV0=cam.fov;window.DBG=()=>[SHELF.count,PILE.count,CRUMP.count,DESKP.filter(m=>m.visible).length,TRAYS.map(t=>t.st.visible)];
-function gameUpdate(t){const now=performance.now();const info=applyState();
+let FPSN=0,FPST=0,PRL=0;function gameUpdate(t){const now=performance.now();if(!FPST)FPST=now;FPSN++;if(now-FPST>2500){const f=FPSN*1000/(now-FPST);FPSN=0;FPST=now;const pr=R.getPixelRatio();if(f<28&&pr>.75&&PRL<4){R.setPixelRatio(Math.max(.75,pr-.25));size();PRL++}}const info=applyState();
   if(G.run&&!G.run.paused&&gel(G.run)>=G.run.m*60)finish(true);
   if(now-lastUi>500){lastUi=now;if(G.run)ui()}
   if(G.run&&!G.run.paused&&!BUB.until){}if(G.run&&!G.run.paused&&now>BUB.until+60000)say(catLine());
