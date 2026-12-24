@@ -87,10 +87,18 @@ h1{font:600 clamp(32px,4.6vw,48px)/1.1 Lora,Georgia,serif;margin-top:14px}
 .czsatir{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}.czsatir .rozet{margin-left:0}
 .czb{font:700 14px Karla,sans-serif;border:1px solid var(--line);background:#fff;border-radius:3px;padding:7px 12px;cursor:pointer;color:var(--ink)}.czb.vurgu{border-color:var(--kot);color:var(--kot)}
 .sec button.yanlis{cursor:pointer}
+
+#sorular.tek .soru{display:none;border-top:0}#sorular.tek .soru.aktif{display:block}
+.parca.tekrar{display:none}#sorular.tek .parca.tekrar{display:block}
+#gezin{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 26px}#gezin:empty{display:none}
+.gz{font:700 15px Karla,sans-serif;border:1px solid var(--line);background:#fff;border-radius:3px;padding:10px 18px;cursor:pointer;color:var(--ink)}.gz:disabled{opacity:.35;cursor:default}
+.gz.hazir{background:var(--ink);border-color:var(--ink);color:#fff}.gzs{font:700 14px Karla;color:var(--gr)}
+.opt a.su{border-color:var(--ink);border-width:2px}.or.su{background:#FBF6EE;border-radius:4px}.or.su .on{color:var(--sz)}
+#coz #gezin{grid-column:1}
 @media(min-width:1000px){
  #coz:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 230px;column-gap:40px;align-items:start}
  #coz .coz-ust,#coz #sonucYer{grid-column:1/-1}#coz #sorular{grid-column:1}
- #coz .optik{grid-column:2;grid-row:2/span 2;position:sticky;top:18px;bottom:auto;border:1px solid var(--line);border-top:3px solid var(--sz);box-shadow:none;padding:14px 14px 16px;margin-top:26px}
+ #coz .optik{grid-column:2;grid-row:2/span 3;position:sticky;top:18px;bottom:auto;border:1px solid var(--line);border-top:3px solid var(--sz);box-shadow:none;padding:14px 14px 16px;margin-top:26px}
  #coz .optik .ic{display:block}.opt{display:none!important}.obas{display:block;font:700 12px Karla;letter-spacing:.16em;text-transform:uppercase;color:var(--sz);margin-bottom:10px}
  .optf{display:block}.or{display:flex;align-items:center;gap:5px;padding:4px 0;border-bottom:1px dashed #EFE7DC}
  .or .on{width:22px;font:700 13px Karla;color:var(--gr);text-decoration:none}
@@ -121,7 +129,7 @@ h1{font:600 clamp(32px,4.6vw,48px)/1.1 Lora,Georgia,serif;margin-top:14px}
   <main id="coz" hidden>
     <div class="coz-ust"><h2 id="cozBaslik"></h2><a id="donus">← Günlere dön</a></div>
     <div id="sonucYer"></div>
-    <div id="sorular"></div>
+    <div id="sorular"></div><div id="gezin"></div>
     <div class="optik"><div class="ic"><b class="obas">Optik form</b><div class="opt" id="opt"></div><div class="optf" id="optf"></div><button class="btn k" id="bitir" type="button">Bitir</button></div></div>
   </main>
 </div>
@@ -182,9 +190,9 @@ let G=-1;
 function ac(i){G=i;S.g[i]=S.g[i]||{c:{}};const g=S.g[i],d=V[i],bitti=!!g.bitti;
   $('#liste').hidden=true;$('#coz').hidden=false;scrollTo(0,0);
   $('#cozBaslik').textContent=`${i+1}. gün`;
-  let h='',n=0;
+  let h='',n=0,grupP='';
   d.forEach((q,k)=>{n++;
-    let p='';if(q.p){const bas=q.g?`<div class="bas">${n}–${n+q.g.length-1}. soruları aşağıdaki parçaya göre cevaplayınız.</div>`:'';p=`<div class="parca">${bas}<div class="metin">${metin(q.p)}</div></div>`}
+    let p='';if(q.p){const bas=q.g?`<div class="bas">${n}–${n+q.g.length-1}. soruları aşağıdaki parçaya göre cevaplayınız.</div>`:'';p=`<div class="parca">${bas}<div class="metin">${metin(q.p)}</div></div>`;grupP=q.g?p.replace('class="parca"','class="parca tekrar"'):''}else if(q.g)p=grupP;
     const r=q.r?`<ol class="roman">${q.r.map((x,j)=>`<li><b>${['I','II','III','IV','V','VI'][j]}.</b> ${metin(x)}</li>`).join('')}</ol>`:'';
     const cevap=g.c[k];
     const durum=bitti?(cevap==null?'b':(cevap===q.a?'d':'y')):'';
@@ -192,7 +200,8 @@ function ac(i){G=i;S.g[i]=S.g[i]||{c:{}};const g=S.g[i],d=V[i],bitti=!!g.bitti;
     const cz=bitti?(()=>{const [a]=q.c.split(/\n\s*\n(?=CEVAP:)/);const roz=durum==='d'?'<span class="rozet d">✓ Doğru</span>':durum==='y'?'<span class="rozet y">✗ Senin cevabın: '+harf[cevap]+' · Doğrusu: '+harf[q.a]+'</span>':'<span class="rozet b">Boş bıraktın · Doğrusu: '+harf[q.a]+'</span>';return `<div class="czsatir">${roz}<button type="button" class="czb ${durum==='d'?'':'vurgu'}" data-k="${k}">Çözümü gör</button></div><div class="cozum" hidden>${metin(a)}<b>CEVAP: ${harf[q.a]}</b></div>`})():'';
     h+=`<section class="soru ${durum==='d'?'sd':''}" id="s${k}" data-durum="${durum}">${p}${r}<p class="kok"><span class="no">${n}.</span>${kok(q.s)}</p><ul class="sec">${sec}</ul>${cz}</section>`;
   });
-  $('#sorular').innerHTML=h;
+  $('#sorular').innerHTML=h;$('#sorular').className=bitti?'':'tek';
+  if(!bitti){const ilkBos=d.findIndex((_,k)=>g.c[k]==null);goster(ilkBos<0?0:ilkBos,true)}else{CUR=-1;$('#gezin').innerHTML=''}
   optik();
   $('#bitir').style.display=bitti?'none':'';
   $('#sonucYer').innerHTML=bitti?`<div class="sonuc"><div class="d"><b>${g.d}</b><span>doğru</span></div><div class="y"><b>${g.y}</b><span>yanlış</span></div><div><b>${g.b}</b><span>boş</span></div><label><input type="checkbox" id="yalniz"> Yalnız yanlışlarımı göster</label></div><p class="kapanis">${i<V.length-1?'Bugünlük bu kadar. Sıradaki gün açıldı, istediğin zaman devam edebilirsin.':'Yedi günün hepsi bitti. Emeğine sağlık.'}</p>`:'';
@@ -201,13 +210,20 @@ function ac(i){G=i;S.g[i]=S.g[i]||{c:{}};const g=S.g[i],d=V[i],bitti=!!g.bitti;
   document.querySelectorAll('.czb').forEach(b=>b.onclick=()=>czAc(+b.dataset.k));
   if(bitti)document.querySelectorAll('.sec button.yanlis').forEach(b=>b.onclick=()=>czAc(+b.dataset.k,true));
   document.querySelectorAll('.sec button:not([disabled])').forEach(b=>{if(bitti)return;b.onclick=()=>{const k=+b.dataset.k,j=+b.dataset.j;if(g.c[k]===j)delete g.c[k];else g.c[k]=j;kaydet();
-    b.closest('.sec').querySelectorAll('button').forEach(x=>x.classList.toggle('on',g.c[k]===+x.dataset.j));optik()}});
+    b.closest('.sec').querySelectorAll('button').forEach(x=>x.classList.toggle('on',g.c[k]===+x.dataset.j));goster(k,true)}});
 }
+let CUR=0;
+function goster(k,ilk){const d=V[G],g=S.g[G];CUR=Math.max(0,Math.min(d.length-1,k));document.querySelectorAll('#sorular .soru').forEach((x,i)=>x.classList.toggle('aktif',i===CUR));
+  const dolu=g.c[CUR]!=null,son=CUR===d.length-1;
+  $('#gezin').innerHTML=`<button type="button" class="gz" id="gzOnce" ${CUR===0?'disabled':''}>← Önceki</button><span class="gzs">${CUR+1} / ${d.length}</span>${son?`<button type="button" class="gz ${dolu?'hazir':''}" id="gzBitir">Bitirmeye hazırım</button>`:`<button type="button" class="gz ${dolu?'hazir':''}" id="gzGec">Geç →</button>`}`;
+  $('#gzOnce').onclick=()=>goster(CUR-1);const gg=$('#gzGec');if(gg)gg.onclick=()=>goster(CUR+1);const gb=$('#gzBitir');if(gb)gb.onclick=()=>$('#bitir').scrollIntoView({behavior:'smooth',block:'center'});
+  if(!ilk){const t=$('#sorular').getBoundingClientRect().top+scrollY-12;if(scrollY>t)scrollTo({top:t,behavior:'smooth'})}optik()}
 function optik(){const g=S.g[G],d=V[G];
-  $('#optf').innerHTML=d.map((q,k)=>{const c=g.c[k];return `<div class="or ${g.bitti?(c==null?'b':(c===q.a?'d':'y')):''}"><a href="#s${k}" class="on">${k+1}</a>${[0,1,2,3,4].map(j=>{let cl='';if(g.bitti){if(j===q.a)cl='dg';else if(j===c)cl='yn'}else if(j===c)cl='is';return `<button type="button" class="${cl}" data-k="${k}" data-j="${j}" ${g.bitti?'tabindex="-1"':''}>${harf[j]}</button>`}).join('')}</div>`}).join('');
+  $('#optf').innerHTML=d.map((q,k)=>{const c=g.c[k];return `<div class="or ${g.bitti?(c==null?'b':(c===q.a?'d':'y')):''} ${!g.bitti&&k===CUR?'su':''}"><a href="#s${k}" data-k="${k}" class="on">${k+1}</a>${[0,1,2,3,4].map(j=>{let cl='';if(g.bitti){if(j===q.a)cl='dg';else if(j===c)cl='yn'}else if(j===c)cl='is';return `<button type="button" class="${cl}" data-k="${k}" data-j="${j}" ${g.bitti?'tabindex="-1"':''}>${harf[j]}</button>`}).join('')}</div>`}).join('');
   document.querySelectorAll('#optf button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,j=+b.dataset.j;if(g.bitti){document.getElementById('s'+k).scrollIntoView({behavior:'smooth',block:'start'});if(window.czAc&&g.c[k]!==V[G][k].a)window.czAc(k,true);return}
-    if(g.c[k]===j)delete g.c[k];else g.c[k]=j;kaydet();document.querySelectorAll('#s'+k+' .sec button').forEach(x=>x.classList.toggle('on',g.c[k]===+x.dataset.j));optik()});
-  $('#opt').innerHTML=d.map((q,k)=>{const c=g.c[k];let cls='';if(g.bitti)cls=c==null?'b':(c===q.a?'d':'y');else if(c!=null)cls='dolu';return `<a href="#s${k}" class="${cls}" title="${k+1}. soru">${c!=null?harf[c]:k+1}</a>`}).join('');
+    if(g.c[k]===j)delete g.c[k];else g.c[k]=j;kaydet();document.querySelectorAll('#s'+k+' .sec button').forEach(x=>x.classList.toggle('on',g.c[k]===+x.dataset.j));if(k!==CUR)goster(k);else goster(k,true)});
+  $('#opt').innerHTML=d.map((q,k)=>{const c=g.c[k];let cls='';if(g.bitti)cls=c==null?'b':(c===q.a?'d':'y');else if(c!=null)cls='dolu';return `<a href="#s${k}" data-k="${k}" class="${cls} ${!g.bitti&&k===CUR?'su':''}" title="${k+1}. soru">${c!=null?harf[c]:k+1}</a>`}).join('');
+  if(!g.bitti)document.querySelectorAll('#opt a,#optf .on').forEach(a=>a.onclick=e=>{e.preventDefault();goster(+a.dataset.k)});
 }
 $('#bitir').onclick=()=>{const g=S.g[G],d=V[G];const bos=d.filter((_,k)=>g.c[k]==null).length;
   if(bos&&!$('#bitir').dataset.emin){$('#bitir').dataset.emin=1;$('#bitir').textContent=`${bos} boş soru var, yine de bitir`;return}
