@@ -484,7 +484,7 @@ function draw(t){
   {const ip=$('ipucu'),tx=S.run?'':(zoom>1.25?'Odaya dönmek için dokun':'Bir nesneye dokunarak seçebilirsin');if(ip.textContent!==tx){ip.textContent=tx;ip.hidden=!tx}}
   g.save();g.clearRect(0,0,1000,680);
   if(zoom>1.25){g.drawImage(blurC,cam.x/2,cam.y/2,cam.w/2,cam.h/2,0,0,1000,680);
-    const a=S.run?S.run.act:S.cfg.act;const f=FOC[a];const fx=(f[0]-cam.x)*sx,fy=(f[1]-cam.y)*sx,fw=(f[2]-f[0])*sx,fh=(f[3]-f[1])*sx;
+    const a=S.run?S.run.act:S.cfg.act;const f=FOC[a]||[cam.x,cam.y,cam.x+cam.w,cam.y+cam.h];const fx=(f[0]-cam.x)*sx,fy=(f[1]-cam.y)*sx,fw=(f[2]-f[0])*sx,fh=(f[3]-f[1])*sx;
     const al=Math.min(1,(zoom-1.25)/.6);g.save();g.beginPath();rr(fx,fy,fw,fh,18);g.clip();g.drawImage(world,cam.x,cam.y,cam.w,cam.h,0,0,1000,680);g.restore();
     if(al<1){g.globalAlpha=1-al;g.drawImage(world,cam.x,cam.y,cam.w,cam.h,0,0,1000,680);g.globalAlpha=1}}
   else g.drawImage(world,cam.x,cam.y,cam.w,cam.h,0,0,1000,680);
@@ -617,7 +617,7 @@ cv.addEventListener('click',e=>{const b=cv.getBoundingClientRect();const px=(e.c
   if(zoomed){if(!S.run){VIEW='oda';tick(true)}return}
   let a=null;if(wx>1560&&wy>1040)a='cop';else if(wx>495&&wx<572&&wy>620&&wy<800)a='kum';else if(wx>575&&wx<650&&wy>700&&wy<800)a='saat';else if(false&&wx>370&&wx<500&&wy>560&&wy<1000)a='mum';else if(wx>620&&wx<1290&&wy>480&&wy<1000)a='masa';else if(wx>1300)a='kitap';
   if(a&&!S.run){BITTI=false;S.cfg.act=a;VIEW='odak';renderOpts();tick(true)}});
-(function loop(t){draw(t||0);requestAnimationFrame(loop)})();
+(function loop(t){requestAnimationFrame(loop);try{draw(t||0)}catch(err){console.error(err)}})();
 })();
 </script>
 </body>
