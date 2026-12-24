@@ -82,6 +82,23 @@ h1{font:600 clamp(32px,4.6vw,48px)/1.1 Lora,Georgia,serif;margin-top:14px}
 .kapanis{font:400 17px/1.6 Lora,Georgia,serif;color:#4A433B;margin:10px 0 0}
 .gizli{display:none}
 @media(max-width:760px){.gunler{grid-template-columns:repeat(2,1fr);gap:12px}.wrap{padding:0 16px}.opt a{width:30px;height:30px}.sonuc label{margin-left:0}}
+
+.optf,.obas{display:none}
+.czsatir{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}.czsatir .rozet{margin-left:0}
+.czb{font:700 14px Karla,sans-serif;border:1px solid var(--line);background:#fff;border-radius:3px;padding:7px 12px;cursor:pointer;color:var(--ink)}.czb.vurgu{border-color:var(--kot);color:var(--kot)}
+.sec button.yanlis{cursor:pointer}
+@media(min-width:1000px){
+ #coz:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 230px;column-gap:40px;align-items:start}
+ #coz .coz-ust,#coz #sonucYer{grid-column:1/-1}#coz #sorular{grid-column:1}
+ #coz .optik{grid-column:2;grid-row:2/span 2;position:sticky;top:18px;bottom:auto;border:1px solid var(--line);border-top:3px solid var(--sz);box-shadow:none;padding:14px 14px 16px;margin-top:26px}
+ #coz .optik .ic{display:block}.opt{display:none!important}.obas{display:block;font:700 12px Karla;letter-spacing:.16em;text-transform:uppercase;color:var(--sz);margin-bottom:10px}
+ .optf{display:block}.or{display:flex;align-items:center;gap:5px;padding:4px 0;border-bottom:1px dashed #EFE7DC}
+ .or .on{width:22px;font:700 13px Karla;color:var(--gr);text-decoration:none}
+ .or button{width:26px;height:26px;border-radius:50%;border:1.5px solid #CDBFAE;background:#fff;font:700 11px Karla;color:var(--gr);cursor:pointer;padding:0}
+ .or button.is{background:var(--ink);border-color:var(--ink);color:#fff}
+ .or button.dg{background:var(--iyi);border-color:var(--iyi);color:#fff}.or button.yn{background:var(--kot);border-color:var(--kot);color:#fff}
+ #coz .optik #bitir{width:100%;margin-top:14px}
+}
 @media print{.optik,.ust,.coz-ust a{display:none}}
 </style>
 </head>
@@ -93,7 +110,7 @@ h1{font:600 clamp(32px,4.6vw,48px)/1.1 Lora,Georgia,serif;margin-top:14px}
     <div style="padding-top:40px">
       <div class="kick">Sözel Yetenek · Paragraf</div>
       <h1>Bugün paragraf rutinini yaptın mı?</h1>
-      <p class="acik">Burada bir haftalık paragraf rutini var. Her gün farklı konulardan on soru çözüyorsun ve her sorunun çözümünü hemen görebiliyorsun. Bir günü bitirince sıradaki gün açılıyor. Rutin toplam 70 sorudan oluşuyor ve yedinci günle tamamlanıyor.</p>
+      <p class="acik">Burada bir haftalık paragraf rutini var. Her gün farklı konulardan on soru çözüyorsun. Günü bitirince cevap anahtarı açılıyor, yanlış yaptığın sorunun çözümüne tek tıkla bakabiliyorsun. Bir günü bitirince sıradaki gün açılıyor. Rutin toplam 70 sorudan oluşuyor ve yedinci günle tamamlanıyor.</p>
       <div class="ilerle"><div class="bar"><i id="bar"></i></div><small id="ilerleYazi"></small></div>
     </div>
     <div class="gunler" id="gunler"></div>
@@ -105,7 +122,7 @@ h1{font:600 clamp(32px,4.6vw,48px)/1.1 Lora,Georgia,serif;margin-top:14px}
     <div class="coz-ust"><h2 id="cozBaslik"></h2><a id="donus">← Günlere dön</a></div>
     <div id="sonucYer"></div>
     <div id="sorular"></div>
-    <div class="optik"><div class="ic"><div class="opt" id="opt"></div><button class="btn k" id="bitir" type="button">Bitir</button></div></div>
+    <div class="optik"><div class="ic"><b class="obas">Optik form</b><div class="opt" id="opt"></div><div class="optf" id="optf"></div><button class="btn k" id="bitir" type="button">Bitir</button></div></div>
   </main>
 </div>
 <script>
@@ -171,8 +188,8 @@ function ac(i){G=i;S.g[i]=S.g[i]||{c:{}};const g=S.g[i],d=V[i],bitti=!!g.bitti;
     const r=q.r?`<ol class="roman">${q.r.map((x,j)=>`<li><b>${['I','II','III','IV','V','VI'][j]}.</b> ${metin(x)}</li>`).join('')}</ol>`:'';
     const cevap=g.c[k];
     const durum=bitti?(cevap==null?'b':(cevap===q.a?'d':'y')):'';
-    const sec=q.o.map((o,j)=>{let c='';if(bitti){if(j===q.a)c='dogru';else if(j===cevap)c='yanlis'}else if(j===cevap)c='on';return `<li><button type="button" class="${c}" data-k="${k}" data-j="${j}" ${bitti?'disabled':''}><i>${harf[j]}</i><span>${metin(o)}</span></button></li>`}).join('');
-    const cz=bitti?(()=>{const [a,...b]=q.c.split(/\n\s*\n(?=CEVAP:)/);return `<div class="cozum">${metin(a)}<b>CEVAP: ${harf[q.a]}${durum==='d'?'<span class="rozet d">✓ Doğru</span>':durum==='y'?'<span class="rozet y">✗ Senin cevabın: '+harf[cevap]+'</span>':'<span class="rozet b">Boş bıraktın</span>'}</b></div>`})():'';
+    const sec=q.o.map((o,j)=>{let c='';if(bitti){if(j===q.a)c='dogru';else if(j===cevap)c='yanlis'}else if(j===cevap)c='on';return `<li><button type="button" class="${c}" data-k="${k}" data-j="${j}" ${bitti&&c!=='yanlis'?'disabled':''}><i>${harf[j]}</i><span>${metin(o)}</span></button></li>`}).join('');
+    const cz=bitti?(()=>{const [a]=q.c.split(/\n\s*\n(?=CEVAP:)/);const roz=durum==='d'?'<span class="rozet d">✓ Doğru</span>':durum==='y'?'<span class="rozet y">✗ Senin cevabın: '+harf[cevap]+' · Doğrusu: '+harf[q.a]+'</span>':'<span class="rozet b">Boş bıraktın · Doğrusu: '+harf[q.a]+'</span>';return `<div class="czsatir">${roz}<button type="button" class="czb ${durum==='d'?'':'vurgu'}" data-k="${k}">Çözümü gör</button></div><div class="cozum" hidden>${metin(a)}<b>CEVAP: ${harf[q.a]}</b></div>`})():'';
     h+=`<section class="soru ${durum==='d'?'sd':''}" id="s${k}" data-durum="${durum}">${p}${r}<p class="kok"><span class="no">${n}.</span>${kok(q.s)}</p><ul class="sec">${sec}</ul>${cz}</section>`;
   });
   $('#sorular').innerHTML=h;
@@ -180,10 +197,16 @@ function ac(i){G=i;S.g[i]=S.g[i]||{c:{}};const g=S.g[i],d=V[i],bitti=!!g.bitti;
   $('#bitir').style.display=bitti?'none':'';
   $('#sonucYer').innerHTML=bitti?`<div class="sonuc"><div class="d"><b>${g.d}</b><span>doğru</span></div><div class="y"><b>${g.y}</b><span>yanlış</span></div><div><b>${g.b}</b><span>boş</span></div><label><input type="checkbox" id="yalniz"> Yalnız yanlışlarımı göster</label></div><p class="kapanis">${i<V.length-1?'Bugünlük bu kadar. Sıradaki gün açıldı, istediğin zaman devam edebilirsin.':'Yedi günün hepsi bitti. Emeğine sağlık.'}</p>`:'';
   const y=$('#yalniz');if(y)y.onchange=()=>document.querySelectorAll('.soru').forEach(s=>s.classList.toggle('gizli',y.checked&&s.dataset.durum==='d'));
-  document.querySelectorAll('.sec button:not([disabled])').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,j=+b.dataset.j;if(g.c[k]===j)delete g.c[k];else g.c[k]=j;kaydet();
-    b.closest('.sec').querySelectorAll('button').forEach(x=>x.classList.toggle('on',g.c[k]===+x.dataset.j));optik()});
+  const czAc=(k,ac)=>{const sec=document.getElementById('s'+k),c=sec.querySelector('.cozum'),bt=sec.querySelector('.czb');if(!c)return;c.hidden=ac===undefined?!c.hidden:!ac;bt.textContent=c.hidden?'Çözümü gör':'Çözümü kapat'};window.czAc=czAc;
+  document.querySelectorAll('.czb').forEach(b=>b.onclick=()=>czAc(+b.dataset.k));
+  if(bitti)document.querySelectorAll('.sec button.yanlis').forEach(b=>b.onclick=()=>czAc(+b.dataset.k,true));
+  document.querySelectorAll('.sec button:not([disabled])').forEach(b=>{if(bitti)return;b.onclick=()=>{const k=+b.dataset.k,j=+b.dataset.j;if(g.c[k]===j)delete g.c[k];else g.c[k]=j;kaydet();
+    b.closest('.sec').querySelectorAll('button').forEach(x=>x.classList.toggle('on',g.c[k]===+x.dataset.j));optik()}});
 }
 function optik(){const g=S.g[G],d=V[G];
+  $('#optf').innerHTML=d.map((q,k)=>{const c=g.c[k];return `<div class="or ${g.bitti?(c==null?'b':(c===q.a?'d':'y')):''}"><a href="#s${k}" class="on">${k+1}</a>${[0,1,2,3,4].map(j=>{let cl='';if(g.bitti){if(j===q.a)cl='dg';else if(j===c)cl='yn'}else if(j===c)cl='is';return `<button type="button" class="${cl}" data-k="${k}" data-j="${j}" ${g.bitti?'tabindex="-1"':''}>${harf[j]}</button>`}).join('')}</div>`}).join('');
+  document.querySelectorAll('#optf button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,j=+b.dataset.j;if(g.bitti){document.getElementById('s'+k).scrollIntoView({behavior:'smooth',block:'start'});if(window.czAc&&g.c[k]!==V[G][k].a)window.czAc(k,true);return}
+    if(g.c[k]===j)delete g.c[k];else g.c[k]=j;kaydet();document.querySelectorAll('#s'+k+' .sec button').forEach(x=>x.classList.toggle('on',g.c[k]===+x.dataset.j));optik()});
   $('#opt').innerHTML=d.map((q,k)=>{const c=g.c[k];let cls='';if(g.bitti)cls=c==null?'b':(c===q.a?'d':'y');else if(c!=null)cls='dolu';return `<a href="#s${k}" class="${cls}" title="${k+1}. soru">${c!=null?harf[c]:k+1}</a>`}).join('');
 }
 $('#bitir').onclick=()=>{const g=S.g[G],d=V[G];const bos=d.filter((_,k)=>g.c[k]==null).length;
