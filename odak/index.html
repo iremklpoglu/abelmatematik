@@ -80,13 +80,13 @@ h2{font-family:Fraunces,Georgia,serif;font-size:23px;margin:0 0 12px}
 .kalp{position:absolute;pointer-events:none;font-size:22px;animation:uc 1.8s ease-out forwards}
 @keyframes uc{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-110px) scale(1.2)}}
 [hidden]{display:none!important}
-</style>
+.prgbtn{margin-top:10px;width:100%;font-size:14.5px}</style>
 </head>
 <body>
 <div class="wrap">
   <div class="top"><a href="/">← Abel Matematik</a><span>Birlikte çalışalım</span></div>
   <h1>Birlikte <i>çalışalım</i></h1>
-  <p class="lead">Bugün ne yapmak istediğini seç, görevlerini yaz ve başla. Sen çalıştıkça odan da seninle birlikte değişir. Emeğin hiçbir zaman kaybolmaz, bir sonraki oturumda kaldığın yerden devam edersin.</p>
+  <p class="lead">Bugün ne yapmak istediğini seç, görevlerini yaz ve başla. Sen çalıştıkça odan da seninle birlikte değişir. Bu tarayıcıdan tekrar girdiğinde kaldığın yerden devam edersin.</p>
 
   <div class="grid">
     <div class="card">
@@ -130,6 +130,7 @@ h2{font-family:Fraunces,Georgia,serif;font-size:23px;margin:0 0 12px}
       <div class="card sec">
         <h2>Bugünkü görevlerim</h2>
         <ul class="tasks" id="tasks"></ul>
+        <button class="btn alt prgbtn" type="button" id="prgget">120 günlük programdan bugünün görevlerini getir</button><p class="note" id="prgnot" hidden></p>
         <form class="add" id="addf"><input id="addi" placeholder="Bir görev yaz, örneğin 40 soru türev" maxlength="120"><button class="btn" type="submit">Ekle</button></form>
       </div>
     </div>
@@ -555,9 +556,26 @@ $('setup').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 
 function renderTasks(){$('tasks').innerHTML=S.tasks.map((t,i)=>`<li class="${t.ok?'ok':''}"><input type="checkbox" data-i="${i}" ${t.ok?'checked':''}><span></span><button data-x="${i}" aria-label="Sil">×</button></li>`).join('');
   [...$('tasks').querySelectorAll('span')].forEach((sp,i)=>sp.textContent=S.tasks[i].t);save()}
-$('tasks').addEventListener('click',e=>{const t=e.target;if(t.dataset.i!=null){S.tasks[t.dataset.i].ok=t.checked;renderTasks()}else if(t.dataset.x!=null){S.tasks.splice(t.dataset.x,1);renderTasks()}});
+$('tasks').addEventListener('click',e=>{const t=e.target;if(t.dataset.i!=null){const k=S.tasks[t.dataset.i];k.ok=t.checked;if(k.pp){try{const K=JSON.parse(localStorage.getItem('abel120-'+k.pp)||'{}');if(k.ok)K[k.pg+'-'+k.pj]=1;else delete K[k.pg+'-'+k.pj];localStorage.setItem('abel120-'+k.pp,JSON.stringify(K))}catch(e){}}renderTasks()}else if(t.dataset.x!=null){S.tasks.splice(t.dataset.x,1);renderTasks()}});
 $('addf').addEventListener('submit',e=>{e.preventDefault();const v=$('addi').value.trim();if(!v)return;S.tasks.push({t:v,ok:false});$('addi').value='';renderTasks()});
 
+
+/* ================= 120 günlük programdan görev getir ================= */
+(function(){const PAD={lise:'Lise Matematik ve AGS',ilk:'İlköğretim Matematik ve AGS',ags:'Yalnız AGS'};
+ const gunTR=()=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}};
+ const fark=()=>Math.round((Date.parse(gunTR())-Date.parse('2027-01-02'))/864e5);
+ const P=()=>{try{const k=localStorage.getItem('abel120-p');return PAD[k]?k:'lise'}catch(e){return 'lise'}};
+ const K=p=>{try{return JSON.parse(localStorage.getItem('abel120-'+p)||'{}')}catch(e){return{}}};
+ // programda işaretlenenleri odaya da yansıt
+ {let ch=false;S.tasks.forEach(t=>{if(t.pp){const v=!!K(t.pp)[t.pg+'-'+t.pj];if(v!==t.ok){t.ok=v;ch=true}}});if(ch)renderTasks()}
+ const not=$('prgnot'),btn=$('prgget');const yaz=h=>{not.innerHTML=h;not.hidden=false};
+ btn.onclick=()=>{const p=P(),f=fark();
+  if(f<0){yaz(`Program 2 Ocak'ta başlıyor, ${-f} gün kaldı. O günden itibaren bu düğme günün görevlerini buraya getirecek.`);return}
+  if(f>=120){yaz('120 günlük program tamamlandı. Emeğinin karşılığını alman dileğiyle ♥');return}
+  btn.disabled=true;fetch('/program/'+p+'.json').then(r=>r.json()).then(G=>{const d=G[f],kk=K(p);let n=0;
+    d.i.forEach((x,j)=>{if(S.tasks.some(t=>t.pp===p&&t.pg===d.g&&t.pj===j))return;S.tasks.push({t:x[0]+' · '+x[1],ok:!!kk[d.g+'-'+j],pp:p,pg:d.g,pj:j});n++});
+    renderTasks();yaz(n?`${PAD[p]} programının ${d.g}. gününden ${n} görev eklendi. Burada işaretlediklerin program sayfasında da işaretlenir.`:`${d.g}. günün görevleri zaten listende.`)})
+   .catch(()=>yaz('Program şu an yüklenemedi, biraz sonra tekrar dene.')).finally(()=>btn.disabled=false)}})();
 function renderStats(extraMin=0,extraBooks=0){const m=Math.floor(S.min+extraMin),b=S.books+extraBooks,h=Math.floor(m/60);
   $('stats').innerHTML=`<div><b>${h} sa ${m%60} dk</b><span>toplam çalışma</span></div><div><b>${b}</b><span>dizilen kitap</span></div><div><b>${Math.floor(b/KITAPLIK)}</b><span>tamamlanan kitaplık</span></div><div><b>${S.masa}</b><span>toplanan masa</span></div>`}
 
@@ -879,5 +897,10 @@ function logoLotus(cx,baseY,w){const h=w*LOGO_AR;const x0=cx-w/2,y0=baseY-h;Obje
 (function loop(t){requestAnimationFrame(loop);try{draw(t||0)}catch(err){console.error(err)}})();
 })();
 </script>
+<script>(function(){var u=navigator.userAgent||'';if(!/Instagram|FBAN|FBAV|FB_IAB|FBIOS|TikTok|musical_ly|Line\//i.test(u))return;try{if(sessionStorage.getItem('iab-kapat'))return}catch(e){}
+var d=document.createElement('div');d.setAttribute('role','note');d.style.cssText='position:relative;margin:10px;z-index:9999;background:#2E2822;color:#FBF7F0;border-radius:16px;padding:12px 40px 12px 14px;font:15px/1.45 Karla,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.2)';
+d.innerHTML='<b style="display:block;font-size:15.5px;margin-bottom:2px">Tarayıcında açmanı öneririm</b>Burada yaptıkların yalnızca bu pencerede saklanıyor. Sağ üstteki <b>•••</b> menüsünden <b>Tarayıcıda aç</b> seçeneğine dokunursan, sonraki girişlerinde kaldığın yerden devam edersin.<button aria-label="Kapat" style="position:absolute;right:8px;top:8px;width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:16px;cursor:pointer">×</button>';
+d.querySelector('button').onclick=function(){d.remove();try{sessionStorage.setItem('iab-kapat','1')}catch(e){}};
+(document.body?Promise.resolve():new Promise(function(r){document.addEventListener('DOMContentLoaded',r)})).then(function(){document.body.prepend(d)})})();</script>
 </body>
 </html>
