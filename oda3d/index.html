@@ -12,7 +12,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 
 const cv=document.getElementById('c');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});
-R.setPixelRatio(Math.min(1.5,devicePixelRatio));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.setPixelRatio(Math.min(1.5,devicePixelRatio));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
 R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
 const S=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(46,1,.1,200);
@@ -225,7 +225,7 @@ window.DESKP=[];{const r=rnd(21);const kinds=['cizgi','kare','soru'];for(let i=0
  const arm2=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,.32,8),lm);arm2.position.set(.45,1.3,-.16);arm2.rotation.z=1.0;DESK.add(arm2);
  const shade=new THREE.Mesh(new THREE.ConeGeometry(.1,.14,32,1,true),new THREE.MeshStandardMaterial({color:0xF1ECE4,side:THREE.DoubleSide,roughness:.5}));shade.position.set(.33,1.26,-.1);DESK.add(shade);
  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.03,16,12),new THREE.MeshBasicMaterial({color:0xFFF3D6}));bulb.position.set(.33,1.2,-.1);DESK.add(bulb);
- const L=new THREE.PointLight(0xFFD9A8,1.6,3.5,2);L.position.set(.33,1.18,-.1);L.castShadow=true;L.shadow.mapSize.set(512,512);DESK.add(L);DESK.userData.lamp=L;DESK.userData.bulb=bulb;
+ const L=new THREE.PointLight(0xFFD9A8,1.6,3.5,2);L.position.set(.33,1.18,-.1);DESK.add(L);DESK.userData.lamp=L;DESK.userData.bulb=bulb;
  // sandalye
  const ch=new THREE.Group();const seat=new THREE.Mesh(new RoundedBoxGeometry(.46,.06,.44,3,.02),oak);seat.position.y=.46;ch.add(seat);const back=new THREE.Mesh(new RoundedBoxGeometry(.46,.36,.04,3,.02),oak);back.position.set(0,.72,.2);back.rotation.x=-.1;ch.add(back);
  [[-.2,-.18],[.2,-.18],[-.2,.18],[.2,.18]].forEach(([x,z])=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(.018,.014,.46,8),oak);l.position.set(x,.23,z);ch.add(l)});const cu=new THREE.Mesh(new RoundedBoxGeometry(.42,.06,.4,4,.03),mat(0xEDE3D3));cu.position.y=.51;ch.add(cu);
@@ -396,7 +396,7 @@ cv.addEventListener('click',ev=>{const b=cv.getBoundingClientRect();mv.set((ev.c
   if(G.run)return;if(VIEWK===best.k){VIEWK='oda';return}G.clean=false;G.cfg.act=best.k;VIEWK=best.k;gsave();ui()});
 setRenk(G.cfg.renk||'gul');VIEWK=G.run?G.run.act:'oda';ui();
 let lastUi=0;const FOV0=cam.fov;window.DBG=()=>[SHELF.count,PILE.count,CRUMP.count,DESKP.filter(m=>m.visible).length,TRAYS.map(t=>t.st.visible)];
-let FPSN=0,FPST=0,PRL=0;function gameUpdate(t){const now=performance.now();if(!FPST)FPST=now;FPSN++;if(now-FPST>2500){const f=FPSN*1000/(now-FPST);FPSN=0;FPST=now;const pr=R.getPixelRatio();if(f<28&&pr>.75&&PRL<4){R.setPixelRatio(Math.max(.75,pr-.25));size();PRL++}}const info=applyState();
+let FPSN=0,FPST=0,PRL=0;function gameUpdate(t){const now=performance.now();if((FPSN%3)===0)R.shadowMap.needsUpdate=true;if(!FPST)FPST=now;FPSN++;if(now-FPST>2500){const f=FPSN*1000/(now-FPST);FPSN=0;FPST=now;const pr=R.getPixelRatio();if(f<28&&pr>.75&&PRL<4){R.setPixelRatio(Math.max(.75,pr-.25));size();PRL++}}const info=applyState();
   if(G.run&&!G.run.paused&&gel(G.run)>=G.run.m*60)finish(true);
   if(now-lastUi>500){lastUi=now;if(G.run)ui()}
   if(G.run&&!G.run.paused&&!BUB.until){}if(G.run&&!G.run.paused&&now>BUB.until+60000)say(catLine());
