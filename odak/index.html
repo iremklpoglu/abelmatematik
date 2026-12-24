@@ -2,10 +2,10 @@
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Birlikte çalışalım · Abel Matematik</title><meta name="description" content="Abel ve kedinle birlikte çalış: süreni seç, sen çalıştıkça oda toplanır.">
 <style>html,body{margin:0;background:#FBF7F0;font-family:system-ui}#c{width:100vw;height:100vh;display:block}
-#bar{display:none;position:fixed;left:12px;top:12px;gap:6px}#bar button{border:1px solid #ddd;background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer}</style>
+#bar{display:none;position:fixed;left:12px;top:12px;gap:6px}#bar button{border:1px solid #ddd;background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer}#yuk{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#FBF7F0;transition:opacity .6s}#yuk.git{opacity:0;pointer-events:none}#yuk .yk{text-align:center;font-family:Karla,system-ui,sans-serif;color:#6B6157}#yuk b{display:block;font:700 26px Fraunces,Georgia,serif;color:#2E2822}#yuk i{display:block;width:160px;height:6px;border-radius:99px;margin:14px auto 0;background:linear-gradient(90deg,#C98E8A 0 30%,#F1ECE4 30%);background-size:200% 100%;animation:yk 1.2s linear infinite}@keyframes yk{to{background-position:-100% 0}}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-</head><body><canvas id="c"></canvas>
+</head><body><canvas id="c"></canvas><div id="yuk"><div class="yk"><b>Oda hazırlanıyor…</b><span>Kedin de gelmek üzere.</span><i></i></div></div><script>setTimeout(function(){var y=document.getElementById("yuk");if(y)y.remove()},25000)</script>
 <div id="hud"><a class="geri" href="/">← Abel Matematik</a><h1 class="bas">Birlikte <i>çalışalım</i></h1><div id="hudTop"></div><div id="tkBox"><h2>Bugünkü görevlerim</h2><ul id="tk"></ul><form id="tkf"><input id="tki" placeholder="Bir görev yaz, örneğin 40 soru türev" maxlength="120"><button type="submit">Ekle</button></form><button type="button" id="prgget" class="prg">120 günlük programdan bugünün görevlerini getir</button><p id="prgnot" class="nt" hidden></p><p class="nt">Görevlerin ve çalışma sürelerin yalnızca bu tarayıcıda saklanır. Hiçbir bilgin bize gönderilmez.</p></div></div><div id="bar"><button data-p="sabah">Sabah</button><button data-p="ogle">Öğle</button><button data-p="aksam">Akşam</button><button data-p="gece">Gece</button></div>
 <script type="module">
 import * as THREE from 'three';
@@ -93,9 +93,9 @@ function furry(geo,color,parent,layers=30,len=.1,tex=furTex,droop=.35,holes=[]){
   const base=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:new THREE.Color(color).multiplyScalar(.82),roughness:1}));base.castShadow=base.receiveShadow=true;G.add(base);
   for(let i=1;i<=layers;i++){const f=i/layers;const c=new THREE.Color(color).multiplyScalar(.78+.3*f);
     const m=new THREE.MeshStandardMaterial({color:c,roughness:1,alphaMap:tex,alphaTest:.05+.9*Math.pow(f,.8)});
-    m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n float hk=1.0;'+hv+' transformed += normal * '+(len*f).toFixed(4)+'*(.15+.85*hk); transformed.y -= '+(len*droop*f*f).toFixed(4)+'*hk;').replace('void main() {','varying vec3 vOP;\nvoid main() {\n vOP=position;');
+    m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n float hk=1.0;'+hv+' float ff=pow(max(0.,(alphaTest-.05)/.9),1.25); transformed += normal * ('+len.toFixed(4)+'*ff)*(.15+.85*hk); transformed.y -= '+(len*droop).toFixed(4)+'*ff*ff*hk;').replace('void main() {','uniform float alphaTest;\nvarying vec3 vOP;\nvoid main() {\n vOP=position;');
       if(hc){sh.fragmentShader=sh.fragmentShader.replace('void main() {','varying vec3 vOP;\nvoid main() {\n'+hc)}};
-    m.customProgramCacheKey=()=>'fur'+id+'_'+i;const s=new THREE.Mesh(geo,m);s.receiveShadow=true;G.add(s)}
+    m.customProgramCacheKey=()=>'fur'+id;const s=new THREE.Mesh(geo,m);s.receiveShadow=true;G.add(s)}
   return G}
 const KOL={kirmizi:0xB0453F,adacayi:0x9CB29E,lacivert:0x3F5874,hardal:0xCFA651,gul:0xC98E8A};
 let chairCol=KOL.gul;
@@ -491,7 +491,7 @@ if(VW){VIEWS.oda={p:BASE.slice(),l:[look.x,look.y,look.z]};camP.set(...BASE);cam
   {const ph=t%5;const o=ph<4.6?1:Math.abs(ph-4.8)/.2;(CAT.userData.eyes||[]).forEach(e=>e.scale.y=Math.max(.1,o));CAT.userData.head.rotation.z=Math.sin(t*.5)*.04;CAT.userData.head.rotation.y=Math.sin(t*.23)*.12;}
   if(window.SIDE){const f=window.SIDE.userData.flame;f.scale.y=1.8+Math.sin(t*13)*.15;window.SIDE.userData.fL.intensity=.45+Math.sin(t*17)*.05}
   ABEL.position.y=(ABEL.userData.by||0)+Math.abs(Math.sin(t*2.2))*.03;LOTUS.rotation.y=Math.sin(t*.8)*.12;if(window.TREE)TREE.userData.tick(t);{const b=(t%4)>3.85;ABEL.userData.eyes.forEach(e=>e.scale.y=b?.2:1)}
-  R.render(S,cam);requestAnimationFrame(loop)})();
+  R.render(S,cam);if(!window.__ilk){window.__ilk=(window.__ilk||0);}window.__fr=(window.__fr||0)+1;if(window.__fr===3){const y=document.getElementById('yuk');if(y){y.classList.add('git');setTimeout(()=>y.remove(),700)}}requestAnimationFrame(loop)})();
 window.setPeriod=setPeriod;
 </script><script>(function(){var u=navigator.userAgent||'';if(!/Instagram|FBAN|FBAV|FB_IAB|FBIOS|TikTok|musical_ly|Line\//i.test(u))return;try{if(sessionStorage.getItem('iab-kapat'))return}catch(e){}
 var d=document.createElement('div');d.setAttribute('role','note');d.style.cssText='position:relative;margin:10px;z-index:9999;background:#2E2822;color:#FBF7F0;border-radius:16px;padding:12px 40px 12px 14px;font:15px/1.45 Karla,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.2)';
