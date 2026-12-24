@@ -166,12 +166,12 @@ const CAT=new THREE.Group();S.add(CAT);
 const GRI=0xB9B8BC,BEYAZ=0xF4F1EC;
 {const fb=(geo,col,x,y,z,layers,len,sx=1,sy=1,sz=1,ry=0)=>{const G=furry(geo,col,CAT,layers,len,furTex,.4);G.position.set(x,y,z);G.scale.set(sx,sy,sz);G.rotation.y=ry;return G};
  // gövde: üstü gri, altı beyaz
- const body=new THREE.SphereGeometry(.2,48,32);fb(body,GRI,0,.17,0,30,.11,1.45,.8,1.05);
- const belly=new THREE.SphereGeometry(.17,40,28);fb(belly,BEYAZ,.1,.12,.05,26,.1,1.1,.65,1.0);
+ const body=new THREE.SphereGeometry(.2,48,32);fb(body,GRI,-.02,.14,0,28,.075,1.55,.62,.74);
+ const belly=new THREE.SphereGeometry(.15,40,28);fb(belly,BEYAZ,.08,.1,.03,22,.065,1.15,.55,.75);
  // beyaz göğüs yelesi
- const ruff=new THREE.SphereGeometry(.12,40,28);fb(ruff,BEYAZ,.26,.18,.02,28,.1,1,1.05,1.25);
+ const ruff=new THREE.SphereGeometry(.1,40,28);fb(ruff,BEYAZ,.25,.16,.0,24,.075,.9,.95,1.05);
  // kafa ve yüz maskesi
- const H=new THREE.Group();H.position.set(.33,.3,.02);CAT.add(H);
+ const H=new THREE.Group();H.position.set(.33,.27,0);CAT.add(H);
  const EYED=[-1,1].map(sg=>{const az=sg*.5,el=.2;return new THREE.Vector3(Math.cos(el)*Math.cos(az),Math.sin(el),Math.cos(el)*Math.sin(az))});
  const hg=new THREE.SphereGeometry(.12,40,28);const hd=furry(hg,GRI,H,24,.055,furTex,.25,EYED.map(d=>({p:d.clone().multiplyScalar(.12),r:.03})));hd.scale.set(1,.92,1.02);
  const MC=new THREE.Vector3(.06,-.035,0),MS=new THREE.Vector3(.75,.8,1.1);const mk=new THREE.SphereGeometry(.08,32,24);const mask=furry(mk,BEYAZ,H,18,.035,furTex,.2,EYED.map(d=>({p:d.clone().multiplyScalar(.128).sub(MC).divide(MS),r:.045})));mask.position.copy(MC);mask.scale.copy(MS);
@@ -191,8 +191,8 @@ const GRI=0xB9B8BC,BEYAZ=0xF4F1EC;
  [-1,1].forEach(sg=>{const pw=new THREE.SphereGeometry(.05,24,16);fb(pw,BEYAZ,.3,.04,sg*.07,16,.03,1.5,.7,1)});
  // gür kuyruk
  const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.28,.1,0),new THREE.Vector3(-.32,.06,.17),new THREE.Vector3(-.12,.05,.3),new THREE.Vector3(.16,.05,.28)]);
- furry(new THREE.TubeGeometry(curve,48,.065,16,false),GRI,CAT,30,.12,furTex,.3)}
-CAT.position.set(-.75,.1,.75);CAT.rotation.y=-1.35;CAT.scale.setScalar(1.35);
+ furry(new THREE.TubeGeometry(curve,48,.05,16,false),GRI,CAT,26,.09,furTex,.3)}
+CAT.position.set(-.75,.1,.75);CAT.rotation.y=-1.35;CAT.scale.setScalar(1.25);
 {const cg=new THREE.SphereGeometry(.42,48,24);cg.scale(1,.2,.85);const cu=furry(cg,CREAM,S,8,.025,sherpaTex,.05);cu.position.set(-.75,.06,.75)}
 
 
