@@ -117,7 +117,7 @@ section.bl{padding:64px 0;border-top:1px solid var(--line)}
 /* ben */
 .ben{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;background:var(--kagit);border:1px solid var(--line);padding:40px 44px}
 .ben p{font:400 18.5px/1.7 Lora,Georgia,serif;color:#3F3933}
-.ben p+p{margin-top:14px}
+.ben p+p,.mek p{margin-top:14px}.mek summary{list-style:none;cursor:pointer;margin-top:20px}.mek summary::-webkit-details-marker{display:none}.mek summary span{display:inline-block;font:700 15px Karla;padding:12px 20px;border-radius:3px;border:1px solid var(--ink);background:#fff}.mek[open] summary{display:none}
 
 /* aile */
 .aile{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
@@ -165,6 +165,23 @@ footer a{text-decoration:underline;text-underline-offset:3px}
  .sayac b{font-size:32px}
 }
 @media(max-width:420px){.vitrin{gap:12px}.vitrin figcaption{font-size:12px}}
+.mektup{display:grid;grid-template-columns:.82fr 1.18fr;border:1px solid var(--line)}
+.mk-sol{position:relative;overflow:hidden;background:var(--bordo);color:#fff;padding:44px 40px;min-height:380px;display:flex;flex-direction:column}
+.mk-sol svg{position:absolute;right:-84px;top:150px;width:230px;fill:none;stroke:#fff;stroke-width:1.6;opacity:.3}
+.mk-sol h2{font:600 clamp(30px,3.8vw,42px)/1.15 Lora,Georgia,serif;margin-top:14px}
+.mk-soz{position:relative;margin-top:auto;padding-top:56px;max-width:14em;font:italic 500 25px/1.42 Lora,Georgia,serif;color:#FBEDE6}
+.mk-sag{background:var(--kagit);padding:44px 46px}.mk-sag p{font:400 18.5px/1.72 Lora,Georgia,serif;color:#3F3933}.mk-sag p+p{margin-top:14px}
+.mk-sag .imza{font:italic 600 26px/1.3 Lora,Georgia,serif;color:var(--bordo);margin-top:22px}
+.kf{background:var(--kagit);border:1px solid var(--line);border-top:3px solid var(--ahsap);padding:28px 30px;display:grid;gap:20px}
+.kf h3{font:600 23px/1.25 Lora,Georgia,serif}.koc .kf>p{font:400 16.5px/1.6 Lora,Georgia,serif;margin-top:-12px}
+.kf fieldset{border:0;padding:0;min-width:0}.kf legend,.kf .et{display:block;font:700 15.5px/1.4 Karla,sans-serif;color:var(--ink);margin-bottom:9px;padding:0}
+.kf .sc{display:flex;flex-wrap:wrap;gap:8px}.kf .sc label{cursor:pointer}.kf .sc input{position:absolute;opacity:0;width:1px;height:1px}
+.kf .sc span{display:block;font:500 15px/1.3 Karla,sans-serif;padding:10px 14px;border:1px solid #D8CCBC;border-radius:3px;background:#fff}
+.kf .sc input:checked+span{background:var(--ahsap);border-color:var(--ahsap);color:#fff}.kf .sc input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.kf input[type=text],.kf textarea{width:100%;font:400 16px/1.5 Karla,sans-serif;padding:11px 13px;border:1px solid #D8CCBC;border-radius:3px;background:#fff;color:var(--ink);resize:vertical}
+.kf .btn{cursor:pointer;justify-self:start}.kf small{font:400 14px/1.5 Karla,sans-serif;color:var(--gr)}
+.koc>div:first-child p{margin-top:16px}
+@media(max-width:860px){.mektup{grid-template-columns:1fr}.mk-sol{padding:30px 24px;min-height:0}.mk-sol svg{display:none}.mk-soz{padding-top:34px;font-size:22px}.mk-sag{padding:28px 24px}.kf{padding:24px 20px}}
 </style>
 </head>
 <body>
@@ -184,7 +201,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       <div class="kick">AGS · ÖABT · 2027</div>
       <h1 class="isim">İrem Kalpoğlu</h1>
       <p class="unvan">Matematik öğretmeni</p>
-      <p class="lead">Öğrenmeyi seven, ürettiğini paylaşan bir öğretmenim. AGS ve ÖABT için bilgi kartları, ders notları, testler ve denemeler hazırlıyor, birebir sınav koçluğu yapıyorum. Burada serilerden seçtiğim sayfaları, 120 günlük çalışma programını ve paragraf rutinini bulabilirsin.</p>
+      <p class="lead">Öğrenmeyi seven, ürettiğini paylaşan bir öğretmenim. Burada paylaştıklarım, ihtiyaç duyduğum ama tam istediğim hâliyle bulamadığım şeyler. AGS ve ÖABT için hazırladığım serilerden sayfalar, 120 günlük bir program ve birlikte çalışabileceğimiz bir oda var. Umarım işine yarar.</p>
       <div class="dugme"><a class="btn k" href="#raf">Ücretsiz rafa göz at</a><a class="btn" href="#kocluk">Birebir koçluk</a></div>
       <div id="sayac" hidden>
         <div class="sayac"><div><b id="g-ags">–</b><span>gün</span><i>AGS · 8 Mayıs 2027</i></div><div><b id="g-oabt">–</b><span>gün</span><i>ÖABT · 9 Mayıs 2027</i></div></div>
@@ -193,7 +210,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     </div>
     <div class="yelpaze">
       <figure class="y1" data-b="img/vitrin_info_b.jpg"><img src="img/vitrin_info.jpg" alt="ABEL.INFO bilgi kartı örneği" width="880" height="1100"></figure>
-      <figure class="y3" data-b="img/vitrin_board2_b.jpg"><img src="img/vitrin_board2.jpg" alt="ABEL.BOARD Tarih ünite tahtası" width="1100" height="777"></figure>
+      <figure class="y3" data-b="img/vitrin_practice_b.jpg"><img src="img/vitrin_practice.jpg" alt="ABEL.PRACTICE Coğrafya göller çalışma sayfası" width="1100" height="777"></figure>
       <figure class="y2" data-b="img/vitrin_exam_b.jpg"><img src="img/vitrin_exam.jpg" alt="ABEL.EXAM branş denemesi çözüm sayfası" width="777" height="1100"></figure>
       <a class="mini" href="/odak/?v=3b"><svg viewBox="0 0 150 96" aria-hidden="true">
         <rect x="0" y="0" width="150" height="74" rx="12" fill="#F4EBDD"/><rect x="0" y="70" width="150" height="26" rx="0" fill="#E2C9A6"/>
@@ -205,21 +222,34 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   </header>
 </div>
 
+<section class="bl" id="ben"><div class="wrap"><div class="mektup">
+  <div class="mk-sol"><svg viewBox="-180 -180 360 360" aria-hidden="true"><path d="M0-40C-14-52-84-130 0-172C84-130 14-52 0-40Z" transform="rotate(0)"/><path d="M0-40C-14-52-84-130 0-172C84-130 14-52 0-40Z" transform="rotate(45)"/><path d="M0-40C-14-52-84-130 0-172C84-130 14-52 0-40Z" transform="rotate(90)"/><path d="M0-40C-14-52-84-130 0-172C84-130 14-52 0-40Z" transform="rotate(135)"/><path d="M0-40C-14-52-84-130 0-172C84-130 14-52 0-40Z" transform="rotate(180)"/><path d="M0-40C-14-52-84-130 0-172C84-130 14-52 0-40Z" transform="rotate(225)"/><path d="M0-40C-14-52-84-130 0-172C84-130 14-52 0-40Z" transform="rotate(270)"/><path d="M0-40C-14-52-84-130 0-172C84-130 14-52 0-40Z" transform="rotate(315)"/></svg>
+    <div class="kick" style="--c:#F3D9CF">Ben kimim</div><h2>Merhaba, ben İrem.</h2>
+    <p class="mk-soz">Öğrenmenin sonu yok. Atanmak da her şey değil.</p></div>
+  <div class="mk-sag">
+    <p>Eğitimle ilgili bir işin içinde olmak, içerik ve fikir üretmek, ortaya somut bir şeyler koymak en büyük hayallerimden biriydi. Şimdi bunu yapabildiğim bir yerde sizlerle buluşuyorum.</p>
+    <p>Sınava hazırlanırken çok ciddi yılları video izlemeyi çalışmak sanarak geçirdim. Çok yüksek saatlere çıktım. O saatler bir süre sonra araç olmaktan çıktı, amacım oldu. Bunun yanlış olduğunu fark ettiğimden beri kendi çalışma düzenimde yolumu bulmaya çalışıyorum. Burada paylaştıklarım da bu süreçte ihtiyaç duyduğum ama tam istediğim hâliyle bulamadığım şeyler.</p>
+    <details class="mek"><summary><span>Mektubun devamını oku</span></summary>
+    <p>Öğrenmenin sonu yok. Atanmak da her şey değil. Yine de pek çoğumuzun hayatında ne kadar büyük bir şey ifade ettiğini biliyorum ve buna saygı duyuyorum. Bu yüzden titiz çalışmaya gayret ettim. Aceleye getirmemeye, sindirerek ilerlemeye çalıştım. Çok okudum, çok dinledim, çok şey öğrendim. Öğrendiklerimi süzgeçten geçirip size en iyisini sunmaya uğraştım.</p>
+    <p>Başladığımdan daha iyi bitireceğime inandığım çok şey var. Sizin katkılarınızla geliştirmek istediğim de çok şey var. Mutluyum, motiveyim, gerçekten çok iyi hissediyorum. Umarım burada güzel şeyler paylaşır, güzel şeyler konuşuruz.</p>
+    <p>Bir gün atandığınızı ve burada ürettiğim herhangi bir şeyin bunda ufak da olsa katkısı olduğunu duyarsam dünyada benden mutlu bir insan olmayabilir. Gerçekten öyle.</p>
+    <p>Bazen bir çalışma arkadaşı bulamadım. Bazen doğru yolu, yöntemi bulamadım. Bazen doğru hocayı seçemedim. Bazen pes etmek istedim. İstediğim şeyleri sorguladım, olduğum yeri sorguladım, amacımı sorguladım. Ama günün sonunda buradayım.</p>
+    <p>Bunu okuyorsanız siz de buradasınız. Burada yapmaya niyet ettiğim şey benim için ne kadar değerliyse, bu yazıyı okumaya değer bulup bu satırlara kadar gelen siz de o kadar değerlisiniz.</p>
+    <p class="imza">İrem</p></details>
+  </div>
+</div></div></section>
+
 <section class="bl" id="raf"><div class="wrap">
   <div class="kick">Ücretsiz raf</div>
-  <h2 class="bas">Ücretsiz paylaştıklarım</h2>
+  <h2 class="bas">Rafta şimdilik bunlar var</h2>
+  <p class="acik">Raf yavaş yavaş dolacak. Serilerden yeni bir sayfa koyduğumda onu en üstte göreceksin.</p>
     <div style="margin-top:28px" id="paragraf"><a class="prbt" href="/paragraf/">
     <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M10 70l14-30 14 20 14-40 14 30 14-14 14 26 14 6"/><circle class="v" cx="108" cy="78" r="4"/></svg>
-    <div><div class="kick" style="--c:#9D162E">Sözel Yetenek <span class="yeni">Yeni</span></div><h3 style="margin-top:8px">Bugün paragraf rutinini yaptın mı?</h3><p>Bir hafta boyunca her gün farklı konulardan on paragraf sorusu çözüyorsun. Günü bitirince yanlış yaptığın soruların çözümüne bakabiliyorsun.</p></div>
+    <div><div class="kick" style="--c:#9D162E">Paragraf rutini <span class="yeni">Yeni</span></div><h3 style="margin-top:8px">Bugün paragraf rutinini yaptın mı?</h3><p>Her gün biraz soru çözmek için bir köşe açtım, ilk haftaya paragrafla başlıyoruz. Zamanla sözel ve sayısal mantık da eklemek istiyorum. Günü bitirince yanlış yaptığın soruların çözümüne bakabiliyorsun.</p></div>
     <span class="btn k">Rutine başla →</span>
   </a></div>
-  <div id="tahta"><a class="prbt thb" href="/raf/ABEL.BOARD_Tarih_Islamiyet_Oncesi_Kultur_ve_Medeniyet.pdf" target="_blank" rel="noopener">
-    <img src="img/raf_board_tarih.jpg" alt="ABEL.BOARD İslamiyet Öncesi Türk Tarihi: Kültür ve Medeniyet ünite tahtası" width="640" height="452" loading="lazy">
-    <div><div class="kick" style="--c:#5E7286">ABEL.BOARD · Tarih <span class="yeni">Yeni</span></div><h3 style="margin-top:8px">İslamiyet Öncesi Türk Tarihi: Kültür ve Medeniyet</h3><p>Tek sayfalık bir ünite tahtası. Toplum, hukuk, inanç, yazı ve sanatla ilgili kavramları işlevlerine göre ayırdım, altına da Asya Hun Devleti'nden Uygurlara kadar bir zaman şeridi ekledim.</p></div>
-    <span class="btn k">PDF'i aç →</span>
-  </a></div>
   <h3 class="rb" id="program">120 günlük çalışma programı <span class="yeni">Yeni</span></h3>
-  <p class="acik">2 Ocak ile 1 Mayıs arasını gün gün planladım. Sitede her gün o günün işlerini görebilir, programın tamamını afiş olarak indirebilirsin.</p>
+  <p class="acik">2 Ocak'tan 1 Mayıs'a kadar her günü tek tek yazdım. Siteye girdiğinde o gün ne çalışacağını görürsün. Programın tamamına bir arada bakmak istersen afişini indirebilirsin.</p>
   <div class="prg"><a href="/program/?p=lise" style="--c:#C98579"><b>Lise Matematik ve AGS</b><span>AGS'nin tamamı ve lise ÖABT Matematik.</span><i>Programa git →</i></a>
     <a href="/program/?p=ilk" style="--c:#8A9A63"><b>İlköğretim Matematik ve AGS</b><span>AGS'nin tamamı ve ilköğretim ÖABT Matematik.</span><i>Programa git →</i></a>
     <a href="/program/?p=ags" style="--c:#9A88B5"><b>Yalnız AGS</b><span>Günde ortalama beş saat, bol tekrarla.</span><i>Programa git →</i></a></div>
@@ -228,28 +258,25 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <section class="bl lt" id="ornekler"><div class="wrap">
   <div class="kick" style="--c:var(--zeytin)">ABEL İçerik Ekosistemi</div>
   <h2 class="bas">Hepsi bir konunun yaprakları</h2>
-  <p class="acik">Serileri sırayla gitmen ya da hepsini bitirmen için hazırlamadım. Hepsi aynı konuya başka bir yerden bakıyor. Bugün neye ihtiyacın varsa o yaprağa dokunabilirsin.</p>
+  <p class="acik">Herkes aynı yolla öğrenmiyor. Ben video izleyerek çalışmayı pek sevmem; elimde bir not olsun, okuyayım, altını çizeyim isterim. Sen belki soru çözerek öğreniyorsun. Bu yüzden tek bir kitap yerine bir ekosistem kurmaya uğraştım. Hepsini kullanman gerekmiyor, sana hangisi iyi geliyorsa o yaprağa dokun.</p>
   <div class="iki"><svg viewBox="-246 -246 492 492" aria-label="Serilerin lotusu"><g class="yp" role="button" tabindex="0" aria-label="Tanış: ABEL.INFO" style="--c:#7A8B4F"><path d="M0-58C-20-74-118-184 0-242C118-184 20-74 0-58Z" transform="rotate(0)"/><text x="0" y="-164"><tspan x="0" dy="0">Tanış</tspan></text></g><g class="yp" role="button" tabindex="0" aria-label="Derinleş: ABEL.NOTE" style="--c:#C0683F"><path d="M0-58C-20-74-118-184 0-242C118-184 20-74 0-58Z" transform="rotate(45)"/><text x="120.2" y="-114"><tspan x="120.2" dy="0">Derinleş</tspan></text></g><g class="yp" role="button" tabindex="0" aria-label="Bütünü gör: ABEL.BOARD" style="--c:#5E7286"><path d="M0-58C-20-74-118-184 0-242C118-184 20-74 0-58Z" transform="rotate(90)"/><text x="170" y="-4"><tspan x="170" dy="0">Bütünü</tspan><tspan x="170" dy="20">gör</tspan></text></g><g class="yp" role="button" tabindex="0" aria-label="Karıştırma: ABEL.FOCUS" style="--c:#C27C86"><path d="M0-58C-20-74-118-184 0-242C118-184 20-74 0-58Z" transform="rotate(135)"/><text x="120.2" y="126"><tspan x="120.2" dy="0">Karıştırma</tspan></text></g><g class="yp" role="button" tabindex="0" aria-label="Kalemle dene: ABEL.PRACTICE" style="--c:#7F9B82"><path d="M0-58C-20-74-118-184 0-242C118-184 20-74 0-58Z" transform="rotate(180)"/><text x="0" y="166"><tspan x="0" dy="0">Kalemle</tspan><tspan x="0" dy="20">dene</tspan></text></g><g class="yp" role="button" tabindex="0" aria-label="Ölç: ABEL.TEST" style="--c:#8E83B8"><path d="M0-58C-20-74-118-184 0-242C118-184 20-74 0-58Z" transform="rotate(225)"/><text x="-120.2" y="126"><tspan x="-120.2" dy="0">Ölç</tspan></text></g><g class="yp" role="button" tabindex="0" aria-label="Özüne dön: ABEL.CORE" style="--c:#B8955A"><path d="M0-58C-20-74-118-184 0-242C118-184 20-74 0-58Z" transform="rotate(270)"/><text x="-170" y="-4"><tspan x="-170" dy="0">Özüne</tspan><tspan x="-170" dy="20">dön</tspan></text></g><g class="yp" role="button" tabindex="0" aria-label="Dönüt al: ABEL.EXAM" style="--c:#2F4A6B"><path d="M0-58C-20-74-118-184 0-242C118-184 20-74 0-58Z" transform="rotate(315)"/><text x="-120.2" y="-124"><tspan x="-120.2" dy="0">Dönüt</tspan><tspan x="-120.2" dy="20">al</tspan></text></g><circle r="50" fill="#fff"/><text class="orta" y="8">Konu</text></svg><div class="ykart" aria-live="polite"></div></div>
   <div class="kat"><figure style="--c:#7A8B4F" data-b="img/vitrin_info_b.jpg"><img src="img/k_info.jpg" alt="ABEL.INFO örnek sayfa" loading="lazy" width="300" height="400"><figcaption><b>INFO</b><span>Tanış</span></figcaption></figure><figure style="--c:#C0683F" data-b="img/vitrin_note_b.jpg"><img src="img/k_note.jpg" alt="ABEL.NOTE örnek sayfa" loading="lazy" width="300" height="400"><figcaption><b>NOTE</b><span>Derinleş</span></figcaption></figure><figure style="--c:#5E7286" data-b="img/vitrin_board_b.jpg"><img src="img/k_board.jpg" alt="ABEL.BOARD örnek sayfa" loading="lazy" width="300" height="400"><figcaption><b>BOARD</b><span>Bütünü gör</span></figcaption></figure><figure style="--c:#C27C86" data-b="img/vitrin_focus_b.jpg"><img src="img/k_focus.jpg" alt="ABEL.FOCUS örnek sayfa" loading="lazy" width="300" height="400"><figcaption><b>FOCUS</b><span>Karıştırma</span></figcaption></figure><figure style="--c:#7F9B82" data-b="img/vitrin_practice_b.jpg"><img src="img/k_practice.jpg" alt="ABEL.PRACTICE örnek sayfa" loading="lazy" width="300" height="400"><figcaption><b>PRACTICE</b><span>Kalemle dene</span></figcaption></figure><figure style="--c:#8E83B8" data-b="img/vitrin_test_b.jpg"><img src="img/k_test.jpg" alt="ABEL.TEST örnek sayfa" loading="lazy" width="300" height="400"><figcaption><b>TEST</b><span>Ölç</span></figcaption></figure><figure style="--c:#B8955A" data-b="img/vitrin_core_b.jpg"><img src="img/k_core.jpg" alt="ABEL.CORE örnek sayfa" loading="lazy" width="300" height="400"><figcaption><b>CORE</b><span>Özüne dön</span></figcaption></figure><figure style="--c:#2F4A6B" data-b="img/vitrin_exam_b.jpg"><img src="img/k_exam.jpg" alt="ABEL.EXAM örnek sayfa" loading="lazy" width="300" height="400"><figcaption><b>EXAM</b><span>Dönüt al</span></figcaption></figure></div>
 </div></section>
 
-<section class="bl" id="ben"><div class="wrap"><div class="ben">
-  <div><div class="kick">Ben kimim</div><h2 class="bas">Merhaba, ben İrem</h2></div>
-  <div>
-    <p>Matematik öğretmeniyim. 20 Kasım 2023'ten beri AGS ve ÖABT'ye hazırlanan öğrencilerle birebir çalışıyorum. Bu sürede en çok, bilginin bir yerde, sorunun başka bir yerde durmasının ve tekrara bir türlü sıra gelmemesinin yorduğunu gördüm.</p>
-    <p>ABEL serilerini bu yüzden aynı konuyu farklı yerlerden ele alacak biçimde hazırlıyorum. Sayfaların bir kısmını burada ücretsiz paylaşıyorum. İşine yarayan bir şey bulursan ne mutlu bana.</p>
-  </div>
-</div></div></section>
-
 <section class="bl" id="aile"><div class="wrap">
   <div class="kick">Aile</div>
   <h2 class="bas">Instagram'daki üç hesabım</h2>
-  <p class="acik">Üç hesap da aynı işin parçası. Hepsinin bağlantıları bu sitede bir arada duruyor.</p>
+  <p class="acik">Üç ayrı hesap gibi duruyor ama hepsi aynı işin parçası. Nerede ne paylaştığımı buraya yazdım.</p>
   <div class="aile">
     <div class="ai" style="--c:var(--bordo)"><small>Abel Matematik</small><h3>Çatı hesap</h3><p>Kendi ders çalışma dönemlerimi ve diğer iki hesabın gönderilerini burada paylaşıyorum.</p><a href="https://www.instagram.com/abelmatematik/" target="_blank" rel="noopener">@abelmatematik</a></div>
-    <div class="ai" style="--c:var(--zeytin)"><small>ABEL İçerik Ekosistemi</small><h3>Seriler</h3><p>AGS ve ÖABT serilerinden örnek sayfalar ve seri tanıtımları bu hesapta.</p><a href="https://www.instagram.com/abelicerikekosistemi/" target="_blank" rel="noopener">@abelicerikekosistemi</a></div>
+    <div class="ai" style="--c:var(--zeytin)"><small>ABEL İçerik Ekosistemi</small><h3>Seriler</h3><p>AGS ve ÖABT serilerini burada tanıtıyor, içlerinden örnek sayfalar paylaşıyorum.</p><a href="https://www.instagram.com/abelicerikekosistemi/" target="_blank" rel="noopener">@abelicerikekosistemi</a></div>
     <div class="ai" style="--c:var(--ahsap)"><small>Yol Yürüdüklerim</small><h3>Sınav koçluğu</h3><p>Koçluk sürecini, 120 günlük programı ve çalışma yöntemlerini burada anlatıyorum.</p><a href="#kocluk">Koçluk hakkında</a></div>
   </div>
+</div></section>
+
+<section class="bl" id="yorum"><div class="wrap koc">
+  <div><div class="kick" style="--c:var(--zeytin)">Yorum ve öneriler</div><h2 class="bas">Senin söyleyeceklerin de burada dursun</h2></div>
+  <div><p>Kullandığın bir şey işine yaradıysa da olmamış dediğin bir yer varsa da yaz. Senin katkınla geliştirmek istediğim çok şey var.</p><div class="dugme"><a class="btn k" href="/yorum/">Yorum bırak →</a></div></div>
 </div></section>
 
 <section class="bl" id="oda-bolum"><div class="wrap">
@@ -260,24 +287,32 @@ footer a{text-decoration:underline;text-underline-offset:3px}
         <path d="M14 70V36q0-14 16-16h12q16 2 16 16v34z" fill="#8E2A2A"/><path d="M20 70V40q0-10 12-12h8q12 2 12 12v30z" fill="#B83A3A"/><rect x="10" y="52" width="10" height="22" rx="5" fill="#8E2A2A"/><rect x="52" y="52" width="10" height="22" rx="5" fill="#8E2A2A"/>
         <g class="mz"><rect x="69" y="52" width="18" height="16" rx="5" fill="#F4F1EC" stroke="#D8D0C4"/><rect x="68" y="38" width="20" height="15" rx="5" fill="#fff" stroke="#D8D0C4"/><rect x="71" y="41" width="14" height="9" rx="3" fill="#2E3440"/><circle cx="75" cy="45.5" r="1.4" fill="#BFE3D0"/><circle cx="81" cy="45.5" r="1.4" fill="#BFE3D0"/><path d="M78 38c3-5 3-9 0-12-3 3-3 7 0 12z" fill="#E9A9B3"/><path d="M78 38c-2-3-6-5-8-4 1 3 4 4 8 4zM78 38c2-3 6-5 8-4-1 3-4 4-8 4z" fill="#C27C86"/></g>
       </svg>
-    <div><div class="kick">Birlikte çalışalım</div><h3 style="margin-top:8px">Odaklanma odası</h3><p>Süreni seç, kedine bir isim ver. Sen çalıştıkça kitaplar raflara dizilir, masa toplanır. Üyelik yok, ücretsiz.</p></div>
+    <div><div class="kick">Birlikte çalışalım</div><h3 style="margin-top:8px">Odaklanma odası</h3><p>Bazen bir çalışma arkadaşı bulamıyoruz. Süreni seç, kedine bir isim ver, birlikte çalışalım. Sen çalışırken Abel odayı topluyor, etüt bitince çayını getiriyor. Üye olman gerekmiyor.</p></div>
     <span class="btn k">Odaya gir →</span>
   </a>
 </div></section>
 
 <section class="bl" id="kocluk"><div class="wrap koc">
-  <div><div class="kick" style="--c:var(--ahsap)">Yol Yürüdüklerim</div><h2 class="bas">Birebir sınav koçluğu</h2></div>
-  <div>
-    <p>20 Kasım 2023'ten beri Yol Yürüdüklerim adıyla sınav koçluğu yapıyorum. Önce bir ön görüşmede çalışma düzenini birlikte konuşuyoruz. Ardından haftalık programını hazırlıyor, süreci sınav gününe kadar seninle düzenli olarak takip ediyorum.</p>
-    <div class="dugme"><a class="btn k" href="https://wa.me/905330432992?text=Merhaba%2C%20ko%C3%A7luk%20s%C3%BCreci%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan yaz</a><a class="btn" href="mailto:abelmatematikiletisim@gmail.com">E-posta gönder</a></div>
-  </div>
+  <div><div class="kick" style="--c:var(--ahsap)">Yol Yürüdüklerim</div><h2 class="bas">Birebir sınav koçluğu</h2>
+    <p>Doğru yolu, yöntemi tek başına bulmak bazen zor oluyor. 20 Kasım 2023'ten beri Yol Yürüdüklerim adıyla birebir sınav koçluğu yapıyorum. Önce bir ön görüşme yapıyoruz, nasıl çalıştığını ve nerede zorlandığını konuşuyoruz. Sonra haftalık programını hazırlıyorum, sınav gününe kadar da birlikte takip ediyoruz.</p>
+    <p>Formu doldurmadan yazmak istersen <a href="https://wa.me/905330432992" target="_blank" rel="noopener">WhatsApp'tan</a> ya da <a href="mailto:abelmatematikiletisim@gmail.com">e-postayla</a> ulaşabilirsin.</p></div>
+  <form class="kf" id="kf">
+    <h3>Önce seni biraz tanıyayım</h3><p>Birkaç kısa soru var. Yazdıkların WhatsApp mesajına kendiliğinden geçiyor, göndermeden önce okuyabilirsin.</p>
+    <div><label class="et" for="kf-ad">Adın</label><input type="text" id="kf-ad" autocomplete="given-name" maxlength="60"></div>
+    <fieldset><legend>Hangi sınava hazırlanıyorsun?</legend><div class="sc"><label><input type="radio" name="sinav" value="Lise Matematik ve AGS"><span>Lise Matematik ve AGS</span></label><label><input type="radio" name="sinav" value="İlköğretim Matematik ve AGS"><span>İlköğretim Matematik ve AGS</span></label><label><input type="radio" name="sinav" value="Yalnız AGS"><span>Yalnız AGS</span></label><label><input type="radio" name="sinav" value="AGS ve başka bir branş"><span>AGS ve başka bir branş</span></label></div></fieldset>
+    <fieldset><legend>Şu an ne durumdasın?</legend><div class="sc"><label><input type="radio" name="durum" value="Yeni başlayacağım"><span>Yeni başlayacağım</span></label><label><input type="radio" name="durum" value="Başladım ama dağıldım"><span>Başladım ama dağıldım</span></label><label><input type="radio" name="durum" value="Geride kaldım"><span>Geride kaldım</span></label><label><input type="radio" name="durum" value="İyi gidiyorum"><span>İyi gidiyorum</span></label></div></fieldset>
+    <fieldset><legend>Nasıl bir görüşme düşünüyorsun?</legend><div class="sc"><label><input type="radio" name="gorusme" value="Tek görüşme"><span>Tek görüşme</span></label><label><input type="radio" name="gorusme" value="Ayda bir"><span>Ayda bir</span></label><label><input type="radio" name="gorusme" value="Ayda iki"><span>Ayda iki</span></label><label><input type="radio" name="gorusme" value="Sınava kadar"><span>Sınava kadar</span></label><label><input type="radio" name="gorusme" value="Henüz bilmiyorum"><span>Henüz bilmiyorum</span></label></div></fieldset>
+    <div><label class="et" for="kf-not">Seni en çok ne zorluyor?</label><textarea id="kf-not" rows="3" maxlength="600"></textarea></div>
+    <button class="btn k" type="submit">WhatsApp'ta mesajı aç →</button>
+    <small>Yazdıkların bu sitede saklanmıyor.</small>
+  </form>
 </div></section>
 
 <div class="wrap"><footer><span><a href="https://www.instagram.com/abelmatematik/" target="_blank" rel="noopener">@abelmatematik</a> · <a href="https://www.instagram.com/abelicerikekosistemi/" target="_blank" rel="noopener">@abelicerikekosistemi</a></span><span>“Abel Matematik” tescilli markadır.</span></footer></div>
 
 <div class="lb" id="lb" hidden><button type="button" aria-label="Kapat">×</button><img alt=""></div>
 <script>
-{const D=[{"ad": "INFO", "bas": "Konuya ilk kez bakıyorsan", "tx": "Bilgi kartları konuyu şekillerle, tablolarla ve kısa açıklamalarla tanıtır. Gün içinde birkaç dakikan varsa yeter.", "alt": "", "c": "#7A8B4F"}, {"ad": "NOTE", "bas": "Bir konuyu tam öğrenmek istiyorsan", "tx": "Ders notlarında konunun tamamı, sınavda sorulan ayrıntılarıyla birlikte, düzenli bir sırayla duruyor.", "alt": "", "c": "#C0683F"}, {"ad": "BOARD", "bas": "Konular birbirine girdiyse", "tx": "Ünite tahtaları bir ünitenin bütün konularını tek sayfada, birbirine bağlı olarak toplar. Neyin nereye bağlandığını bir bakışta görürsün.", "alt": "", "c": "#5E7286"}, {"ad": "FOCUS", "bas": "Bildiğin konudan yanlış çıkıyorsa", "tx": "Odak sayfaları her konuyu dört ayrı soruyla ele alır.", "alt": "<ul><li><b>MISTAKE</b> · En sık nerede yanılıyoruz?</li><li><b>EDGE</b> · Hangi ince ayrıntı gözden kaçıyor?</li><li><b>CROSS</b> · Bu konu başka derslerde nerede karşımıza çıkıyor?</li><li><b>PRIORITY</b> · Soruların döndüğü temalar hangileri?</li></ul>", "c": "#C27C86"}, {"ad": "PRACTICE", "bas": "Okudun ama aklında kalmadıysa", "tx": "Haritalar, eşleştirmeler ve boşluk doldurmalarla bilgiyi okumaktan çıkarıp kullanmaya geçersin.", "alt": "", "c": "#7F9B82"}, {"ad": "TEST", "bas": "Ne kadar öğrendiğini merak ediyorsan", "tx": "Konu testleri tek bir konuyu, ünite testleri bir ünitenin tamamını yoklar. Her sorunun çözümü var.", "alt": "", "c": "#8E83B8"}, {"ad": "CORE", "bas": "Tekrar için vaktin azsa", "tx": "Genel tekrar kitapları dersin en çok sorulan noktalarını bir araya getirir. Çözümler doğru cevabın gerekçesini ve çeldiricilerin hangi yanılgıya dayandığını anlatır.", "alt": "", "c": "#B8955A"}, {"ad": "EXAM", "bas": "Sınav provası yapmak istiyorsan", "tx": "Branş denemelerini sınav düzeninde, süre tutarak çözersin. Amaç puan görmekten çok hangi konuya dönmen gerektiğini görmek.", "alt": "", "c": "#2F4A6B"}],Y=document.querySelectorAll('.yp'),K=document.querySelector('.ykart'),L=document.getElementById('lb'),I=L.querySelector('img');let son;
+{const D=[{"ad": "INFO", "bas": "Konuya ilk kez bakıyorsan", "tx": "Her zaman masaya oturup kalın bir kitap açacak hâlimiz olmuyor. Telefonda gezinirken üç beş kart oku, aklında kalsın. O da çalışmaktır.", "alt": "", "c": "#7A8B4F"}, {"ad": "NOTE", "bas": "Bir konuyu tam öğrenmek istiyorsan", "tx": "Video izlemek yerine kendi okuyarak çalışanlar için. Elinde kapsamlı bir not olsun, oku, altını çiz, kenarına bir şeyler yaz istedim. Akademik açıdan da dolu olsun diye çok uğraştım.", "alt": "", "c": "#C0683F"}, {"ad": "BOARD", "bas": "Konular birbirine girdiyse", "tx": "Çalıştın, okudun ama kafanda bir türlü birleşmiyor mu? Bu seri tam o an için. Konuyu bütün hâlinde gör, birbirine bağlı olanları yan yana koy, karıştırdıklarını ayır diye hazırladım.", "alt": "", "c": "#5E7286"}, {"ad": "FOCUS", "bas": "Bildiğin konudan yanlış çıkıyorsa", "tx": "Bir konuda nereye bakacağımızı bilmek de bir iş. Hiç sorulmadı diye bir konudan vazgeçme, çok soruluyor diye de yalnızca ona çalışma.", "alt": "<ul><li><b>MISTAKE</b> · Sık hata yaptığımız yerler</li><li><b>EDGE</b> · Az sorulup karşımıza çıkınca bizi şaşırtabilecekler</li><li><b>CROSS</b> · Konunun başka derslerde karşımıza çıktığı yerler</li><li><b>PRIORITY</b> · Çok sorulanlar</li></ul>", "c": "#C27C86"}, {"ad": "PRACTICE", "bas": "Okudun ama aklında kalmadıysa", "tx": "Burada işi çoktan seçmeliden biraz çıkardım. Haritalar, eşleştirmeler, boşluk doldurmalar ve açık uçlu sorular var. Kalemi eline al, öyle çalış.", "alt": "", "c": "#7F9B82"}, {"ad": "TEST", "bas": "Ne kadar öğrendiğini merak ediyorsan", "tx": "Öğrendiğini gerçekten öğrenmiş misin, buradan anlarsın. Konu testleri konuyu küçük parçalara böler, ünite testleri ünitenin tamamını tekrar ettirir.", "alt": "", "c": "#8E83B8"}, {"ad": "CORE", "bas": "Tekrar için vaktin azsa", "tx": "Dersi bitirdin, şöyle bir baştan sona toparlamak istiyorsun. CORE o toparlanma için. Çözümleri de oku, doğru yaptığın soruların çözümlerini bile.", "alt": "", "c": "#B8955A"}, {"ad": "EXAM", "bas": "Sınav provası yapmak istiyorsan", "tx": "Dersler bitti ama genel denemeye geçecek kadar iyi hissetmiyorsan branş denemeleriyle başla. Yalnız orada çok oyalanma. Sınavı ne kadar çok prova edersen o kadar iyi, sınav günü sana yabancı gelmesin.", "alt": "", "c": "#2F4A6B"}],Y=document.querySelectorAll('.yp'),K=document.querySelector('.ykart'),L=document.getElementById('lb'),I=L.querySelector('img');let son;
 const ac=(src,alt,el)=>{son=el;I.src=src;I.alt=alt||'';L.hidden=false;document.body.style.overflow='hidden';L.querySelector('button').focus()};
 const kapat=()=>{L.hidden=true;I.removeAttribute('src');document.body.style.overflow='';son&&son.focus&&son.focus()};
 L.onclick=kapat;addEventListener('keydown',e=>{if(e.key==='Escape'&&!L.hidden)kapat()});
@@ -287,6 +322,12 @@ K.querySelector('button').onclick=e=>ac('img/vitrin_'+d.ad.toLowerCase()+'_b.jpg
 Y.forEach((y,i)=>{y.onclick=()=>sec(i);y.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sec(i)}}});
 document.querySelectorAll('figure[data-b]').forEach(f=>{f.tabIndex=0;f.onclick=()=>ac(f.dataset.b,f.querySelector('img').alt,f);f.onkeydown=e=>{if(e.key==='Enter')f.onclick()}});
 const h=()=>{const i=D.findIndex(d=>'#'+d.ad.toLowerCase()===location.hash);if(i>=0){sec(i);document.getElementById('ornekler').scrollIntoView()}return i};if(h()<0)sec(0);addEventListener('hashchange',h)}
+</script>
+<script>
+(function(){var f=document.getElementById('kf');f.addEventListener('submit',function(e){e.preventDefault();
+var v=function(n){var x=f.querySelector('input[name='+n+']:checked');return x?x.value:''},ad=document.getElementById('kf-ad').value.trim(),nt=document.getElementById('kf-not').value.trim();
+var m=['Merhaba, koçluk hakkında bilgi almak istiyorum.'];if(ad)m.push('Adım: '+ad);if(v('sinav'))m.push('Hazırlandığım sınav: '+v('sinav'));if(v('durum'))m.push('Şu anki durumum: '+v('durum'));if(v('gorusme'))m.push('Düşündüğüm görüşme: '+v('gorusme'));if(nt)m.push('Beni en çok zorlayan: '+nt);
+window.open('https://wa.me/905330432992?text='+encodeURIComponent(m.join('\n')),'_blank','noopener')})})();
 </script>
 <script>
 var SINAV=[[2027,4,8],[2027,4,9]];
