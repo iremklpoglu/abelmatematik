@@ -235,5 +235,6 @@ function sirala(v){if(S.v!==2&&Object.keys(S.g).length)return v;if(S.v!==2){S.v=
   const o=[2,1,3,4,5,0,6];if(v.length!==7)return v;const c=o.map(i=>CIZ[i]);c.forEach((x,i)=>CIZ[i]=x);const ilk=v[0].slice(4).concat(v[0].slice(0,4));return o.map(i=>i===0?ilk:v[i])}
 fetch('veri.json').then(r=>r.json()).then(v=>{V=v=sirala(v);TOP=v.reduce((t,d)=>t+d.length,0);liste()}).catch(()=>{$('#gunler').innerHTML='<p>Sorular yüklenemedi. Sayfayı yenilemeyi dener misin?</p>'});
 </script>
+<script defer src="/sayac.js"></script>
 </body>
 </html>
