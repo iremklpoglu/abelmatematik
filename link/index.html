@@ -91,5 +91,6 @@ header .unvan{color:#F3D9CF}.soz{font:italic 500 19px/1.45 Lora,Georgia,serif;ma
 <script>
 document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).textContent;var ok=function(){b.textContent='Kopyalandı ✓';setTimeout(function(){b.textContent='Kopyala'},1600)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){})})});
 </script>
+<script defer src="/sayac.js"></script>
 </body>
 </html>
