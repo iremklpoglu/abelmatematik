@@ -881,4 +881,5 @@ var d=document.createElement('div');d.setAttribute('role','note');d.style.cssTex
 d.innerHTML='<b style="display:block;font-size:15.5px;margin-bottom:2px">Tarayıcında açmanı öneririm</b>Burada yaptıkların yalnızca bu pencerede saklanıyor. Sağ üstteki <b>•••</b> menüsünden <b>Tarayıcıda aç</b> seçeneğine dokunursan, sonraki girişlerinde kaldığın yerden devam edersin.<button aria-label="Kapat" style="position:absolute;right:8px;top:8px;width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:16px;cursor:pointer">×</button>';
 d.querySelector('button').onclick=function(){d.remove();try{sessionStorage.setItem('iab-kapat','1')}catch(e){}};
 (document.body?Promise.resolve():new Promise(function(r){document.addEventListener('DOMContentLoaded',r)})).then(function(){document.body.prepend(d)})})();</script>
+<script defer src="/sayac.js"></script>
 </body></html>
