@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Birlikte çalışalım · Abel Matematik</title><meta name="description" content="Abel ve kedinle birlikte çalış: süreni seç, sen çalıştıkça oda toplanır.">
+<title>Odaklanma odası · Abel Matematik</title><meta name="description" content="Abel ve kedinle birlikte çalış: süreni seç, sen çalıştıkça oda toplanır.">
 <style>#sinav{position:fixed;inset:0;z-index:4;background:#FBF7F0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;font-family:Karla,system-ui,sans-serif;color:#26211C}#sinav small{font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#8E3B36}#sinav b{font:600 clamp(72px,18vw,180px)/1 Lora,Georgia,serif;font-variant-numeric:tabular-nums}#sinav span{font-size:18px;color:#6B6157}body.sv #hud{z-index:6}body.sv #tkBox{display:none}@media(min-width:900px){#sinav{left:380px}}#sinav b{white-space:nowrap}
 html,body{margin:0;background:#FBF7F0;font-family:system-ui}#c{width:100vw;height:100vh;display:block}
 #bar{display:none;position:fixed;left:12px;top:12px;gap:6px}#bar button{border:1px solid #ddd;background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer}#yuk{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#FBF7F0;transition:opacity .6s}#yuk.git{opacity:0;pointer-events:none}#yuk .yk{text-align:center;font-family:Karla,system-ui,sans-serif;color:#6B6157}#yuk b{display:block;font:700 26px Lora,Georgia,serif;color:#2E2822}#yuk i{display:block;width:160px;height:6px;border-radius:99px;margin:14px auto 0;background:linear-gradient(90deg,#C98E8A 0 30%,#F1ECE4 30%);background-size:200% 100%;animation:yk 1.2s linear infinite}@keyframes yk{to{background-position:-100% 0}}</style>
@@ -35,9 +35,44 @@ html,body{margin:0;background:#FBF7F0;font-family:system-ui}#c{width:100vw;heigh
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ciz);else ciz();
 })();
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-</head><body><canvas id="c"></canvas><div id="yuk"><div class="yk"><b>Oda hazırlanıyor…</b><span>Kedin de gelmek üzere.</span><i></i></div></div><script>setTimeout(function(){var y=document.getElementById("yuk");if(y)y.remove()},25000)</script>
-<div id="hud"><a class="geri" href="/">← Abel Matematik</a><h1 class="bas">Birlikte <i>çalışalım</i></h1><div id="hudTop"></div><div id="tkBox"><h2>Bugünkü görevlerim</h2><ul id="tk"></ul><form id="tkf"><input id="tki" placeholder="Bir görev yaz, örneğin 40 soru türev" maxlength="120"><button type="submit">Ekle</button></form><button type="button" id="prgget" class="prg">120 günlük programdan bugünün görevlerini getir</button><p id="prgnot" class="nt" hidden></p><div id="odakod"></div></div></div><div id="bar"><button data-p="sabah">Sabah</button><button data-p="ogle">Öğle</button><button data-p="aksam">Akşam</button><button data-p="gece">Gece</button></div>
+<script type="importmap">{"imports":{"three":"/odak/lib/three.module.min.js","three/addons/geometries/RoundedBoxGeometry.js":"/odak/lib/RoundedBoxGeometry.js"}}</script>
+</head><body><canvas id="c"></canvas><div id="yuk"><div class="yk"><b>Oda hazırlanıyor…</b><span>Kedin de gelmek üzere.</span><i></i></div></div><style>#sade{position:fixed;inset:0;z-index:60;overflow:auto;background:#FBF7F0;color:#2E2822;font:16px/1.5 Karla,system-ui,sans-serif}#sade[hidden]{display:none}#sade .ic{max-width:560px;margin:0 auto;padding:26px 20px 60px}#sade a{color:#6B6157;font-size:15px;text-decoration:none}#sade h1{font:600 34px/1.15 Lora,Georgia,serif;margin:18px 0 8px}#sade p{margin:0 0 14px;color:#4A433B}#sade .kt{background:#fff;border:1px solid #EAE3D8;border-radius:18px;padding:20px;margin-top:18px}#sade .sr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#sade button{font:inherit;font-size:15px;border:1px solid #E2D9CC;background:#fff;color:#2E2822;border-radius:99px;padding:8px 15px;cursor:pointer}#sade button.on{background:#EEF2EA;border-color:#7F9B82;font-weight:700}#sade button.go{background:#2E2822;border-color:#2E2822;color:#FBF7F0;font-weight:700;padding:11px 28px}#sade .sy{font:600 84px/1 Lora,Georgia,serif;text-align:center;margin:20px 0 6px;font-variant-numeric:tabular-nums}#sade .dr{text-align:center;min-height:24px}#sade h2{font:600 20px Lora,Georgia,serif;margin:0 0 10px}#sade ul{list-style:none;margin:0;padding:0}#sade li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;background:#F8F4EE;border-radius:12px;margin-bottom:6px}#sade li span{flex:1}#sade li.ok span{text-decoration:line-through;color:#9A9086}#sade li input{width:18px;height:18px;margin-top:3px}#sade li button{border:0;background:none;padding:0 4px;font-size:18px;color:#9A9086}#sade form{display:flex;gap:8px;margin-top:8px}#sade form input{flex:1;min-width:0;font:inherit;border:1px solid #E2D9CC;border-radius:99px;padding:8px 14px}</style>
+<div id="sade" hidden><div class="ic"><a href="/">← Abel Matematik</a><h1>Odaklanma odası</h1><p>Oda bu cihazda açılamadı ama çalışmana engel olmasın. Süreni ve görevlerini buradan takip edebilirsin.</p>
+<div class="kt"><div class="sr" id="sdSr"></div><div class="sy" id="sdSy" role="timer">25:00</div><p class="dr" id="sdDr"></p><div class="sr"><button type="button" class="go" id="sdGo">Başla</button><button type="button" id="sdBit" hidden>Bitir</button></div></div>
+<div class="kt"><h2>Bugünkü görevlerim</h2><ul id="sdTk"></ul><form id="sdF"><input id="sdI" placeholder="Bir görev yaz" maxlength="120" aria-label="Yeni görev"><button type="submit">Ekle</button></form></div>
+<p style="margin-top:20px"><button type="button" id="sdYn">Odayı yeniden dene</button></p></div></div>
+<script>
+// Oda açılamazsa (3B çizim desteklenmiyorsa, dosya inmediyse ya da bir hata olduysa) sade sayaç devreye girer.
+(function(){
+ var el=function(i){return document.getElementById(i)},acik=false,m=25,bitis=0,kalan=0,durum='bos',zm=null;
+ function oku(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}}
+ function yaz(k,o){try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+ function ss(n){n=Math.max(0,Math.ceil(n));var a=Math.floor(n/60),b=n%60;return (a<10?'0':'')+a+':'+(b<10?'0':'')+b}
+ function sol(){return durum==='calis'?(bitis-Date.now())/1000:durum==='dur'?kalan:m*60}
+ function sesli(){try{var A=new (window.AudioContext||window.webkitAudioContext)();[523,659,784].forEach(function(f,i){var o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,A.currentTime+i*.2);g.gain.linearRampToValueAtTime(.15,A.currentTime+i*.2+.03);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+i*.2+.7);o.connect(g);g.connect(A.destination);o.start(A.currentTime+i*.2);o.stop(A.currentTime+i*.2+.8)})}catch(e){}}
+ function ciz(){var s=sol();if(durum==='calis'&&s<=0){durum='bos';clearInterval(zm);sesli();el('sdDr').textContent='Tebrikler, '+m+' dakikayı tamamladın.';s=m*60}
+  el('sdSy').textContent=ss(s);el('sdGo').textContent=durum==='calis'?'Duraklat':durum==='dur'?'Devam et':'Başla';el('sdBit').hidden=durum==='bos';
+  el('sdSr').innerHTML=[25,50,60,90,120].map(function(x){return '<button type="button" data-m="'+x+'" class="'+(x===m?'on':'')+'"'+(durum==='bos'?'':' disabled')+'>'+x+' dk</button>'}).join('')}
+ function gorev(){var O=oku('abel-odak-v2');O.tasks=O.tasks||[];var u=el('sdTk');u.innerHTML='';O.tasks.forEach(function(t,i){var li=document.createElement('li');if(t.ok)li.className='ok';var c=document.createElement('input');c.type='checkbox';c.checked=!!t.ok;var s=document.createElement('span');s.textContent=t.t;var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Sil');
+   c.onchange=function(){t.ok=c.checked;if(t.pp){var K=oku('abel120-'+t.pp);if(t.ok)K[t.pg+'-'+t.pj]=1;else delete K[t.pg+'-'+t.pj];yaz('abel120-'+t.pp,K)}yaz('abel-odak-v2',O);gorev()};x.onclick=function(){O.tasks.splice(i,1);yaz('abel-odak-v2',O);gorev()};
+   li.appendChild(c);li.appendChild(s);li.appendChild(x);u.appendChild(li)})}
+ function ac(){if(acik||(window.__fr||0)>=3)return;acik=true;var y=el('yuk');if(y&&y.parentNode)y.parentNode.removeChild(y);el('sade').hidden=false;ciz();gorev()}
+ // oda geç de olsa açılırsa ve sayaç çalışmıyorsa odaya geçilir
+ window.__odaHazir=function(){if(acik&&durum==='bos'){acik=false;el('sade').hidden=true}};
+ el('sdSr').onclick=function(e){var b=e.target;if(b&&b.getAttribute&&b.getAttribute('data-m')){m=+b.getAttribute('data-m');el('sdDr').textContent='';ciz()}};
+ el('sdGo').onclick=function(){if(durum==='calis'){kalan=sol();durum='dur';clearInterval(zm)}else{bitis=Date.now()+sol()*1000;durum='calis';el('sdDr').textContent='';clearInterval(zm);zm=setInterval(ciz,500)}ciz()};
+ el('sdBit').onclick=function(){durum='bos';clearInterval(zm);el('sdDr').textContent='';ciz()};
+ el('sdF').onsubmit=function(e){e.preventDefault();var v=el('sdI').value.trim();if(!v)return;var O=oku('abel-odak-v2');O.tasks=O.tasks||[];O.tasks.push({t:v,ok:false});yaz('abel-odak-v2',O);el('sdI').value='';gorev()};
+ el('sdYn').onclick=function(){location.reload()};
+ var gl=false;try{var t=document.createElement('canvas');var q=window.WebGL2RenderingContext&&t.getContext('webgl2');gl=!!q;var x=q&&q.getExtension('WEBGL_lose_context');if(x)x.loseContext()}catch(e){}
+ if(!gl||!('noModule' in document.createElement('script'))||!(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('importmap'))){ac();return}
+ window.addEventListener('error',function(e){var h=e.target;if(h&&h!==window&&h.tagName&&h.tagName!=='SCRIPT')return;setTimeout(ac,2500)},true);
+ window.addEventListener('unhandledrejection',function(){setTimeout(ac,6000)});
+ el('c').addEventListener('webglcontextlost',function(){window.__fr=0;setTimeout(ac,1500)});
+ setTimeout(ac,20000);
+})();
+</script>
+<div id="hud"><a class="geri" href="/">← Abel Matematik</a><h1 class="bas">Odaklanma <i>odası</i></h1><div id="hudTop"></div><div id="tkBox"><h2>Bugünkü görevlerim</h2><ul id="tk"></ul><form id="tkf"><input id="tki" placeholder="Bir görev yaz, örneğin 40 soru türev" maxlength="120"><button type="submit">Ekle</button></form><button type="button" id="prgget" class="prg">120 günlük programdan bugünün görevlerini getir</button><p id="prgnot" class="nt" hidden></p><div id="odakod"></div></div></div><div id="bar"><button data-p="sabah">Sabah</button><button data-p="ogle">Öğle</button><button data-p="aksam">Akşam</button><button data-p="gece">Gece</button></div>
 <script type="module">
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -839,7 +874,7 @@ if(VW){VIEWS.oda={p:BASE.slice(),l:[look.x,look.y,look.z]};camP.set(...BASE);cam
   {const ph=t%5;const o=ph<4.6?1:Math.abs(ph-4.8)/.2;(CAT.userData.eyes||[]).forEach(e=>e.scale.y=Math.max(.1,o));CAT.userData.head.rotation.z=Math.sin(t*.5)*.04;CAT.userData.head.rotation.y=Math.sin(t*.23)*.12;}
   if(window.SIDE){const f=window.SIDE.userData.flame;f.scale.y=1.8+Math.sin(t*13)*.15;window.SIDE.userData.fL.intensity=.45+Math.sin(t*17)*.05}
   ABEL.position.y=(ABEL.userData.by||0)+Math.abs(Math.sin(t*2.2))*.03;LOTUS.rotation.y=Math.sin(t*.8)*.12;if(window.TREE)TREE.userData.tick(t);THEME_TICK.forEach(f=>f(t));{const b=(t%4)>3.85;ABEL.userData.eyes.forEach(e=>e.scale.y=b?.2:1)}{const my=performance.now()<(window.MAYIS||0);CAT.userData.eyes.forEach(e=>e.scale.y=my?.12:1)}
-  R.render(S,cam);if(!window.__ilk){window.__ilk=(window.__ilk||0);}window.__fr=(window.__fr||0)+1;if(window.__fr===3){const y=document.getElementById('yuk');if(y){y.classList.add('git');setTimeout(()=>y.remove(),700)}}requestAnimationFrame(loop)})();
+  R.render(S,cam);if(!window.__ilk){window.__ilk=(window.__ilk||0);}window.__fr=(window.__fr||0)+1;if(window.__fr===3){if(window.__odaHazir)window.__odaHazir();const y=document.getElementById('yuk');if(y){y.classList.add('git');setTimeout(()=>y.remove(),700)}}requestAnimationFrame(loop)})();
 window.setPeriod=setPeriod;
 </script><script>(function(){var u=navigator.userAgent||'';if(!/Instagram|FBAN|FBAV|FB_IAB|FBIOS|TikTok|musical_ly|Line\//i.test(u))return;try{if(sessionStorage.getItem('iab-kapat'))return}catch(e){}
 var d=document.createElement('div');d.setAttribute('role','note');d.style.cssText='position:relative;margin:10px;z-index:9999;background:#2E2822;color:#FBF7F0;border-radius:16px;padding:12px 40px 12px 14px;font:15px/1.45 Karla,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.2)';
