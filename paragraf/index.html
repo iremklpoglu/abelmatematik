@@ -116,14 +116,14 @@ h1{font:600 clamp(32px,4.6vw,48px)/1.1 Lora,Georgia,serif;margin-top:14px}
 
   <main id="liste">
     <div style="padding-top:40px">
-      <div class="kick">Sözel Yetenek · Paragraf</div>
+      <div class="kick">Paragraf rutini</div>
       <h1>Bugün paragraf rutinini yaptın mı?</h1>
-      <p class="acik">Burada bir haftalık paragraf rutini var. Her gün farklı konulardan on soru çözüyorsun. Günü bitirince cevap anahtarı açılıyor, yanlış yaptığın sorunun çözümüne tek tıkla bakabiliyorsun. Bir günü bitirince sıradaki gün açılıyor. Rutin toplam 70 sorudan oluşuyor ve yedinci günle tamamlanıyor.</p>
+      <p class="acik">Her gün biraz soru çözmek için açtığım köşeye paragrafla başlıyoruz. Metinler birbirinden farklı konulardan. Günü bitirince cevapların açılıyor, yanlış yaptığın sorunun çözümüne bakabiliyorsun. Sonra da sıradaki gün açılıyor. Zamanla sözel ve sayısal mantık da eklemek istiyorum.</p>
       <div class="ilerle"><div class="bar"><i id="bar"></i></div><small id="ilerleYazi"></small></div>
     </div>
     <div class="gunler" id="gunler"></div>
     <div id="sonKutu"></div>
-    <p class="not">İlerlemen yalnızca bu tarayıcıda saklanıyor. Başka bir telefondan ya da tarayıcıdan girersen rutine baştan başlarsın. Üyelik yok, ücretsiz.</p>
+    <p class="not">İlerlemen yalnızca bu tarayıcıda saklanıyor. Başka bir telefondan ya da tarayıcıdan girersen rutine baştan başlarsın. Üye olman gerekmiyor.</p>
   </main>
 
   <main id="coz" hidden>
@@ -177,12 +177,12 @@ function liste(){
   $('#coz').hidden=true;$('#liste').hidden=false;
   const bitenSoru=V.reduce((t,d,i)=>t+(S.g[i]&&S.g[i].bitti?d.length:0),0);
   $('#bar').style.width=(bitenSoru/TOP*100)+'%';
-  $('#ilerleYazi').textContent=bitenSoru?`${TOP} sorunun ${bitenSoru} tanesini çözdün, ${TOP-bitenSoru} soru kaldı.`:'Henüz başlamadın. İlk gün seni bekliyor.';
+  $('#ilerleYazi').textContent=bitenSoru?`${bitenSoru} soru çözdün, kaldığın yerden devam edebilirsin.`:'Henüz başlamadın. İlk gün seni bekliyor.';
   $('#gunler').innerHTML=V.map((d,i)=>{const st=gunDurum(i),g=S.g[i],c=CIZ[i];
     const alt=st==='bitti'?`${g.d} doğru · ${g.y} yanlış · ${g.b} boş`:st==='sira'?(g&&g.c&&Object.keys(g.c).length?'Yarım kaldı, devam et':'10 soru'):'Önceki gün bitince açılır';
     return `<button class="gun ${st}" data-i="${i}" ${st==='kilit'?'disabled':''} type="button"><svg viewBox="0 0 120 90" role="img" aria-label="${c[0]}">${c[1]}</svg><b>${i+1}. gün</b><span>${alt}</span></button>`}).join('');
   document.querySelectorAll('.gun:not([disabled])').forEach(b=>b.onclick=()=>ac(+b.dataset.i));
-  $('#sonKutu').innerHTML=V.every((_,i)=>S.g[i]&&S.g[i].bitti)?`<div class="son"><h2>Rutini tamamladın</h2><p>Bir haftada 70 soruyu çözdün. Bu seçki burada tamamlanıyor. İstersen günlere girip yanlışlarına yeniden bakabilir ya da rutine baştan başlayabilirsin.</p><button class="btn" id="sifirla" type="button">Rutine baştan başla</button></div>`:'';
+  $('#sonKutu').innerHTML=V.every((_,i)=>S.g[i]&&S.g[i].bitti)?`<div class="son"><h2>Rutini tamamladın</h2><p>İlk haftanın bütün sorularını çözdün. İstersen günlere girip yanlışlarına yeniden bakabilir ya da rutine baştan başlayabilirsin.</p><button class="btn" id="sifirla" type="button">Rutine baştan başla</button></div>`:'';
   const sf=$('#sifirla');if(sf)sf.onclick=()=>{if(!sf.dataset.emin){sf.dataset.emin=1;sf.textContent='Emin misin? Bütün cevapların silinecek';return}S={g:{}};kaydet();liste()};
 }
 function confirmYok(){return false}
