@@ -33,6 +33,9 @@ a.card:hover{transform:translateY(-2px)}
 button.copy{flex:none;font:700 14px Karla;color:#fff;background:var(--ink);border:0;border-radius:3px;padding:9px 14px;cursor:pointer}
 .note{font-size:13.5px;color:var(--gr);margin:0 2px;line-height:1.5}
 footer{text-align:center;font-size:14px;color:var(--gr);margin-top:34px}footer a{color:inherit}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.kt{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);padding:13px 14px 15px;transition:transform .15s}
+.kt:hover{transform:translateY(-2px)}.kt .k{font:700 13px Karla;color:var(--c)}.kt .t{font-size:18px;margin-top:5px}.kt .d{font-size:14px}
 </style>
 </head>
 <body>
@@ -46,21 +49,17 @@ footer{text-align:center;font-size:14px;color:var(--gr);margin-top:34px}footer a
 
   <a class="card sicak" href="https://abelmatematik.com/" style="--c:var(--bordo)"><div class="txt"><div class="t">Web sitem</div><div class="d">Hepsi ve daha fazlası abelmatematik.com'da.</div></div><span class="go">→</span></a>
 
-  <h2 style="--c:var(--ahsap)">Yol Yürüdüklerim · Koçluk</h2>
-  <a class="card" style="--c:var(--ahsap)" href="https://wa.me/905330432992?text=Merhaba%2C%20ko%C3%A7luk%20s%C3%BCreci%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><div class="txt"><div class="t">İletişime geç</div><div class="d">Koçluk hakkında bilgi almak istersen bana WhatsApp'tan yazabilirsin.</div></div><span class="go">→</span></a>
+  <div class="iki">
+    <a class="kt" style="--c:var(--zeytin)" href="https://abelmatematik.com/#ornekler"><span class="k">İçerik ekosistemi</span><span class="t">Serilerle tanış</span><span class="d">Sana hangisi iyi geliyorsa oradan başla.</span></a>
+    <a class="kt" style="--c:var(--bordo)" href="https://abelmatematik.com/program/"><span class="k">Ücretsiz</span><span class="t">120 günlük çalışma programı</span><span class="d">2 Ocak'tan 1 Mayıs'a kadar her günü tek tek yazdım.</span></a>
+    <a class="kt" style="--c:var(--sz)" href="https://abelmatematik.com/paragraf/"><span class="k">Ücretsiz</span><span class="t">Paragraf rutini</span><span class="d">Her gün biraz soru çözmek istersen.</span></a>
+    <a class="kt" style="--c:#5F6E3A" href="https://abelmatematik.com/kocluk/#kit"><span class="k">Ücretsiz</span><span class="t">Deneme Takip Kiti</span><span class="d">AGS ve ÖABT için 50’şer denemelik.</span></a>
+    <a class="kt" style="--c:#8768A8" href="https://abelmatematik.com/discovery-room/" target="_blank" rel="noopener"><span class="k">Okumak istersen</span><span class="t">Discovery Room</span><span class="d">Sınavın dışında kalan her şeyi konuştuğum oda.</span></a>
+    <a class="kt" style="--c:var(--bordo)" href="https://abelmatematik.com/odak/?v=3b"><span class="k">Birlikte çalışalım</span><span class="t">Odaklanma odası</span><span class="d">Süreni seç, kedine bir isim ver.</span></a>
+  </div>
+  <a class="card" style="--c:var(--ahsap)" href="https://wa.me/905330432992?text=Merhaba%2C%20ko%C3%A7luk%20s%C3%BCreci%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><div class="txt"><div class="t">Sınav koçluğu</div><div class="d">Yol Yürüdüklerim hakkında bilgi almak istersen bana WhatsApp'tan yazabilirsin.</div></div><span class="go">→</span></a>
 
-  <h2>Ücretsiz</h2>
-  <a class="card" style="--c:var(--bordo)" href="https://abelmatematik.com/program/"><div class="txt"><div class="t">120 günlük çalışma programı</div><div class="d">2 Ocak'tan 1 Mayıs'a kadar her günü tek tek yazdım. Lise matematik, ilköğretim matematik ve yalnız AGS için ayrı ayrı var.</div></div><span class="go">→</span></a>
-  <a class="card" style="--c:var(--sz)" href="https://abelmatematik.com/paragraf/"><div class="txt"><div class="t">Paragraf rutini</div><div class="d">Her gün biraz soru çözmek istersen ilk haftaya paragrafla başlıyoruz.</div></div><span class="go">→</span></a>
-
-  <h2 style="--c:var(--zeytin)">ABEL İçerik Ekosistemi</h2>
-  <a class="card" style="--c:var(--zeytin)" href="https://abelmatematik.com/#ornekler"><div class="txt"><div class="t">Serilerle tanış</div><div class="d">Hepsini kullanman gerekmiyor. Sana hangisi iyi geliyorsa oradan başla.</div></div><span class="go">→</span></a>
-
-  <h2 style="--c:#8768A8">Okumak istersen</h2>
-  <a class="card" style="--c:#8768A8" href="https://abelmatematik.com/discovery-room/" target="_blank" rel="noopener"><div class="txt"><div class="t">Discovery Room</div><div class="d">Sınavın dışında kalan her şeyi konuştuğum oda. Psikolojiden, kitaplardan, aklıma takılanlardan.</div></div><span class="go">→</span></a>
-
-  <h2>Birlikte çalışalım</h2>
-  <a class="card sicak" style="--c:var(--bordo)" href="https://abelmatematik.com/odak/?v=3b"><div class="txt"><div class="t">Odaklanma odası</div><div class="d">Süreni seç, kedine bir isim ver. Sen çalışırken Abel odayı topluyor, molada da yanında.</div></div><span class="go">→</span></a>
+  <h2>Çalışma grubumuz</h2>
   <div class="card codes" style="--c:var(--bordo)"><div class="code-row"><div class="txt"><div class="t">Focus To-Do · Ders İşleri Bakanlığı</div><span class="code" id="c9">R22UN</span></div><button class="copy" data-target="c9">Kopyala</button></div></div>
   <p class="note">Focus To-Do'daki çalışma grubumuza bu kodla katılabilirsin.</p>
 
