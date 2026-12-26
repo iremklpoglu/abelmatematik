@@ -221,5 +221,6 @@ var f=document.getElementById('yf');f.addEventListener('submit',function(e){e.pr
 var m=['Merhaba, sitenden bir mesaj bırakıyorum.',v('tur')+(v('konu')?' · '+v('konu'):''),'',document.getElementById('yf-m').value.trim(),''];if(a)m.push('Adım: '+a);m.push(document.getElementById('yf-i').checked?'Sitede paylaşabilirsin.':'Sitede paylaşılmasın.');m=encodeURIComponent(m.join('\n'));
 if(e.submitter&&e.submitter.value==='e')location.href='mailto:abelmatematikiletisim@gmail.com?subject='+encodeURIComponent(v('tur')+(v('konu')?' · '+v('konu'):''))+'&body='+m;else window.open('https://wa.me/905330432992?text='+m,'_blank','noopener')})})();
 </script>
+<script defer src="/sayac.js"></script>
 </body>
 </html>
