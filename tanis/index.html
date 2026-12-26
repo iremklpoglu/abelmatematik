@@ -1,44 +1,5 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>İçerik ekosistemiyle tanış · Abel Matematik</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#fff;color:#2E2822;font-family:Karla,system-ui,sans-serif}
-body{display:flex;flex-direction:column;min-height:100vh}
-.ust{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-size:14px;color:#6B6157}
-.ust a{color:inherit;text-decoration:none}
-.sahne{flex:1;position:relative;overflow:hidden}
-.kare{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr;justify-items:center;padding:6px 18px 18px;opacity:0;transition:opacity .9s}
-.kare.on{opacity:1}
-.bas{text-align:center;margin-bottom:12px}
-.bas .no{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--c)}
-.bas .no b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;letter-spacing:0}
-.bas h2{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,5vw,38px);margin:6px 0 2px}
-.bas h2 small{display:block;font-family:Karla,system-ui;font-size:13px;letter-spacing:.18em;color:var(--c);font-weight:700}
-.bas p{font-family:Fraunces,Georgia,serif;font-style:italic;color:#6B6157;font-size:17px}
-.foto{position:relative;width:100%;max-width:760px;min-height:0;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);border-radius:22px;padding:14px;overflow:hidden}
-.foto img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 14px 34px -14px rgba(40,30,20,.35);transform:scale(1.0);transition:transform 4.2s ease-out}
-.kare.on .foto img{transform:scale(1.04)}
-.alt{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 18px 22px;flex-wrap:wrap}
-.nok{display:flex;gap:6px}
-.nok i{width:9px;height:9px;border-radius:50%;background:#E7E1D7;transition:.3s;cursor:pointer}
-.nok i.on{width:22px;border-radius:9px;background:#2E2822}
-.btn{font:inherit;font-weight:700;border:0;border-radius:99px;padding:11px 20px;cursor:pointer;background:#2E2822;color:#fff;text-decoration:none}
-.btn.alt2{background:#fff;color:#2E2822;border:1.5px solid #E7E1D7}
-</style></head><body>
-<div class="ust"><a href="/link/">← Bağlantılar</a><span>İçerik ekosistemiyle tanış</span></div>
-<div class="sahne" id="sahne"></div>
-<div class="alt"><div class="nok" id="nok"></div><button class="btn alt2" id="dur">Durdur</button><a class="btn" href="/#ornekler">Siteye geç →</a></div>
-<script>
-const D=[{"k": "info", "c": "#7A8B4F", "no": 1, "fiil": "Tanış", "seri": "ABEL.INFO", "ad": "Bilgi kartları", "sl": "Her konu bir tanışmayla başlar."}, {"k": "note", "c": "#C0683F", "no": 2, "fiil": "Derinleş", "seri": "ABEL.NOTE", "ad": "Ders notları", "sl": "Her bilginin yazılı bir kaydı vardır."}, {"k": "board", "c": "#5E7286", "no": 3, "fiil": "Bütünü gör", "seri": "ABEL.BOARD", "ad": "Ünite tahtaları", "sl": "Her parça bir bütüne aittir."}, {"k": "focus", "c": "#C27C86", "no": 4, "fiil": "Karıştırma", "seri": "ABEL.FOCUS", "ad": "Odak sayfaları", "sl": "Her ayrıntı aynı öneme sahip değildir."}, {"k": "practice", "c": "#7F9B82", "no": 5, "fiil": "Kalemle dene", "seri": "ABEL.PRACTICE", "ad": "Uygulama sayfaları", "sl": "Bilgi, kalemle sınandığında kalıcı olur."}, {"k": "test", "c": "#8E83B8", "no": 6, "fiil": "Ölç", "seri": "ABEL.TEST", "ad": "Konu ve ünite testleri", "sl": "Öğrenme, uygulanabildiğinde görünür olur."}, {"k": "core", "c": "#B8955A", "no": 7, "fiil": "Özüne dön", "seri": "ABEL.CORE", "ad": "Genel tekrar kitapları", "sl": "Her dersin bir özü vardır."}, {"k": "exam", "c": "#2F4A6B", "no": 8, "fiil": "Dönüt al", "seri": "ABEL.EXAM", "ad": "Branş denemeleri", "sl": "Dönüt, öğrenmenin pusulasıdır."}];const sahne=document.getElementById('sahne'),nok=document.getElementById('nok');
-D.forEach((d,i)=>{const k=document.createElement('div');k.className='kare';k.style.setProperty('--c',d.c);
-k.innerHTML=`<div class="bas"><div class="no"><b>${d.no}</b>${d.fiil}</div><h2><small>${d.seri}</small>${d.ad}</h2><p>${d.sl}</p></div><div class="foto"><img src="/img/vitrin_${d.k}.jpg" alt="${d.seri} örnek sayfa" ${i>1?'loading="lazy"':''}></div>`;
-sahne.appendChild(k);const n=document.createElement('i');n.onclick=()=>{git(i);};nok.appendChild(n)});
-let cur=-1,tm=null,akis=true;const K=sahne.children,N=nok.children;
-function git(i){if(cur>=0){K[cur].classList.remove('on');N[cur].classList.remove('on')}cur=(i+D.length)%D.length;K[cur].classList.add('on');N[cur].classList.add('on');clearTimeout(tm);if(akis)tm=setTimeout(()=>git(cur+1),4200)}
-document.getElementById('dur').onclick=e=>{akis=!akis;e.target.textContent=akis?'Durdur':'Devam et';if(akis)git(cur+1);else clearTimeout(tm)};
-let sx=null;sahne.addEventListener('touchstart',e=>sx=e.touches[0].clientX);sahne.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)git(cur+(dx<0?1:-1));sx=null});
-git(0);
-</script></body></html>
+<title>İçerik ekosistemi · Abel Matematik</title><meta name="robots" content="noindex"><link rel="canonical" href="https://abelmatematik.com/#ornekler">
+<meta http-equiv="refresh" content="0;url=/#ornekler"><script>location.replace('/#ornekler')</script></head>
+<body style="font:17px/1.6 system-ui,sans-serif;padding:40px 22px"><a href="/#ornekler">İçerik ekosistemi artık ana sayfada, buradan bakabilirsin.</a></body></html>
