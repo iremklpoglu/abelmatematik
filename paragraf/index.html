@@ -94,11 +94,11 @@ h1{font:600 clamp(32px,4.6vw,48px)/1.1 Lora,Georgia,serif;margin-top:14px}
 .gz{font:700 15px Karla,sans-serif;border:1px solid var(--line);background:#fff;border-radius:3px;padding:10px 18px;cursor:pointer;color:var(--ink)}.gz:disabled{opacity:.35;cursor:default}
 .gz.hazir{background:var(--ink);border-color:var(--ink);color:#fff}.gzs{font:700 14px Karla;color:var(--gr)}
 .opt a.su{border-color:var(--ink);border-width:2px}.or.su{background:#FBF6EE;border-radius:4px}.or.su .on{color:var(--sz)}
-#coz #gezin{grid-column:1}
+#coz #gezin{grid-column:1;grid-row:4;align-self:start}
 @media(min-width:1000px){
  #coz:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 230px;column-gap:40px;align-items:start}
- #coz .coz-ust,#coz #sonucYer{grid-column:1/-1}#coz #sorular{grid-column:1}
- #coz .optik{grid-column:2;grid-row:2/span 3;position:sticky;top:18px;bottom:auto;border:1px solid var(--line);border-top:3px solid var(--sz);box-shadow:none;padding:14px 14px 16px;margin-top:26px}
+ #coz:not([hidden]){grid-template-rows:auto auto auto 1fr}#coz .coz-ust{grid-column:1/-1;grid-row:1}#coz #sonucYer{grid-column:1/-1;grid-row:2}#coz #sorular{grid-column:1;grid-row:3}
+ #coz .optik{grid-column:2;grid-row:3/span 2;position:sticky;top:18px;bottom:auto;border:1px solid var(--line);border-top:3px solid var(--sz);box-shadow:none;padding:14px 14px 16px;margin-top:26px}
  #coz .optik .ic{display:block}.opt{display:none!important}.obas{display:block;font:700 12px Karla;letter-spacing:.16em;text-transform:uppercase;color:var(--sz);margin-bottom:10px}
  .optf{display:block}.or{display:flex;align-items:center;gap:5px;padding:4px 0;border-bottom:1px dashed #EFE7DC}
  .or .on{width:22px;font:700 13px Karla;color:var(--gr);text-decoration:none}
@@ -183,7 +183,7 @@ function liste(){
     return `<button class="gun ${st}" data-i="${i}" ${st==='kilit'?'disabled':''} type="button"><svg viewBox="0 0 120 90" role="img" aria-label="${c[0]}">${c[1]}</svg><b>${i+1}. gün</b><span>${alt}</span></button>`}).join('');
   document.querySelectorAll('.gun:not([disabled])').forEach(b=>b.onclick=()=>ac(+b.dataset.i));
   $('#sonKutu').innerHTML=V.every((_,i)=>S.g[i]&&S.g[i].bitti)?`<div class="son"><h2>Rutini tamamladın</h2><p>İlk haftanın bütün sorularını çözdün. İstersen günlere girip yanlışlarına yeniden bakabilir ya da rutine baştan başlayabilirsin.</p><button class="btn" id="sifirla" type="button">Rutine baştan başla</button></div>`:'';
-  const sf=$('#sifirla');if(sf)sf.onclick=()=>{if(!sf.dataset.emin){sf.dataset.emin=1;sf.textContent='Emin misin? Bütün cevapların silinecek';return}S={g:{}};kaydet();liste()};
+  const sf=$('#sifirla');if(sf)sf.onclick=()=>{if(!sf.dataset.emin){sf.dataset.emin=1;sf.textContent='Emin misin? Bütün cevapların silinecek';return}S={g:{}};kaydet();location.reload()};
 }
 function confirmYok(){return false}
 let G=-1;
@@ -230,7 +230,10 @@ $('#bitir').onclick=()=>{const g=S.g[G],d=V[G];const bos=d.filter((_,k)=>g.c[k]=
   delete $('#bitir').dataset.emin;$('#bitir').textContent='Bitir';
   g.d=d.filter((q,k)=>g.c[k]===q.a).length;g.b=bos;g.y=d.length-g.d-g.b;g.bitti=1;kaydet();ac(G)};
 $('#donus').onclick=()=>{delete $('#bitir').dataset.emin;$('#bitir').textContent='Bitir';liste()};
-fetch('veri.json').then(r=>r.json()).then(v=>{V=v;TOP=v.reduce((t,d)=>t+d.length,0);liste()}).catch(()=>{$('#gunler').innerHTML='<p>Sorular yüklenemedi. Sayfayı yenilemeyi dener misin?</p>'});
+// Gün sırası: yeni başlayanlarda ilk gün daha hafif bir parçayla açılır. Eski sırayla başlamış olanların cevapları karışmasın diye onların sırası değişmez.
+function sirala(v){if(S.v!==2&&Object.keys(S.g).length)return v;if(S.v!==2){S.v=2;kaydet()}
+  const o=[2,1,3,4,5,0,6];if(v.length!==7)return v;const c=o.map(i=>CIZ[i]);c.forEach((x,i)=>CIZ[i]=x);const ilk=v[0].slice(4).concat(v[0].slice(0,4));return o.map(i=>i===0?ilk:v[i])}
+fetch('veri.json').then(r=>r.json()).then(v=>{V=v=sirala(v);TOP=v.reduce((t,d)=>t+d.length,0);liste()}).catch(()=>{$('#gunler').innerHTML='<p>Sorular yüklenemedi. Sayfayı yenilemeyi dener misin?</p>'});
 </script>
 </body>
 </html>
