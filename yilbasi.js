@@ -29,7 +29,7 @@ var st=document.createElement('style');st.textContent='#yk{position:fixed;inset:
 var d=document.createElement('div');d.id='yk';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','yk-b');
 d.innerHTML='<div class="kr"><button type="button" class="xx" aria-label="Kartı kapat">×</button><div class="rs">'+svg+'</div><div class="yz"><h2 id="yk-b" tabindex="-1">'+M.bas+'</h2>'+M.p.map(function(x){return '<p>'+x+'</p>'}).join('')+'<div class="im">'+M.not+'<small>'+M.imza+'</small></div><div class="dg"><button type="button">'+M.b+'</button></div></div></div>';
 document.body.appendChild(d);var eski=document.activeElement,ov=document.body.style.overflow;document.body.style.overflow='hidden';
-function hatirla(){try{localStorage.setItem('abel-yilbasi2',Y.k)}catch(e){}}
+function hatirla(){try{localStorage.setItem('abel-yilbasi3',Y.g)}catch(e){}}
 function kapat(){hatirla();document.body.style.overflow=ov;removeEventListener('keydown',tus);d.classList.remove('ac');setTimeout(function(){d.remove();st.remove()},350);if(eski&&eski.focus)eski.focus()}
 function tus(e){if(e.key==='Escape')kapat();else if(e.key==='Tab'){var f=d.querySelectorAll('a,button'),a=f[0],z=f[f.length-1],n=document.activeElement;if(e.shiftKey&&(n===a||!d.contains(n))){e.preventDefault();z.focus()}else if(!e.shiftKey&&(n===z||!d.contains(n))){e.preventDefault();a.focus()}}}
 d.addEventListener('click',function(e){if(e.target===d||e.target.closest('button'))kapat();else if(e.target.closest('a'))hatirla()});addEventListener('keydown',tus);
