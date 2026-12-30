@@ -21,8 +21,8 @@ html,body{margin:0;background:#FBF7F0;font-family:system-ui}#c{width:100vw;heigh
  const kod0=ls.getItem(KK);
  if(kod0&&!sessionStorage.getItem('abel-oda-yuklendi')){cek(kod0).then(v=>{sessionStorage.setItem('abel-oda-yuklendi','1');if(v&&v.d&&(+v.t||0)>(+ls.getItem(KT)||0)&&!calisiyor()){uygula(v);location.reload()}}).catch(()=>{})}
  function ciz(){const el=document.getElementById('odakod');if(!el)return;const kod=ls.getItem(KK);
-  if(kod){el.innerHTML='<p class="nt" style="color:#2E2822">Oda kodun: <b class="okk"></b> <button type="button" class="okb" data-o="kopya">Kopyala</button></p><p class="nt">Bu kodu telefonunda ya da tabletinde girdiğinde aynı odayı görürsün. Kodda adın, e-postan ya da telefon numaran yok, yalnızca odanın durumu saklanıyor. Kodunu kimseyle paylaşmaman iyi olur.</p><p class="nt"><button type="button" class="okb" data-o="cik">Bu cihazda kodu kaldır</button></p>';el.querySelector('.okk').textContent=kod}
-  else el.innerHTML='<p class="nt">Görevlerin ve odan şu an yalnızca bu tarayıcıda duruyor. Aynı odayı başka bir cihazda da görmek istersen bir oda kodu alabilirsin.</p><p class="nt"><button type="button" class="okb" data-o="yeni">Oda kodu al</button> <button type="button" class="okb" data-o="var">Kodum var</button></p><form class="okf" hidden><input class="oki" placeholder="ABEL-XXXX-XXXX-XXXX" maxlength="24" autocomplete="off"><button type="submit" class="okb">Odamı aç</button></form><p class="nt oky" hidden></p>'}
+  if(kod){el.innerHTML='<p class="nt" style="color:#2E2822">Oda kodun: <b class="okk"></b> <button type="button" class="okb" data-o="kopya">Kopyala</button></p><p class="nt">Bu kodu telefonunda ya da tabletinde girdiğinde aynı odayı görürsün. İlerlemen yalnızca bu koda bağlı olarak kaydediliyor; adın, e-postan ya da telefon numaran gibi hiçbir bilgi alınmıyor. Kodunu kimseyle paylaşmaman iyi olur.</p><p class="nt"><button type="button" class="okb" data-o="cik">Bu cihazda kodu kaldır</button></p>';el.querySelector('.okk').textContent=kod}
+  else el.innerHTML='<p class="nt">Görevlerin ve odan şu an yalnızca bu tarayıcıda duruyor. Aynı odayı başka bir cihazda da görmek istersen bir oda kodu alabilirsin. Kod alırsan ilerlemen o koda bağlı olarak kaydedilir; senden ad, e-posta ya da telefon numarası istenmez.</p><p class="nt"><button type="button" class="okb" data-o="yeni">Oda kodu al</button> <button type="button" class="okb" data-o="var">Kodum var</button></p><form class="okf" hidden><input class="oki" placeholder="ABEL-XXXX-XXXX-XXXX" maxlength="24" autocomplete="off"><button type="submit" class="okb">Odamı aç</button></form><p class="nt oky" hidden></p>'}
  function yaz(t){const y=document.querySelector('#odakod .oky');if(y){y.textContent=t;y.hidden=false}}
  document.addEventListener('click',async e=>{const b=e.target.closest('#odakod [data-o]');if(!b)return;const o=b.dataset.o;
   if(o==='yeni'){b.disabled=true;try{const r=await fetch(API+'/yeni',{method:'POST'});const j=await r.json();if(!j.kod)throw 0;orig.call(ls,KK,j.kod);kirli=true;gonder();ciz()}catch(x){b.disabled=false;yaz('Şu an kod alınamadı. Biraz sonra yeniden dene.')}}
@@ -109,11 +109,12 @@ const ceil=add(new THREE.Mesh(new THREE.PlaneGeometry(RW,RD),mat(0xF6F1EA)),0,RH
 const WX0=-2.9,WX1=2.9,WY0=.12,WY1=3.1,WZ=-RD/2;
 const wz=(x0,x1,y0,y1)=>{const m=add(new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,y1-y0),wallM),(x0+x1)/2,(y0+y1)/2,WZ,false,true);return m};
 wz(-RW/2,WX0,0,RH);wz(WX1,RW/2,0,RH);wz(WX0,WX1,WY1,RH);wz(WX0,WX1,0,WY0);
-const frameM=mat(0x3A332C,{roughness:.6});
+const frameM=mat(0x4A3324,{roughness:.58});
 const fr=(w,h,x,y)=>add(new THREE.Mesh(new THREE.BoxGeometry(w,h,.08),frameM),x,y,WZ+.02,true,false);
 fr(WX1-WX0+.1,.07,0,WY0);fr(WX1-WX0+.1,.07,0,WY1);[WX0,-1,1,WX1].forEach(x=>fr(.07,WY1-WY0,x,(WY0+WY1)/2));fr(WX1-WX0,.05,0,2.25);
 // ahşap kirişler
-const beamM=mat(0xC9A27A,{roughness:.7});
+const cevizT=canvasTex(512,128,(c,w,h)=>{c.fillStyle='#6A4A33';c.fillRect(0,0,w,h);const r=rnd(77);for(let i=0;i<70;i++){const y=r()*h,a=.05+r()*.12;c.strokeStyle=r()<.5?'rgba(40,24,14,'+a+')':'rgba(150,108,72,'+a+')';c.lineWidth=.6+r()*2.2;c.beginPath();c.moveTo(0,y);for(let x=0;x<=w;x+=32)c.lineTo(x,y+Math.sin(x*.012+i)*(2+r()*3));c.stroke()}},[1,4]);
+const beamM=new THREE.MeshStandardMaterial({map:cevizT,color:0xFFFFFF,roughness:.62});
 for(let x=-3;x<=3.01;x+=1.5)add(new THREE.Mesh(new THREE.BoxGeometry(.18,.24,RD),beamM),x,RH-.12,0);
 add(new THREE.Mesh(new THREE.BoxGeometry(RW,.26,.2),beamM),0,RH-.13,WZ+.12);
 // süpürgelik
@@ -475,9 +476,15 @@ if(TEMA_L.includes('yilbasi')){const T=new THREE.Group();S.add(T);
     const g=new THREE.ConeGeometry(r,h,22,3,true);const p=g.attributes.position;const rr=rnd(40+i);for(let k=0;k<p.count;k++){const x=p.getX(k),z=p.getZ(k),yy=p.getY(k);if(yy<-h/2+.01){const a=Math.atan2(z,x);const j=1+.12*Math.sin(a*11)+.06*(rr()-.5);p.setXYZ(k,x*j,yy-.04*Math.abs(Math.sin(a*11)),z*j)}}g.computeVertexNormals();
     const m=new THREE.Mesh(g,i%2?nm2:nm);m.position.y=y+h/2;m.rotation.y=i*.7;m.castShadow=true;m.receiveShadow=true;T.add(m)}
   // süs topları: serinin renkleri
-  const SER=[0x7A8B4F,0xC0683F,0x5E7286,0x7F9B82,0x8E83B8,0xB8955A,0x2F4A6B,0xEDE3D3];const r=rnd(7);
-  for(let i=0;i<34;i++){const t=r()*.92,y=.38+t*1.62,rad=(.78-.62*Math.min(1,(y-.32)/1.62))*.92,a=r()*Math.PI*2;
+  const SER=[0xC8372D,0xD9A73A,0x7A8B4F,0xB22A2A,0xEDE3D3,0xC8372D,0x5E7286,0xE25B4E,0xD9A73A,0xC0683F,0xB22A2A,0x8E83B8];const r=rnd(7);
+  for(let i=0;i<44;i++){const t=r()*.92,y=.38+t*1.62,rad=(.78-.62*Math.min(1,(y-.32)/1.62))*.92,a=r()*Math.PI*2;
     const b=new THREE.Mesh(new THREE.SphereGeometry(.035+r()*.02,18,12),new THREE.MeshPhysicalMaterial({color:SER[i%SER.length],roughness:.18,metalness:.25,clearcoat:1}));b.position.set(Math.cos(a)*rad,y,Math.sin(a)*rad);b.castShadow=true;T.add(b)}
+// baston şekerler
+  {const st=canvasTex(64,64,(c,w,h)=>{c.fillStyle='#FBF7F2';c.fillRect(0,0,w,h);c.fillStyle='#C8372D';for(let k=-h;k<w+h;k+=16){c.beginPath();c.moveTo(k,0);c.lineTo(k+9,0);c.lineTo(k+9+h,h);c.lineTo(k+h,h);c.closePath();c.fill()}},[4,1]);
+   const cm=new THREE.MeshStandardMaterial({map:st,roughness:.3});const cu=new THREE.CatmullRomCurve3([new THREE.Vector3(0,-.1,0),new THREE.Vector3(0,-.02,0),new THREE.Vector3(0,.02,0),new THREE.Vector3(.015,.045,0),new THREE.Vector3(.038,.05,0),new THREE.Vector3(.055,.03,0),new THREE.Vector3(.056,.012,0)]);
+   const cg=new THREE.TubeGeometry(cu,40,.012,12,false);cg.scale(1.3,1.3,1.3);const rc=rnd(19);
+   for(let i=0;i<12;i++){const t=.08+(i/12)*.8+rc()*.04,y=.42+t*1.55,rad=(.78-.62*Math.min(1,(y-.32)/1.62))*.96,a=i*2.4+rc()*.5;
+    const m=new THREE.Mesh(cg,cm);m.position.set(Math.cos(a)*rad,y,Math.sin(a)*rad);m.rotation.y=-a+Math.PI/2;m.rotation.z=-.12;m.castShadow=true;T.add(m)}}
   // ışık zinciri
   const LIGHTS=[];const lm=new THREE.MeshBasicMaterial({color:0xFFE2A8});for(let i=0;i<70;i++){const t=i/70,y=.4+t*1.6,rad=(.8-.64*t)*.98,a=t*Math.PI*2*5.5;
     const l=new THREE.Mesh(new THREE.SphereGeometry(.012,8,6),lm.clone());l.position.set(Math.cos(a)*rad,y,Math.sin(a)*rad);T.add(l);LIGHTS.push(l)}
@@ -692,6 +699,7 @@ const KIT2={ciltli:[0x6B2B2E,0x27405A,0x2F4A3C,0x7A5A2E,0x4A2F45,0x8C3B34],paste
  g.position.copy(EO.raf2.position);g.rotation.copy(EO.raf2.rotation);S.add(g);EO.kitap2=g}
 let PREV=null,PREVT=0,ISIN=3;
 function esyaGuncelle(){if(ISIN>0){ISIN--;Object.values(EO).forEach(o=>o.visible=true);Object.values(ICKO).forEach(o=>{if(o.isObject3D)o.visible=true});return}const E=G.esya||{},pv=PREV&&performance.now()<PREVT?PREV:null;Object.keys(EO).forEach(k=>EO[k].visible=!!(E[k]&&E[k].on)||k===pv);
+ if(pv==='ayrac'){SHELF.count=SLOTS.length;PILE.count=0}// önizlemede kitaplar dizili görünsün ki ayraçlar seçilebilsin
  if(EO.ayrac.visible)EO.ayrac.children.forEach(w=>w.visible=w.userData.ix<SHELF.count);
  {const hv=E.hali&&E.hali.on?(E.hali.v||'kilim'):pv==='hali'?'kilim':null;const mp=hv?HALIT[hv]:window.HALI.userData.t0;if(window.HALI.material.map!==mp){window.HALI.material.map=mp;window.HALI.material.needsUpdate=true}}
  const rc=RENKLER[G.cfg.renk]||0xC98E8A,vr=(id,d)=>{const v=(E[id]&&E[id].v)||'tema';return v==='tema'?rc:VRENK[v]!=null?VRENK[v]:d};EO.atki.userData.m.color.set(rc);EO.kulak.userData.m.color.set(rc);EO.org.userData.rm.color.set(vr('org',0xE9DED0));EO.kalem.userData.rm.color.set(vr('kalem',0x9CB29E));
@@ -709,7 +717,7 @@ function applyState(){const r=G.run,p=progress(),n=sessionNeed();const done={b:M
   TRAYS.forEach((tr,i)=>{const k=Math.floor((done.p+(2-i))/3);tr.st.visible=k>0;tr.st.scale.y=1;tr.st.position.y=.84+Math.min(.06,k*.0016)});
   CRUMP.count=Math.min(CRUMP_N,Math.max(0,n.c-done.c));esyaGuncelle();icecekGuncelle();return {n,done,p}}
 // ---------- kamera hedefleri ----------
-const VIEWS={oda:{p:[-.05,1.8,5.4],l:[-.25,1.1,-1.3]},kitap:{p:[1.0,1.7,4.2],l:[2.55,1.1,-.6]},masa:{p:[.4,1.78,4.4],l:[.6,1.0,-1.2]},cop:{p:[.55,1.72,4.5],l:[1.4,.75,-1.3]},kum:{p:[-.55,1.55,4.4],l:[-1.2,.85,.6]},saat:{p:[-.55,1.55,4.4],l:[-1.2,.85,.6]},bitki:{p:[1.35,1.3,2.1],l:[3.05,.62,.35]},yatak:{p:[.55,1.25,3.1],l:[-.7,.25,.75]},raf2:{p:[.75,1.35,2.6],l:[3.2,.95,1.25]}};
+const VIEWS={oda:{p:[-.05,1.8,5.4],l:[-.25,1.1,-1.3]},kitap:{p:[1.0,1.7,4.2],l:[2.55,1.1,-.6]},masa:{p:[.4,1.78,4.4],l:[.6,1.0,-1.2]},cop:{p:[.55,1.72,4.5],l:[1.4,.75,-1.3]},kum:{p:[-.55,1.55,4.4],l:[-1.2,.85,.6]},saat:{p:[-.55,1.55,4.4],l:[-1.2,.85,.6]},bitki:{p:[1.35,1.3,2.1],l:[3.05,.62,.35]},yatak:{p:[.55,1.25,3.1],l:[-.7,.25,.75]},kedi:{p:[.55,1.2,3.3],l:[-.25,.15,1.15]},raf2:{p:[.75,1.35,2.6],l:[3.2,.95,1.25]}};
 let VIEWK='oda';const camP=new THREE.Vector3(...VIEWS.oda.p),camL=new THREE.Vector3(...VIEWS.oda.l);
 // ---------- Abel'in yolu ----------
 const DROPS={b:new THREE.Vector3(2.9,0,-.4),p:new THREE.Vector3(1.0,0,-.35),c:new THREE.Vector3(2.45,0,-1.55)};
@@ -804,7 +812,7 @@ document.getElementById('hudTop').addEventListener('click',ev=>{const b=ev.targe
   if(b.dataset.ic){C.icecek=b.dataset.ic;ICKSHOW=performance.now()+6000;VIEWK='oda';say(ICK[C.icecek]+' geldi!',5000);gsave();ui();return}
   if(b.dataset.kd){kediRenk(b.dataset.kd);gsave();ui();return}
   if(b.dataset.vr){const [id,k]=b.dataset.vr.split(':');G.esya[id].v=k;G.esya[id].on=1;VIEWK={bitki:'bitki',hali:'oda',batt:'kum',org:'masa',kalem:'masa',yatak:'yatak',raf2:'raf2',kitap2:'raf2'}[id]||'oda';gsave();ui();return}
-  if(b.dataset.pv){PREV=b.dataset.pv;PREVT=performance.now()+7000;VIEWK={ayrac:'kitap',destek:'kitap',org:'masa',bitki:'bitki',atki:'oda',kulak:'oda',kalem:'masa',takvim:'masa',hali:'oda',batt:'kum',yumak:'kum',fare:'kum',top:'kum',yatak:'yatak',raf2:'raf2',kitap2:'raf2'}[PREV]||'oda';ui();return}
+  if(b.dataset.pv){PREV=b.dataset.pv;PREVT=performance.now()+7000;VIEWK={ayrac:'kitap',destek:'kitap',org:'masa',bitki:'bitki',atki:'oda',kulak:'oda',kalem:'masa',takvim:'masa',hali:'oda',batt:'kum',yumak:'kedi',fare:'kedi',top:'kedi',yatak:'yatak',raf2:'raf2',kitap2:'raf2'}[PREV]||'oda';ui();return}
   if(b.dataset.k==='dukkan'){DUK=!DUK;ui();return}
   if(b.dataset.es){const e=ESYA.find(x=>x.id===b.dataset.es),o=G.esya[e.id];if(o){o.on=!o.on;if(o.on&&e.on&&G.esya[e.on])G.esya[e.on].on=1}else if((G.jeton||0)>=e.f&&(!e.on||G.esya[e.on])){if(e.on)G.esya[e.on].on=1;G.jeton-=e.f;G.esya[e.id]={on:1};if(e.id==='bitki')G.bitkiDk=0;const sy={yatak:'yatak',raf2:'raf2',kitap2:'raf2'}[e.id];if(sy)VIEWK=sy;say({bitki:'Yeni bir bitkimiz var. Sen çalıştıkça büyüyecek.',yatak:'Kedin yeni yatağına bayıldı.',raf2:'Yeni kitaplığımız geldi. Şimdi sırada kitaplar var.',kitap2:'Yeni kitapları rafa dizdim.'}[e.id]||'Çok yakıştı!')}gsave();ui();return}
   if(b.dataset.md){G.clean=false;C.mod=b.dataset.md;if(C.mod==='deneme'){C.act='saat';VIEWK='saat'}gsave();ui();return}
