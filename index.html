@@ -56,13 +56,18 @@ section.bl{padding:64px 0;border-top:1px solid var(--line)}
 .vitrin figcaption b,.kat figcaption b{display:block;font:700 11px Karla;letter-spacing:.16em;color:var(--ink);margin-bottom:2px}
 .vitrin figure,.kat figure{border-top:3px solid var(--c);padding-top:12px;cursor:zoom-in}
 
-.yelpaze{position:relative;height:470px}
+.yelpaze{position:relative;height:680px}
 .yelpaze figure{position:absolute;cursor:zoom-in;margin:0}
 .yelpaze img{border:1px solid var(--line);background:#fff;box-shadow:0 18px 40px -12px rgba(40,30,20,.30)}
-.yelpaze .y1{width:44%;left:2%;top:40px;transform:rotate(-6deg)}
-.yelpaze .y2{width:44%;left:30%;top:0;z-index:2}
-.yelpaze .y3{width:52%;right:0;top:150px;transform:rotate(5deg);z-index:3}
-.mini{position:absolute;right:0;bottom:-6px;z-index:4;display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--kagit);border:1px solid var(--line);border-radius:14px;padding:8px 14px 8px 8px;box-shadow:0 10px 24px rgba(80,60,40,.12)}
+.yelpaze .y1{width:22%;left:1%;top:6px;transform:rotate(-6deg);z-index:1}
+.yelpaze .y2{width:22%;left:26%;top:-10px;transform:rotate(-2deg);z-index:1}
+.yelpaze .y8{width:21%;left:51%;top:-6px;transform:rotate(2deg);z-index:1}
+.yelpaze .y3{width:21%;right:1%;top:8px;transform:rotate(5deg);z-index:1}
+.yelpaze .y4{width:51%;left:-1%;top:112px;transform:rotate(-2.5deg);z-index:4}
+.yelpaze .y5{width:51%;right:-1%;top:128px;transform:rotate(2.5deg);z-index:5}
+.yelpaze .y6{width:51%;left:0;top:338px;transform:rotate(1.5deg);z-index:6}
+.yelpaze .y7{width:51%;right:0;top:354px;transform:rotate(-2deg);z-index:7}
+.mini{position:absolute;right:0;bottom:-6px;z-index:8;display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--kagit);border:1px solid var(--line);border-radius:14px;padding:8px 14px 8px 8px;box-shadow:0 10px 24px rgba(80,60,40,.12)}
 .mini svg{width:108px;height:auto;border-radius:10px}
 .mini b{display:block;font:600 16px Lora,Georgia,serif}.mini small{color:var(--gr);font-size:13px}
 .mini .mz{animation:zipla 1.4s ease-in-out infinite;transform-origin:78px 68px}
@@ -148,7 +153,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .lb img{max-width:min(1400px,100%);max-height:calc(100vh - 36px);width:auto;height:auto;object-fit:contain;margin:auto;border-radius:3px}
 .lb button{position:fixed;top:12px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:22px;cursor:pointer}
 
-@media(max-width:960px){.ust nav{gap:16px;font-size:14px}.giris{grid-template-columns:1fr;gap:40px}.kat{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:960px){.yelpaze{max-width:620px;width:100%;margin:0 auto}.ust nav{gap:16px;font-size:14px}.giris{grid-template-columns:1fr;gap:40px}.kat{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:760px){
  .wrap{padding:0 18px}
  .ust{gap:12px}.ust nav{gap:13px;font-size:14px;white-space:nowrap}.ust nav a{display:none}.ust nav a.odl,.ust nav a.mb{display:inline-block;padding:8px 0}.ust .logo{width:56px;display:block}
@@ -162,7 +167,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
  .ben,.koc{grid-template-columns:1fr;gap:18px}.ben{padding:26px 22px}
  .aile{grid-template-columns:1fr;gap:26px}
  .prg{grid-template-columns:1fr}
- .oda{grid-template-columns:1fr;gap:14px}.oda svg{width:100%;max-width:260px}.oda img{width:100%}.yelpaze{height:auto;min-height:420px}.yelpaze .y1{top:20px}.yelpaze .y3{top:120px}.mini{position:relative;margin-top:340px;width:max-content}.prbt{grid-template-columns:1fr;gap:14px}.prbt svg{max-width:220px}
+ .oda{grid-template-columns:1fr;gap:14px}.oda svg{width:100%;max-width:260px}.oda img{width:100%}.yelpaze{height:auto;min-height:440px}.yelpaze{min-height:420px}.yelpaze .y4{width:51%;top:84px}.yelpaze .y5{width:51%;top:96px}.yelpaze .y6{width:51%;top:218px}.yelpaze .y7{width:51%;top:230px}.mini{position:relative;margin-top:400px;width:max-content}.prbt{grid-template-columns:1fr;gap:14px}.prbt svg{max-width:220px}
  .sayac b{font-size:32px}
 }
 @media(max-width:420px){.vitrin{gap:12px}.vitrin figcaption{font-size:12px}}
@@ -215,9 +220,14 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       </div>
     </div>
     <div class="yelpaze">
-      <figure class="y1" data-b="img/vitrin_info_b.jpg"><img src="img/vitrin_info.jpg" alt="ABEL.INFO bilgi kartı örneği" width="880" height="1100"></figure>
-      <figure class="y3" data-b="img/vitrin_practice_b.jpg"><img src="img/vitrin_practice.jpg" alt="ABEL.PRACTICE Coğrafya göller çalışma sayfası" width="1100" height="777"></figure>
-      <figure class="y2" data-b="img/vitrin_exam_b.jpg"><img src="img/vitrin_exam.jpg" alt="ABEL.EXAM branş denemesi çözüm sayfası" width="777" height="1100"></figure>
+      <figure class="y1" data-b="img/ust_info_goller_b.jpg"><img src="img/ust_info_goller.jpg" alt="ABEL.INFO Coğrafya: Göller" width="880" height="1100"></figure>
+      <figure class="y2" data-b="img/ust_focus_edge_b.jpg"><img src="img/ust_focus_edge.jpg" alt="ABEL.FOCUS Gelişim Psikolojisi: kıyıda kalanlar" width="880" height="1100"></figure>
+      <figure class="y3" data-b="img/ust_note_gel_bronf_b.jpg"><img src="img/ust_note_gel_bronf.jpg" alt="ABEL.NOTE Gelişim Psikolojisi: ekolojik sistemler" width="880" height="1245"></figure>
+      <figure class="y8" data-b="img/ust_test_cog_b.jpg"><img src="img/ust_test_cog.jpg" alt="ABEL.TEST Coğrafya: platolar" width="880" height="1245"></figure>
+      <figure class="y4" data-b="img/ust_tarih35_b.jpg"><img src="img/ust_tarih35.jpg" alt="ABEL.BOARD Tarih: İstanbul’un fethi" width="1100" height="778"></figure>
+      <figure class="y5" data-b="img/ust_b_snf9_b.jpg"><img src="img/ust_b_snf9.jpg" alt="ABEL.BOARD Sınıf Yönetimi: plan ve öğretim zamanı" width="1100" height="778"></figure>
+      <figure class="y6" data-b="img/ust_b_ogr7_b.jpg"><img src="img/ust_b_ogr7.jpg" alt="ABEL.BOARD Öğrenme Psikolojisi: klasik koşullanma" width="1100" height="778"></figure>
+      <figure class="y7" data-b="img/ust_b_oyt31_b.jpg"><img src="img/ust_b_oyt31.jpg" alt="ABEL.BOARD Öğretim Yöntemleri ve Teknikleri: kavram haritası" width="1100" height="778"></figure>
       <a class="mini" href="/odak/"><svg viewBox="0 0 150 96" aria-hidden="true">
         <rect x="0" y="0" width="150" height="74" rx="12" fill="#F4EBDD"/><rect x="0" y="70" width="150" height="26" rx="0" fill="#E2C9A6"/>
         <rect x="96" y="10" width="44" height="60" fill="#F6EEE2" stroke="#E0CBAE" stroke-width="3"/><g fill="#7A8B4F"><rect x="100" y="14" width="5" height="16"/></g><rect x="106" y="16" width="4" height="14" fill="#C27C86"/><rect x="111" y="13" width="6" height="17" fill="#5E7286"/><rect x="118" y="15" width="4" height="15" fill="#B8955A"/><rect x="123" y="14" width="5" height="16" fill="#8E83B8"/><rect x="100" y="36" width="5" height="16" fill="#C0683F"/><rect x="106" y="38" width="6" height="14" fill="#7F9B82"/><rect x="113" y="35" width="4" height="17" fill="#2F4A6B"/><rect x="96" y="30" width="44" height="3" fill="#D9C2A2"/><rect x="96" y="52" width="44" height="3" fill="#D9C2A2"/>
@@ -384,5 +394,8 @@ nb.onclick=function(){if(!document.getElementById('ymz'))ac()};
 if(q)ac();else if(!gor)zarf()})();
 </script>
 <script defer src="/sayac.js"></script>
+<script>
+
+</script>
 </body>
 </html>
