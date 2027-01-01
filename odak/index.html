@@ -4,7 +4,7 @@
 <style>#sinav{position:fixed;inset:0;z-index:4;background:#FBF7F0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;font-family:Karla,system-ui,sans-serif;color:#26211C}#sinav small{font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#8E3B36}#sinav b{font:600 clamp(72px,18vw,180px)/1 Lora,Georgia,serif;font-variant-numeric:tabular-nums}#sinav span{font-size:18px;color:#6B6157}body.sv #hud{z-index:6}body.sv #tkBox{display:none}@media(min-width:900px){#sinav{left:380px}}#sinav b{white-space:nowrap}
 html,body{margin:0;background:#FBF7F0;font-family:system-ui}#c{width:100vw;height:100vh;display:block}
 #bar{display:none;position:fixed;left:12px;top:12px;gap:6px}#bar button{border:1px solid #ddd;background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer}#yuk{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#FBF7F0;transition:opacity .6s}#yuk.git{opacity:0;pointer-events:none}#yuk .yk{text-align:center;font-family:Karla,system-ui,sans-serif;color:#6B6157}#yuk b{display:block;font:700 26px Lora,Georgia,serif;color:#2E2822}#yuk i{display:block;width:160px;height:6px;border-radius:99px;margin:14px auto 0;background:linear-gradient(90deg,#C98E8A 0 30%,#F1ECE4 30%);background-size:200% 100%;animation:yk 1.2s linear infinite}@keyframes yk{to{background-position:-100% 0}}</style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Karla:wght@400;500;700&family=Alegreya:ital,wght@0,500;0,600;0,700;1,600&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
 // Oda kodu: üyelik yok. Rastgele bir kodla yalnız odanın durumu (görevler, süre, kedi, jeton, eşyalar) cihazlar arasında taşınır.
 (function(){const API='https://abel-oda.irem-klpoglu.workers.dev',KK='abel-oda-kod',KT='abel-oda-t',ls=window.localStorage;if(!ls)return;
@@ -922,4 +922,22 @@ d.innerHTML='<b style="display:block;font-size:15.5px;margin-bottom:2px">Tarayı
 d.querySelector('button').onclick=function(){d.remove();try{sessionStorage.setItem('iab-kapat','1')}catch(e){}};
 (document.body?Promise.resolve():new Promise(function(r){document.addEventListener('DOMContentLoaded',r)})).then(function(){document.body.prepend(d)})})();</script>
 <script defer src="/sayac.js"></script>
+<style id="gorunum2027">
+/* 2027 görünüm: sadece renk ve yazı tipi; sistem aynı */
+#hud,#sade,#yuk,#odakod,#sinav,#msg3{font-family:"Alegreya Sans",system-ui,sans-serif!important}
+#hud b.t,#hud .tkn,#hud h1.bas,#tkBox h2,#sade h1,#sade h2,#sade .sy,#sinav b,#yuk b,#bubA,#msg3{font-family:Alegreya,Georgia,serif!important}
+#hud b.t{font-size:38px!important}
+#hud h1.bas i{color:#7B6A9E!important}
+#hud{background:#FBFCF8!important;border-color:#DDE2D3!important;color:#2A2B25!important}
+#sade,#yuk{background:#FBFCF8!important;color:#2A2B25!important}
+#hud button,#sade button,#odakod .okb{border-color:#DDE2D3!important;color:#2A2B25!important}
+#hud button.on,#sade button.on{background:#EFEBF6!important;border-color:#9C8CC0!important}
+#hud button.go,#sade button.go{background:#7B6A9E!important;border-color:#7B6A9E!important;color:#fff!important}
+#hud .pb i{background:#9C8CC0!important}
+#hud .st,#sade a{color:#6E6F62!important}
+#tkBox{border-top-color:#DDE2D3!important}
+#sinav small{color:#7B6A9E!important}
+#bubA{border-color:#9C8CC0!important}
+#hud input,#sade form input,#odakod .oki{border-color:#DDE2D3!important}
+</style>
 </body></html>
