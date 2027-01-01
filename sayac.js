@@ -1,10 +1,3 @@
-// Yılbaşı karı (29 Aralık - 1 Ocak). Odaklanma odasında çağrılmaz. 2 Ocak'tan sonra bu blok silinebilir.
-(function(){
-  var g;try{g=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul'}).format(new Date())}catch(e){return}
-  if(g<'2026-12-29'||g>'2027-01-01'||/^\/odak/.test(location.pathname))return;
-  function ac(){var s=document.createElement('script');s.src='/kar.js';document.body.appendChild(s)}
-  if(document.body)ac();else document.addEventListener('DOMContentLoaded',ac);
-})();
 // Ziyaret sayacı: hangi sayfaya kaç kez girildiğini ve hangi düğmelere dokunulduğunu sayar. Çerez kullanmaz.
 (function(){
   if(!/(^|\.)abelmatematik\.com$/.test(location.hostname))return;
