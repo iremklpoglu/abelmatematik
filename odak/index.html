@@ -115,7 +115,8 @@ fr(WX1-WX0+.1,.07,0,WY0);fr(WX1-WX0+.1,.07,0,WY1);[WX0,-1,1,WX1].forEach(x=>fr(.
 // ahşap kirişler
 const cevizT=canvasTex(512,128,(c,w,h)=>{c.fillStyle='#6A4A33';c.fillRect(0,0,w,h);const r=rnd(77);for(let i=0;i<70;i++){const y=r()*h,a=.05+r()*.12;c.strokeStyle=r()<.5?'rgba(40,24,14,'+a+')':'rgba(150,108,72,'+a+')';c.lineWidth=.6+r()*2.2;c.beginPath();c.moveTo(0,y);for(let x=0;x<=w;x+=32)c.lineTo(x,y+Math.sin(x*.012+i)*(2+r()*3));c.stroke()}},[1,4]);
 const beamM=new THREE.MeshStandardMaterial({map:cevizT,color:0xFFFFFF,roughness:.62});
-for(let x=-3;x<=3.01;x+=1.5)add(new THREE.Mesh(new THREE.BoxGeometry(.18,.24,RD),beamM),x,RH-.12,0);
+const beamY=new THREE.MeshBasicMaterial({map:cevizT,color:0x7A5E4A});const beamMs=[beamM,beamY,beamM,beamM,beamM,beamM];
+for(let x=-3;x<=3.01;x+=1.5)add(new THREE.Mesh(new THREE.BoxGeometry(.18,.24,RD),beamMs),x,RH-.12,0);
 add(new THREE.Mesh(new THREE.BoxGeometry(RW,.26,.2),beamM),0,RH-.13,WZ+.12);
 // süpürgelik
 add(new THREE.Mesh(new THREE.BoxGeometry(.03,.1,RD),mat(0xEDE5DA)),-RW/2+.015,.05,0,false,true);
